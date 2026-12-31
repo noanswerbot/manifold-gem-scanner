@@ -1,4 +1,4 @@
-name: Manifold Low-Trader Scanner
+name: Manifold Gem Scanner
 
 on:
   schedule:
@@ -10,13 +10,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: manifold-scanner
+  group: manifold-gem-scanner
   cancel-in-progress: false
 
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     env:
       PYTHONUNBUFFERED: "1"
       DRY_RUN: "1"
@@ -30,14 +30,16 @@ jobs:
       MIN_EDGE: "0.12"
       MAX_MODEL_DISAGREEMENT: "0.15"
       ENSEMBLE_HYDROGEN_WEIGHT: "0.60"
-      DEFAULT_BET_MANA: "3.0"
-      MAX_TRIAGE_PER_RUN: "20"
-      MAX_HYDROGEN_CALLS_PER_RUN: "5"
-      MAX_HYDROGEN_CALLS_PER_DAY: "15"
-      MAX_FLASH_CALLS_PER_RUN: "5"
+      MAX_BET_MANA: "12.0"
+      BATCH_SIZE: "6"
+      MAX_BATCHES_PER_RUN: "6"
+      MAX_TRIAGE_PER_RUN: "40"
+      MAX_HYDROGEN_CALLS_PER_DAY: "18"
+      MAX_FLASH_CALLS_PER_RUN: "6"
       MAX_FLASH_CALLS_PER_DAY: "15"
       MAX_RSS_HEADLINES: "6"
-      API_DELAY_SECONDS: "4.5"
+      API_DELAY_SECONDS: "12.5"
+      HTTP_TIMEOUT_SECONDS: "240"
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       MANIFOLD_API_KEY: ${{ secrets.MANIFOLD_API_KEY }}
 
@@ -53,7 +55,7 @@ jobs:
       - name: Run offline self-test
         run: python3 scanner.py --self-test
 
-      - name: Run 3x/day Manifold scanner
+      - name: Run 3x/day v4 batched Manifold scanner
         run: python3 scanner.py
 
       - name: Commit predictions.json and SCOREBOARD.md
