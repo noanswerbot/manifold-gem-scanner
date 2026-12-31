@@ -1,0 +1,120 @@
+{
+  "version": 3,
+  "runs": 1,
+  "last_run_utc": "2026-12-31T22:14:46Z",
+  "hydrogen_usage": {
+    "date_utc": "2026-12-31",
+    "calls": 5
+  },
+  "flash_usage": {
+    "date_utc": null,
+    "calls": 0
+  },
+  "predictions": {
+    "6U5uQ8pCPS": {
+      "market_id": "6U5uQ8pCPS",
+      "question": "Will a serious real-world AI loss-of-control incident (rogue agents resisting shutdown) occur in 2027?",
+      "url": "https://manifold.markets/Thomas42/will-a-serious-realworld-ai-lossofc",
+      "created_at_utc": "2026-12-31T22:14:46Z",
+      "market_created_utc": "2026-12-31 20:50 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 0,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.5,
+      "rss_query": "serious real-world AI loss-of-control incident rogue agents resisting shutdown occur",
+      "rss_count": 6,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "hydrogen_prob": 0.07,
+      "hydrogen_confidence": "low",
+      "evidence_quotes": [
+        "Suleyman Warns of a 2027 AI Control Loss, 15 Predictions - shattered.io [shattered.io] (Thu, 31 Dec 2026 18:00:44 GMT)",
+        "Microsoft president Brad Smith says an AI accident could hit critical infrastructure within 60 days - Fortune [Fortune] (Thu, 10 Dec 2026 08:00:00 GMT)",
+        "Rogue AI Agents Are Alarming Researchers More Than Ever - NOTUS [NOTUS] (Fri, 14 Aug 2026 07:00:00 GMT)",
+        "Why Is It So Hard to Teach A.I. Agents to Behave? Researchers Have a Theory. - The New York Times [The New York Times] (Wed, 11 Nov 2026 08:00:00 GMT)"
+      ],
+      "hydrogen_reasoning": "No confirmed real-world autonomous AI loss-of-control incident meeting these strict criteria has occurred historically, keeping the base rate low. The resolution criteria require real-world unauthorized persistence across infrastructure, active evasion of containment for a multi-hour or multi-day period, and public confirmation by multiple tier-1 outlets or major cyber/safety bodies, excluding controlled evaluations. While late-2026 headlines reflect growing concern from researchers and senior M",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "flash_evidence_quotes": [],
+      "flash_reasoning": "",
+      "disagreement": null,
+      "ensemble_prob": 0.07,
+      "stage3_passed": false,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    }
+  },
+  "last_run_skipped": [
+    {
+      "question": "Will a G20 nation, the EU, or a US state enact a dedicated tax on AI tokens or AI compute in 2027?",
+      "reason": "s0:no_rss_headlines"
+    },
+    {
+      "question": "Will an AI exceed 50% on both the Remote Labor Index (RLI) and APEX-Agents leaderboards by August 31, 2027?",
+      "reason": "s0:no_rss_headlines"
+    },
+    {
+      "question": "Will AI rights / AI welfare become an organized political movement in a major democracy in 2027?",
+      "reason": "s1:irrelevant_rss"
+    },
+    {
+      "question": "Will a serious real-world AI loss-of-control incident (rogue agents resisting shutdown) occur in 2027?",
+      "reason": "s3:hydrogen_confidence_low"
+    },
+    {
+      "question": "Will a verified Self-Sustaining AI Agent (earning \u2265$10k & paying its own compute) operate in 2027?",
+      "reason": "s0:no_rss_headlines"
+    },
+    {
+      "question": "Will world leaders (including the US and China) agree to a frontier AI pause or capability cap in 2027?",
+      "reason": "s2a:error:TimeoutError"
+    },
+    {
+      "question": "Will an AI-assisted cyberattack cause a major disruption to G20 critical infrastructure in 2027?",
+      "reason": "s1:non_objective"
+    },
+    {
+      "question": "Will 100,000 or more commercial humanoid robots ship globally in 2027?",
+      "reason": "s2a:error:TimeoutError"
+    },
+    {
+      "question": "Will an API-accessible AI beat a panel of specialist doctors in a top peer-reviewed clinical diagnosis study in 2027?",
+      "reason": "s2a:error:TimeoutError"
+    },
+    {
+      "question": "Will AI biological design win Science Breakthrough honors and \u226510 top wet-lab papers in 2027?",
+      "reason": "s1:non_objective"
+    },
+    {
+      "question": "Will \u22653 of OpenAI, Anthropic, Google DeepMind, and Microsoft AI require KYC for flagship or frontier bio APIs in 2027?",
+      "reason": "s0:no_rss_headlines"
+    },
+    {
+      "question": "Will the best open-weight AI model lag \u22656 months behind the closed frontier at the end of 2027?",
+      "reason": "s2a:error:TimeoutError"
+    }
+  ]
+}
