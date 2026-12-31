@@ -1,0 +1,69 @@
+name: Manifold Low-Trader Scanner
+
+on:
+  schedule:
+    # 3x/day UTC (03:00, 13:00, 20:00 UTC)
+    - cron: "0 3,13,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manifold-scanner
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+      DRY_RUN: "1"
+      ENABLE_FLASH_ENSEMBLE: "0"
+      TRIAGE_MODEL: "gemini-3.5-flash-lite"
+      HYDROGEN_MODEL: "gemini-4-hydrogen"
+      FLASH_MODEL: "gemini-3.8-flash"
+      MAX_AGE_HOURS: "72"
+      MAX_TRADERS: "5"
+      MIN_LIQUIDITY: "100"
+      MIN_EDGE: "0.12"
+      MAX_MODEL_DISAGREEMENT: "0.15"
+      ENSEMBLE_HYDROGEN_WEIGHT: "0.60"
+      DEFAULT_BET_MANA: "3.0"
+      MAX_TRIAGE_PER_RUN: "20"
+      MAX_HYDROGEN_CALLS_PER_RUN: "5"
+      MAX_HYDROGEN_CALLS_PER_DAY: "15"
+      MAX_FLASH_CALLS_PER_RUN: "5"
+      MAX_FLASH_CALLS_PER_DAY: "15"
+      MAX_RSS_HEADLINES: "6"
+      API_DELAY_SECONDS: "4.5"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MANIFOLD_API_KEY: ${{ secrets.MANIFOLD_API_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (stdlib only)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline self-test
+        run: python3 scanner.py --self-test
+
+      - name: Run 3x/day Manifold scanner
+        run: python3 scanner.py
+
+      - name: Commit predictions.json and SCOREBOARD.md
+        run: |
+          if [ -n "$(git status --porcelain predictions.json SCOREBOARD.md 2>/dev/null)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add predictions.json SCOREBOARD.md
+            git commit -m "chore: update scanner scoreboard ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
+          else
+            echo "No state or scoreboard changes to commit."
+          fi
