@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pure-stdlib Manifold Markets 3x/day scanner — v4.9 162-Markets/Day Architecture (Paper-Trade First).
+Pure-stdlib Manifold Markets 3x/day scanner — v4.10 162-Markets/Day Architecture (Compact State + ET Scoreboard).
 Target repo: noanswerbot/manifold-gem-scanner
 
 v4.3 Upgrades:
@@ -123,7 +123,7 @@ def load_config() -> dict[str, Any]:
         "max_rss_headlines": _env_int("MAX_RSS_HEADLINES", 6),
         "api_delay_seconds": _env_float("API_DELAY_SECONDS", 12.5),
         "triage_timeout_seconds": _env_int("TRIAGE_TIMEOUT_SECONDS", 120),
-        "flash_timeout_seconds": _env_int("FLASH_TIMEOUT_SECONDS", 300),
+        "flash_timeout_seconds": _env_int("FLASH_TIMEOUT_SECONDS", 360),
         "hydrogen_timeout_seconds": _env_int("HYDROGEN_TIMEOUT_SECONDS", 420),
         "http_timeout_seconds": _env_int("HTTP_TIMEOUT_SECONDS", 420),
         "stage4_retry_delay_seconds": max(0.0, _env_float("STAGE4_RETRY_DELAY_SECONDS", 15.0)),
@@ -148,7 +148,7 @@ def is_strict_gemini_model(model: str) -> bool:
 # HTTP helpers (pure stdlib)
 # ---------------------------------------------------------------------------
 
-USER_AGENT = "manifold-gem-scanner/4.9 (+https://github.com/noanswerbot/manifold-gem-scanner)"
+USER_AGENT = "manifold-gem-scanner/4.10 (+https://github.com/noanswerbot/manifold-gem-scanner)"
 
 
 def http_get_text(url: str, timeout: int = 20, headers: dict[str, str] | None = None) -> str:
@@ -1464,126 +1464,348 @@ def _md_escape(text: str, max_len: int = 64) -> str:
     return (s[: max_len - 1] + "…") if len(s) > max_len else s
 
 
+def format_et_timestamp(iso_str: str | None) -> str:
+    """Format an ISO-8601 UTC timestamp in Eastern Time (e.g. 'Jan 1, 2027 at 4:10 PM ET')."""
+    if not iso_str:
+        return "Not yet run"
+    raw = str(iso_str).strip()
+    if raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    try:
+        utc_dt = dt.datetime.fromisoformat(raw)
+        if utc_dt.tzinfo is None:
+            utc_dt = utc_dt.replace(tzinfo=dt.timezone.utc)
+        else:
+            utc_dt = utc_dt.astimezone(dt.timezone.utc)
+    except ValueError:
+        return str(iso_str)
+    try:
+        from zoneinfo import ZoneInfo
+        et_dt = utc_dt.astimezone(ZoneInfo("America/New_York"))
+    except Exception:
+        dst_start, dst_end = _us_dst_bounds_utc(utc_dt.year)
+        offset_hours = -4 if dst_start <= utc_dt < dst_end else -5
+        et_dt = utc_dt + dt.timedelta(hours=offset_hours)
+    hour12 = et_dt.hour % 12 or 12
+    ampm = "AM" if et_dt.hour < 12 else "PM"
+    return f"{et_dt.strftime('%b')} {et_dt.day}, {et_dt.year} at {hour12}:{et_dt.strftime('%M')} {ampm} ET"
+
+
+def _short_date_label(iso_str: str | None) -> str:
+    if not iso_str:
+        return "—"
+    raw = str(iso_str).strip()
+    if raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    try:
+        d = dt.datetime.fromisoformat(raw)
+        return f"{d.strftime('%b')} {d.day}"
+    except ValueError:
+        return str(iso_str)[:10]
+
+
+def _short_one_sentence(text: Any, max_len: int = 160) -> str:
+    s = " ".join(str(text or "").split()).strip()
+    if not s:
+        return ""
+    m = re.match(r"^(.+?[.!?])(?:\s|$)", s)
+    if m:
+        s = m.group(1)
+    if len(s) > max_len:
+        s = s[: max_len - 1].rstrip() + "…"
+    return s
+
+
+def _normalize_skip_reason(reason: str) -> str:
+    r = (reason or "").strip().lower()
+    if r.startswith("s4:") or "stage4" in r:
+        if "budget" in r:
+            return "budget_skip"
+        return "s4_rejected"
+    if "low_edge" in r or "edge" in r:
+        return "low_edge"
+    if "non_objective" in r:
+        return "non_objective"
+    if "irrelevant_rss" in r or "no_recent_rss" in r:
+        return "no_rss_signal"
+    if r.startswith("s0:"):
+        return "s0_filter"
+    if r.startswith("s1:"):
+        return "s1_filtered"
+    if r.startswith("s2a:") or r.startswith("s2b:"):
+        return "s2_error"
+    if r.startswith("s3:"):
+        return "low_edge"
+    return "other"
+
+
+def _is_traded_record(rec: Any) -> bool:
+    return isinstance(rec, dict) and (bool(rec.get("traded")) or rec.get("pnl_mana") is not None)
+
+
+_COMPACT_KEEP_KEYS = (
+    "market_id",
+    "question",
+    "url",
+    "market_prob",
+    "current_prob",
+    "hydrogen_prob",
+    "flash_prob",
+    "active_estimate",
+    "revised_fair_prob",
+    "outcome",
+    "amount_mana",
+    "effective_price",
+    "edge_after_slippage",
+    "status",
+    "resolution",
+    "pnl_mana",
+    "created_at_utc",
+    "resolved_at_utc",
+    "traded",
+    "lane",
+    "model_used",
+    "liquidity_mana",
+    "tp50_sim_hit",
+    "tp50_sim_mark_prob",
+    "tp50_sim_target_prob",
+    "tp50_sim_hit_at_utc",
+)
+
+
+def compact_prediction_record(rec: dict[str, Any]) -> dict[str, Any]:
+    """Keep only essential fields for actual trades/open picks and strip verbose RSS/reasoning bloat."""
+    out: dict[str, Any] = {}
+    for k in _COMPACT_KEEP_KEYS:
+        if k in rec and rec[k] is not None:
+            out[k] = rec[k]
+    raw_reason = rec.get("reason") or rec.get("verdict_reason") or rec.get("hydrogen_reasoning") or rec.get("flash_reasoning")
+    short_reason = _short_one_sentence(raw_reason, max_len=160)
+    if short_reason:
+        out["reason"] = short_reason
+    return out
+
+
+def compact_state(state: dict[str, Any]) -> dict[str, Any]:
+    """Migrate verbose v4.8/v4.9 state in-place/copy to compact v4.10 format without losing IDs, quotas, or trades."""
+    scanned_raw = state.get("scanned_ids") or {}
+    scanned_compact: dict[str, str] = {}
+    if isinstance(scanned_raw, dict):
+        for mid, val in scanned_raw.items():
+            if isinstance(val, str):
+                scanned_compact[str(mid)] = val[:16]
+            else:
+                scanned_compact[str(mid)] = ""
+    elif isinstance(scanned_raw, list):
+        for mid in scanned_raw:
+            scanned_compact[str(mid)] = ""
+
+    skip_counts: dict[str, int] = {}
+    for k, v in (state.get("skip_counts") or {}).items():
+        try:
+            skip_counts[str(k)] = int(v)
+        except (TypeError, ValueError):
+            continue
+
+    preds_compact: dict[str, Any] = {}
+    for mid, rec in (state.get("predictions") or {}).items():
+        mid_s = str(mid)
+        if _is_traded_record(rec):
+            preds_compact[mid_s] = compact_prediction_record(rec)
+            scanned_compact.setdefault(mid_s, "")
+        else:
+            scanned_compact.setdefault(mid_s, "")
+            reason = str(rec.get("verdict_reason") or rec.get("skip_reason") or "s4_rejected") if isinstance(rec, dict) else "other"
+            s_key = _normalize_skip_reason(reason)
+            skip_counts[s_key] = skip_counts.get(s_key, 0) + 1
+
+    # Fold any legacy last_run_skipped items into skip_counts once, then drop the verbose list.
+    for s_entry in (state.get("last_run_skipped") or []):
+        if isinstance(s_entry, dict):
+            s_key = _normalize_skip_reason(str(s_entry.get("reason") or "other"))
+            skip_counts[s_key] = skip_counts.get(s_key, 0) + 1
+
+    def _norm_usage(u: Any) -> dict[str, Any]:
+        if isinstance(u, dict):
+            return {"date_utc": u.get("date_utc"), "calls": int(u.get("calls") or 0)}
+        return {"date_utc": None, "calls": 0}
+
+    out: dict[str, Any] = {
+        "version": int(state.get("version") or 4),
+        "runs": int(state.get("runs") or 0),
+        "last_run_utc": state.get("last_run_utc"),
+        "hydrogen_usage": _norm_usage(state.get("hydrogen_usage")),
+        "fallback_usage": _norm_usage(state.get("fallback_usage")),
+        "flash_usage": _norm_usage(state.get("flash_usage")),
+        "triage_usage": _norm_usage(state.get("triage_usage")),
+        "scanned_ids": scanned_compact,
+        "predictions": preds_compact,
+        "skip_counts": skip_counts,
+    }
+    if isinstance(state.get("last_funnel"), dict):
+        out["last_funnel"] = state["last_funnel"]
+    return out
+
+
+def _build_mermaid_pnl_chart(resolved_traded: list[dict[str, Any]]) -> list[str]:
+    """Build a valid GitHub-native Mermaid xychart-beta cumulative P/L chart."""
+    ordered = sorted(
+        resolved_traded,
+        key=lambda r: (str(r.get("resolved_at_utc") or r.get("created_at_utc") or ""), str(r.get("market_id") or "")),
+    )
+    if not ordered:
+        return [
+            "```mermaid",
+            "xychart-beta",
+            '    title "Cumulative Profit / Loss (Ṁ)"',
+            '    x-axis ["Start", "Now"]',
+            '    y-axis "Profit / Loss (Ṁ)" -10 --> 10',
+            "    line [0, 0]",
+            "```",
+        ]
+
+    labels = ['"Start"']
+    values = [0.0]
+    cum = 0.0
+    for idx, r in enumerate(ordered[-20:], 1):
+        pnl = float(r.get("pnl_mana") or 0.0)
+        cum += pnl
+        lbl = _short_date_label(r.get("resolved_at_utc") or r.get("created_at_utc"))
+        if lbl == "—":
+            lbl = f"T{idx}"
+        labels.append(f'"{lbl}"')
+        values.append(round(cum, 2))
+
+    lo_v = min(values)
+    hi_v = max(values)
+    if lo_v == hi_v:
+        lo_v -= 10.0
+        hi_v += 10.0
+    else:
+        pad = max(2.0, (hi_v - lo_v) * 0.15)
+        lo_v = round(lo_v - pad, 1)
+        hi_v = round(hi_v + pad, 1)
+
+    val_str = ", ".join(f"{v:.2f}" for v in values)
+    return [
+        "```mermaid",
+        "xychart-beta",
+        '    title "Cumulative Profit / Loss (Ṁ)"',
+        f"    x-axis [{', '.join(labels)}]",
+        f'    y-axis "Profit / Loss (Ṁ)" {lo_v:.1f} --> {hi_v:.1f}',
+        f"    line [{val_str}]",
+        "```",
+    ]
+
+
 def render_scoreboard_md(state: dict[str, Any], cfg: dict[str, Any]) -> str:
     m = compute_scoreboard_metrics(state)
-    gate_min = cfg["min_resolved_gate"]
-    gate_target = cfg["target_resolved_gate"]
-    gate_met = m["resolved_traded_count"] >= gate_min and (m["roi_pct"] or -1.0) > 0 and m["total_pnl"] > 0
-    mode_label = "PAPER (`DRY_RUN=1`)" if cfg["dry_run"] else "LIVE (`DRY_RUN=0`)"
+    mode_label = "Paper Trading (Dry Run)" if cfg["dry_run"] else "Live Trading"
+    last_run_et = format_et_timestamp(state.get("last_run_utc"))
+    today_pt = get_pt_today_key()
+
     hu = state.get("hydrogen_usage") or {}
     fu = state.get("flash_usage") or {}
-    lo, hi = cfg["fresh_tail_band"]
+    tu = state.get("triage_usage") or {}
+    h_today = int(hu.get("calls") or 0) if hu.get("date_utc") == today_pt or (state.get("last_run_utc") or "").startswith(str(hu.get("date_utc") or "NONE")) else int(hu.get("calls") or 0) if hu.get("date_utc") else 0
+    f_today = int(fu.get("calls") or 0) if fu.get("date_utc") == today_pt or (state.get("last_run_utc") or "").startswith(str(fu.get("date_utc") or "NONE")) else int(fu.get("calls") or 0) if fu.get("date_utc") else 0
+    t_today = int(tu.get("calls") or 0) if tu.get("date_utc") == today_pt or (state.get("last_run_utc") or "").startswith(str(tu.get("date_utc") or "NONE")) else int(tu.get("calls") or 0) if tu.get("date_utc") else 0
+
+    h_plan = int(cfg.get("max_hydrogen_calls_per_day", 18))
+    f_plan = int(cfg.get("max_flash_calls_per_day", 18))
+    h_spare = max(0, int(cfg.get("hard_hydrogen_rpd_cap", 20)) - h_plan)
+    f_spare = max(0, int(cfg.get("hard_flash_rpd_cap", 20)) - f_plan)
+
+    losses = max(0, m["resolved_traded_count"] - m["wins"])
+    win_rate_str = _fmt(m["win_rate_pct"], 1, "%") if m["resolved_traded_count"] > 0 else "—"
+    brier_str = _fmt(m["brier_h_all"], 3) if m["resolved_count"] >= 1 else "Pending first resolutions"
 
     lines = [
-        "# `noanswerbot/manifold-gem-scanner` — Public Scoreboard",
+        "# Manifold Gem Scanner — Scoreboard",
         "",
-        f"**Mode:** {mode_label} | **Version:** `v4.9` | **Pipeline:** `100 → 54` (`18 H` + `36 F` blind) → `≤3 H` S4 calls/run (`162 markets/day`)",
+        f"**Mode:** {mode_label}",
+        f"**Last Run:** {last_run_et}",
         "",
-        f"**Settings:** Tiers `Ṁ7–Ṁ{cfg['max_bet_mana']:.0f}` (`MAX_SLIP_PP={cfg['max_slip_pp']:.1f}`, step-down to `Ṁ2`) | `SHRINK={cfg['shrinkage_factor']:.2f}x` | "
-        f"`BAND={lo:.2f}–{hi:.2f}` | `RSS<={cfg['max_rss_age_days']}d` | `MIN_EDGE={cfg['min_edge']:.2f}` | "
-        f"**Last Run:** {state.get('last_run_utc') or 'Never'} (#{state.get('runs', 0)})",
+        "## Daily API Usage (resets Midnight Pacific)",
         "",
-        f"**Daily Quotas (PT):** Hydrogen `{hu.get('calls', 0)}/{cfg['max_hydrogen_calls_per_day']}` ({hu.get('date_utc') or '—'})"
-        f" | Flash `{fu.get('calls', 0)}/{cfg['max_flash_calls_per_day']}` ({fu.get('date_utc') or '—'})"
-        f" | **Lanes:** `news_rss={m['lane_counts']['news_rss']}` / `base_rate_50={m['lane_counts']['base_rate_50']}`"
-        f" | **TP50_sim Hits:** `{m['tp50_sim_hits']}` | **Dedup Cache:** `{m['scanned_cache_count']}` IDs",
+        f"- Hydrogen — {h_today} / {h_plan} calls today ({h_spare} spare for retries)",
+        f"- Flash — {f_today} / {f_plan} calls today ({f_spare} spare for retries)",
+        f"- Flash-Lite — {t_today} / 60 calls today (500 daily limit)",
         "",
-        "## Primary Graduation Gate (`DRY_RUN=0` Decision Metric)",
+        "## Performance Snapshot",
         "",
-        f"**Progress:** `{m['resolved_traded_count']} / {gate_min}–{gate_target}` resolved paper trades"
-        + (" — **POSITIVE ROI & 30+ RESOLVED (READY FOR REVIEW)**" if gate_met else " — keep `DRY_RUN=\"1\"` until 30–50 resolve with positive post-slippage ROI% & Net Ṁ P/L."),
-        "",
-        "| Primary Metric | Value |",
+        "| Metric | Value |",
         "| :--- | ---: |",
-        f"| **Realized Post-Slippage ROI%** | **{_fmt(m['roi_pct'], 1, '%', signed=True)}** |",
-        f"| **Net Simulated Ṁ P/L** | **Ṁ{_fmt(m['total_pnl'], 2, signed=True)}** |",
-        f"| Total Simulated Staked | Ṁ{m['total_staked']:.2f} |",
-        f"| Simulated Win Rate | {_fmt(m['win_rate_pct'], 1, '%')} ({m['wins']}/{m['resolved_traded_count']}) |",
-        f"| Logged (Total / Open / Resolved / Canceled) | {m['total_logged']} / {m['open_count']} / {m['resolved_count']} / {m['canceled_count']} |",
-        f"| Simulated Trades (Open / Resolved) | {m['open_traded_count']} / {m['resolved_traded_count']} |",
+        f"| Open Bets | {m['open_traded_count']} |",
+        f"| Resolved Wins / Losses | {m['wins']} W / {losses} L |",
+        f"| Win Rate | {win_rate_str} |",
+        f"| Net Profit / Loss | Ṁ{_fmt(m['total_pnl'], 2, signed=True)} |",
+        f"| Brier Score | {brier_str} |",
         "",
-        "## Reference Brier Scores (Lower Is Better — Selection-Bias Caveat)",
-        "",
-        "> *Note: Filtered Brier Δ computed only on traded `>=12pp` edge bets suffers from selection bias and is shown for reference only. Use **Realized Post-Slippage ROI% & Net Ṁ P/L** above as the primary `DRY_RUN=0` gate.*",
-        "",
-        "| Model | All Resolved (n) | Stage-4 Subset (n=" + str(m["dc_n"]) + ") |",
-        "| :--- | ---: | ---: |",
-        f"| Blind Primary (`model_used`) | {_fmt(m['brier_h_all'])} ({m['h_n']}) | {_fmt(m['brier_h_dc'])} |",
-        f"| Blind 3.8 Flash Ensemble | {_fmt(m['brier_f_all'])} ({m['f_n']}) | — |",
-        f"| Active Stage-3 Estimate | {_fmt(m['brier_ens_all'])} ({m['ens_n']}) | — |",
-        f"| Revised (Post Devil's-Advocate) | — | {_fmt(m['brier_rev_dc'])} |",
-        f"| Manifold Crowd Entry Odds | {_fmt(m['brier_mkt_all'])} ({m['h_n']}) | {_fmt(m['brier_mkt_dc'])} |",
-        f"| Raw Primary Δ vs Manifold (ref only) | {_fmt(m['delta_h_vs_mkt'], 4, signed=True)} | — |",
+        "## Cumulative Profit / ROI Chart",
         "",
     ]
 
-    preds = list((state.get("predictions") or {}).values())
-    open_traded = sorted(
-        [r for r in preds if r.get("status") == "open" and r.get("traded")],
-        key=lambda r: r.get("created_at_utc", ""),
+    preds = [r for r in (state.get("predictions") or {}).values() if isinstance(r, dict)]
+    traded_recs = sorted(
+        [r for r in preds if _is_traded_record(r)],
+        key=lambda r: (str(r.get("created_at_utc") or ""), str(r.get("resolved_at_utc") or "")),
         reverse=True,
     )
-    resolved = sorted(
-        [r for r in preds if r.get("status") == "resolved"],
-        key=lambda r: r.get("resolved_at_utc", ""),
-        reverse=True,
-    )
-
-    lines.append("## Open Simulated Positions")
+    resolved_traded = [r for r in traded_recs if r.get("status") == "resolved" and r.get("pnl_mana") is not None]
+    lines.extend(_build_mermaid_pnl_chart(resolved_traded))
     lines.append("")
-    if not open_traded:
-        lines.append("_No open simulated positions yet._")
+
+    lines.append("## Recent Bets (Last 15)")
+    lines.append("")
+    if not traded_recs:
+        lines.append("_No bets placed yet._")
     else:
-        lines.append("| Market | Side | Mkt | Est | Rev | Fill | Edge | Stake | Model |")
-        lines.append("| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |")
-        for r in open_traded[:25]:
-            title = _md_escape(r.get("question", ""), 40)
+        lines.append("| Date | Market | Pick & Size | Odds (Entry → Now) | Result / P&L |")
+        lines.append("| :--- | :--- | :--- | :---: | ---: |")
+        for r in traded_recs[:15]:
+            date_s = _short_date_label(r.get("created_at_utc"))
+            title = _md_escape(r.get("question", ""), 48)
             link = f"[{title}]({r['url']})" if r.get("url") else title
-            rev_s = f"{float(r['revised_fair_prob']):.0%}" if r.get("revised_fair_prob") is not None else "—"
-            mu = _md_escape(str(r.get("model_used") or "—").replace("gemini-", ""), 14)
-            lines.append(
-                f"| {link} | {r.get('outcome')} | {float(r['market_prob']):.0%} | "
-                f"{float(r['hydrogen_prob']):.0%} | {rev_s} | {float(r['effective_price']):.0%} | "
-                f"{float(r['edge_after_slippage']):+.1%} | Ṁ{float(r['amount_mana']):.2f} | `{mu}` |"
-            )
+            side = r.get("outcome") or "—"
+            mana = float(r.get("amount_mana") or 0.0)
+            pick_s = f"{side} · Ṁ{mana:.2f}"
+            entry_p = float(r.get("market_prob") or 0.0)
+            if r.get("status") == "resolved" and r.get("resolution") in ("YES", "NO"):
+                now_s = "100%" if r.get("resolution") == "YES" else "0%"
+            elif r.get("current_prob") is not None:
+                now_s = f"{float(r['current_prob']):.0%}"
+            else:
+                now_s = f"{entry_p:.0%}"
+            odds_s = f"{entry_p:.0%} → {now_s}"
+            if r.get("status") == "resolved":
+                res_lbl = str(r.get("resolution") or "Resolved")
+                pnl_s = f"Ṁ{float(r['pnl_mana']):+.2f}" if r.get("pnl_mana") is not None else "—"
+                result_s = f"{res_lbl} ({pnl_s})"
+            elif r.get("status") == "canceled":
+                result_s = "Canceled"
+            else:
+                result_s = "Open"
+            lines.append(f"| {date_s} | {link} | {pick_s} | {odds_s} | {result_s} |")
     lines.append("")
 
-    lines.append("## Recent Resolved Predictions")
-    lines.append("")
-    if not resolved:
-        lines.append("_No resolved predictions yet._")
+    funnel = state.get("last_funnel") or {}
+    if funnel:
+        lines.append(
+            f"Latest Run: {int(funnel.get('scanned', 0))} scanned → "
+            f"{int(funnel.get('shortlisted', 0))} shortlisted → "
+            f"{int(funnel.get('passed_edge', 0))} passed edge check → "
+            f"{int(funnel.get('bets_placed', 0))} bets placed "
+            f"({int(funnel.get('skipped', 0))} skipped)"
+        )
     else:
-        lines.append("| Market | Res | Side | Mkt | Est | Rev | Stake | Ṁ P/L |")
-        lines.append("| :--- | :---: | :---: | ---: | ---: | ---: | ---: | ---: |")
-        for r in resolved[:30]:
-            title = _md_escape(r.get("question", ""), 44)
-            link = f"[{title}]({r['url']})" if r.get("url") else title
-            side = r.get("outcome") if r.get("traded") else "skip"
-            rev_s = f"{float(r['revised_fair_prob']):.0%}" if r.get("revised_fair_prob") is not None else "—"
-            stake_s = f"Ṁ{float(r['amount_mana']):.2f}" if r.get("traded") else "—"
-            pnl_s = f"Ṁ{float(r['pnl_mana']):+.2f}" if r.get("pnl_mana") is not None else "—"
-            lines.append(
-                f"| {link} | {r.get('resolution')} | {side} | {float(r['market_prob']):.0%} | "
-                f"{float(r['hydrogen_prob']):.0%} | {rev_s} | {stake_s} | {pnl_s} |"
-            )
-    lines.append("")
-
-    last_skipped = state.get("last_run_skipped") or []
-    lines.append("## Latest Run Skipped Candidates")
-    lines.append("")
-    if not last_skipped:
-        lines.append("_None logged in the latest run._")
-    else:
-        lines.append("| Question | Stage / Reason |")
-        lines.append("| :--- | :--- |")
-        for s in last_skipped[:25]:
-            lines.append(f"| {_md_escape(s.get('question', ''), 66)} | `{_md_escape(s.get('reason', ''), 48)}` |")
+        lines.append("Latest Run: Waiting for first scan.")
     lines.append("")
     return "\n".join(lines)
 
 
 # ---------------------------------------------------------------------------
-# State persistence (JSON only; no CSVs)
+# State persistence (Compact JSON only; no CSVs)
 # ---------------------------------------------------------------------------
 
 def load_state(path: str) -> dict[str, Any]:
@@ -1596,31 +1818,24 @@ def load_state(path: str) -> dict[str, Any]:
             "hydrogen_usage": {"date_utc": None, "calls": 0},
             "fallback_usage": {"date_utc": None, "calls": 0},
             "flash_usage": {"date_utc": None, "calls": 0},
+            "triage_usage": {"date_utc": None, "calls": 0},
             "scanned_ids": {},
             "predictions": {},
-            "last_run_skipped": [],
+            "skip_counts": {},
         }
     with p.open("r", encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, dict):
         raise ValueError(f"Corrupt state file: {path}")
-    data.setdefault("version", 4)
-    data.setdefault("runs", 0)
-    data.setdefault("last_run_utc", None)
-    data.setdefault("hydrogen_usage", {"date_utc": None, "calls": 0})
-    data.setdefault("fallback_usage", {"date_utc": None, "calls": 0})
-    data.setdefault("flash_usage", {"date_utc": None, "calls": 0})
-    data.setdefault("scanned_ids", {})
-    data.setdefault("predictions", {})
-    data.setdefault("last_run_skipped", [])
-    return data
+    return compact_state(data)
 
 
 def save_state(path: str, state: dict[str, Any]) -> None:
     p = Path(path)
+    compact = compact_state(state)
     tmp = p.with_suffix(p.suffix + ".tmp")
     with tmp.open("w", encoding="utf-8") as f:
-        json.dump(state, f, indent=2, sort_keys=False)
+        json.dump(compact, f, separators=(",", ":"), ensure_ascii=False)
         f.write("\n")
     tmp.replace(p)
 
@@ -1719,7 +1934,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
     today_utc = get_pt_today_key(now_dt)  # midnight Pacific Time (Google AI Studio RPD reset)
 
     print(
-        f"[INFO] v4.9 (162/day, PT reset, 420s/300s) start {now_iso} | DRY_RUN={cfg['dry_run']} | "
+        f"[INFO] v4.10 (162/day, PT reset, 420s/360s, compact state) start {now_iso} | DRY_RUN={cfg['dry_run']} | "
         f"H={cfg['hydrogen_model']}({cfg['max_hydrogen_blind_batches_per_run']}b+{cfg['max_hydrogen_s4_calls_per_run']}s4/run,{cfg['max_hydrogen_calls_per_day']}/day) | "
         f"F={cfg['flash_model']}({cfg['max_flash_calls_per_run']}/run,{cfg['max_flash_calls_per_day']}/day) | "
         f"shrink={cfg['shrinkage_factor']:.2f}x | tiers=Ṁ7-Ṁ{cfg['max_bet_mana']:.0f} | "
@@ -1743,6 +1958,9 @@ def run_scanner(cfg: dict[str, Any]) -> int:
             continue
         try:
             detail = fetch_market_detail(cfg["manifold_api_base"], mid, timeout=cfg["manifold_timeout_seconds"])
+            cur_p = detail.get("probability")
+            if isinstance(cur_p, (int, float)) and 0.0 <= float(cur_p) <= 1.0:
+                rec["current_prob"] = round(float(cur_p), 4)
             if _update_tp50_sim(rec, detail):
                 print(f"[TP50_SIM] {mid} simulated early-exit target hit at {rec.get('tp50_sim_mark_prob')}")
             if resolve_prediction_record(rec, detail, now_iso):
@@ -1849,6 +2067,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
         if tb_idx > 1 and cfg["api_delay_seconds"] > 0:
             time.sleep(min(cfg["api_delay_seconds"], 4.5))
         triage_calls += 1
+        record_budget_call(state, "triage_usage", today_utc)
         expected_ids = [item["market_id"] for item in tb]
         try:
             raw_tb = call_gemini_json(
@@ -2301,9 +2520,21 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                 skipped_log.append({"question": item["question"], "reason": f"s4:{decision['reason']}"})
                 print(f"[SKIP S4] {mid} ({decision['reason']})")
 
+    skip_counts: dict[str, int] = dict(state.get("skip_counts") or {})
+    for s_entry in skipped_log:
+        s_key = _normalize_skip_reason(str(s_entry.get("reason") or "other"))
+        skip_counts[s_key] = int(skip_counts.get(s_key, 0)) + 1
+    state["skip_counts"] = skip_counts
+    state["last_funnel"] = {
+        "scanned": len(stage0_ready),
+        "shortlisted": len(triage_selected),
+        "passed_edge": len(pending_stage4),
+        "bets_placed": new_trades,
+        "skipped": len(skipped_log),
+    }
     state["runs"] = int(state.get("runs") or 0) + 1
     state["last_run_utc"] = now_iso
-    state["last_run_skipped"] = skipped_log[:30]
+    state.pop("last_run_skipped", None)
 
     save_state(cfg["state_file"], state)
     Path(cfg["scoreboard_file"]).write_text(render_scoreboard_md(state, cfg), encoding="utf-8")
@@ -2325,7 +2556,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
 # ---------------------------------------------------------------------------
 
 def run_self_tests() -> int:
-    print("[SELF-TEST] Running offline v4.9 (420s/300s timeouts, S2a retry, neutral S4) verification suite...")
+    print("[SELF-TEST] Running offline v4.10 (compact state, ET scoreboard, Mermaid chart) verification suite...")
 
     # (a) Default v4.3 config verification.
     old_ens = os.environ.pop("ENABLE_FLASH_ENSEMBLE", None)
@@ -2347,7 +2578,7 @@ def run_self_tests() -> int:
         assert dcfg["fresh_tail_band"] == (0.40, 0.60)
         assert dcfg["max_rss_age_days"] == 30
         assert dcfg["triage_timeout_seconds"] == 120
-        assert dcfg["flash_timeout_seconds"] == 300
+        assert dcfg["flash_timeout_seconds"] == 360
         assert dcfg["hydrogen_timeout_seconds"] == 420
         assert dcfg["http_timeout_seconds"] == 420
         assert dcfg["stage4_retry_delay_seconds"] == 15.0
@@ -2546,9 +2777,93 @@ def run_self_tests() -> int:
     assert "1-2 sentences max" in p_s2 and "1-2 sentences max" in p_s4
     assert "Assume Manifold's current price is right" not in p_s4
     assert "balanced, neutral objective verification" in p_s4
-    assert "v4.9" in md and "162 markets/day" in md and "Flash `6/18`" in md
+    assert "Paper Trading (Dry Run)" in md
+    assert "Hydrogen — 18 / 18 calls today (2 spare for retries)" in md
+    assert "Flash — 6 / 18 calls today (2 spare for retries)" in md
+    assert "Flash-Lite — 0 / 60 calls today (500 daily limit)" in md
+    assert "xychart-beta" in md
+    md_empty = render_scoreboard_md(
+        {"runs": 0, "last_run_utc": None, "hydrogen_usage": {"date_utc": "2027-01-10", "calls": 0},
+         "flash_usage": {"date_utc": "2027-01-10", "calls": 0}, "triage_usage": {"date_utc": "2027-01-10", "calls": 0},
+         "scanned_ids": {}, "predictions": {}},
+        dcfg,
+    )
+    assert "xychart-beta" in md_empty and "line [0, 0]" in md_empty and "Pending first resolutions" in md_empty
 
-    print("[SELF-TEST] PASS — all 11 v4.9 check groups (a–k) succeeded.")
+    # (l) v4.10 checks: compact predictions.json migration, ET timestamp, 15-bet cap, Mermaid P/L chart.
+    assert format_et_timestamp("2027-01-01T21:10:00Z") == "Jan 1, 2027 at 4:10 PM ET"
+    assert format_et_timestamp("2027-07-01T20:10:00Z") == "Jul 1, 2027 at 4:10 PM ET"
+    import tempfile
+    legacy_preds = {
+        "trade_0": {
+            "market_id": "trade_0", "question": "Real trade?", "url": "https://manifold.markets/t0",
+            "market_prob": 0.5, "current_prob": 0.62, "hydrogen_prob": 0.72, "outcome": "YES",
+            "amount_mana": 15.0, "status": "open", "traded": True, "created_at_utc": "2027-01-01T12:00:00Z",
+            "rss_headlines": ["headline " * 20] * 10, "evidence_quotes": ["quote " * 30] * 6,
+            "hydrogen_reasoning": "First sentence here. Second verbose sentence that should be trimmed away.",
+        }
+    }
+    for i in range(1, 25):
+        legacy_preds[f"skip_{i}"] = {
+            "market_id": f"skip_{i}", "question": f"Skipped market {i}?", "traded": False,
+            "verdict_reason": f"s4:rejected because reason {i}", "rss_headlines": ["bloated " * 25] * 8,
+            "evidence_quotes": ["verbose " * 25] * 5,
+        }
+    legacy_state = {
+        "version": 4, "runs": 12, "last_run_utc": "2027-01-01T21:10:00Z",
+        "hydrogen_usage": {"date_utc": "2027-01-01", "calls": 18},
+        "flash_usage": {"date_utc": "2027-01-01", "calls": 18},
+        "scanned_ids": {"old_id": {"note": "verbose"}},
+        "predictions": legacy_preds,
+        "last_run_skipped": [{"question": "Q", "reason": "s3:low_edge"}] * 10,
+    }
+    with tempfile.TemporaryDirectory() as td:
+        sf = Path(td) / "predictions.json"
+        verbose_bytes = sf.write_text(json.dumps(legacy_state, indent=2), encoding="utf-8")
+        loaded = load_state(str(sf))
+        save_state(str(sf), loaded)
+        compact_text = sf.read_text(encoding="utf-8")
+        assert len(compact_text) < verbose_bytes / 5, f"Expected >=5x shrink, got {verbose_bytes} -> {len(compact_text)}"
+        assert compact_text.count("\n") <= 2
+        assert "old_id" in loaded["scanned_ids"] and "skip_1" in loaded["scanned_ids"] and "skip_24" in loaded["scanned_ids"]
+        assert "trade_0" in loaded["predictions"] and "skip_1" not in loaded["predictions"]
+        assert "rss_headlines" not in loaded["predictions"]["trade_0"]
+        assert loaded["hydrogen_usage"]["calls"] == 18 and loaded["flash_usage"]["calls"] == 18
+        assert loaded["skip_counts"].get("s4_rejected", 0) == 24
+        assert loaded["skip_counts"].get("low_edge", 0) == 10
+
+    # Verify 15-bet cap & Mermaid chart with multiple resolved trades.
+    many_preds = {}
+    for i in range(18):
+        is_res = i < 3
+        many_preds[f"b{i}"] = {
+            "market_id": f"b{i}", "question": f"Bet {i}?", "url": f"https://manifold.markets/b{i}",
+            "market_prob": 0.5, "current_prob": 0.65, "hydrogen_prob": 0.72, "outcome": "YES",
+            "amount_mana": 10.0, "status": "resolved" if is_res else "open", "traded": True,
+            "resolution": "YES" if i in (0, 2) else ("NO" if i == 1 else None),
+            "pnl_mana": (10.0 if i == 0 else (-10.0 if i == 1 else 15.0)) if is_res else None,
+            "created_at_utc": f"2027-01-{i+1:02d}T12:00:00Z",
+            "resolved_at_utc": f"2027-01-{i+1:02d}T18:00:00Z" if is_res else None,
+        }
+    md_many = render_scoreboard_md(
+        {
+            "runs": 5, "last_run_utc": "2027-01-19T21:10:00Z",
+            "hydrogen_usage": {"date_utc": "2027-01-19", "calls": 18},
+            "flash_usage": {"date_utc": "2027-01-19", "calls": 18},
+            "triage_usage": {"date_utc": "2027-01-19", "calls": 58},
+            "scanned_ids": {}, "predictions": many_preds,
+            "last_funnel": {"scanned": 100, "shortlisted": 54, "passed_edge": 19, "bets_placed": 4, "skipped": 15},
+        },
+        dcfg,
+    )
+    assert "Jan 19, 2027 at 4:10 PM ET" in md_many
+    assert "Flash-Lite — 58 / 60 calls today (500 daily limit)" in md_many
+    assert "line [0.00, 10.00, 0.00, 15.00]" in md_many
+    assert "Latest Run: 100 scanned → 54 shortlisted → 19 passed edge check → 4 bets placed (15 skipped)" in md_many
+    bet_rows = [ln for ln in md_many.splitlines() if ln.startswith("| Jan ") and "manifold.markets/b" in ln]
+    assert len(bet_rows) == 15, f"Expected 15 bet rows, got {len(bet_rows)}"
+
+    print("[SELF-TEST] PASS — all 12 v4.10 check groups (a–l) succeeded.")
     return 0
 
 
