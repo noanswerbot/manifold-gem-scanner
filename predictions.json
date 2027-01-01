@@ -1,14 +1,14 @@
 {
   "version": 3,
-  "runs": 2,
-  "last_run_utc": "2026-12-31T23:01:50Z",
+  "runs": 3,
+  "last_run_utc": "2027-01-01T20:24:46Z",
   "hydrogen_usage": {
-    "date_utc": "2026-12-31",
-    "calls": 18
+    "date_utc": "2027-01-01",
+    "calls": 6
   },
   "flash_usage": {
-    "date_utc": null,
-    "calls": 0
+    "date_utc": "2027-01-01",
+    "calls": 6
   },
   "predictions": {
     "6U5uQ8pCPS": {
@@ -430,7 +430,7 @@
       "revised_fair_prob": null,
       "counter_arguments": [],
       "verdict_reason": "",
-      "status": "open",
+      "status": "resolved",
       "traded": false,
       "dry_run": true,
       "outcome": null,
@@ -439,14 +439,14 @@
       "effective_price": null,
       "slippage": null,
       "edge_after_slippage": null,
-      "resolution": null,
-      "outcome_prob": null,
-      "resolved_at_utc": null,
-      "brier_hydrogen": null,
+      "resolution": "YES",
+      "outcome_prob": 1.0,
+      "resolved_at_utc": "2027-01-01T20:24:46Z",
+      "brier_hydrogen": 0.25,
       "brier_flash": null,
-      "brier_ensemble": null,
+      "brier_ensemble": 0.25,
       "brier_revised": null,
-      "brier_market": null,
+      "brier_market": 0.25,
       "pnl_mana": null,
       "live_bet_id": null
     },
@@ -1741,128 +1741,3786 @@
       "brier_market": null,
       "pnl_mana": null,
       "live_bet_id": null
+    },
+    "q6lE8p0IEA": {
+      "market_id": "q6lE8p0IEA",
+      "question": "At least 50 cases of MERS-CoV reported in a single non-Middle Eastern country in 2027?",
+      "url": "https://manifold.markets/MBChase/at-least-50-cases-of-merscov-report",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 04:27 UTC",
+      "close_utc": "2028-01-01 05:59 UTC",
+      "unique_bettors": 3,
+      "liquidity_mana": 150.0,
+      "market_prob": 0.13,
+      "lane": "news_rss",
+      "rss_query": "least 50 cases MERS-CoV reported single non-Middle Eastern country 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "WHO: Updated Middle East respiratory syndrome (MERS) - China (Dec 31st) - 1 Asymptomatic Contact With Antibodies - Avian Flu Diary",
+          "source": "Avian Flu Diary",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Central Asian states step up screening after fatal MERS-CoV case in China - Eurasianet",
+          "source": "Eurasianet",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "China confirms three MERS cases to WHO - Al Jazeera",
+          "source": "Al Jazeera",
+          "pub_date": "2026-12-21",
+          "age_days": 11
+        },
+        {
+          "title": "WHO confirms three MERS-CoV cases, including one death, in China - DZRH",
+          "source": "DZRH",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "WHO Investigating Unexplained Cases of MERS in China - Gizmodo",
+          "source": "Gizmodo",
+          "pub_date": "2026-12-21",
+          "age_days": 11
+        },
+        {
+          "title": "WHO Reports Three MERS Cases and One Death in China - cwibc.co.id",
+          "source": "cwibc.co.id",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        }
+      ],
+      "evidence_score": 9,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-4-hydrogen",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Since 2012, only one non-Middle Eastern country (South Korea in 2015) has reported 50 or more MERS-CoV cases in a single year, giving an annual historical base rate of roughly 7 percent or lower given improved hospital infection controls.",
+      "raw_fair_prob": 0.09,
+      "shrunk_fair_prob": 0.1802,
+      "hydrogen_prob": 0.1802,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "WHO: Updated Middle East respiratory syndrome (MERS) - China (Dec 31st) - 1 Asymptomatic Contact With Antibodies",
+        "WHO confirms three MERS-CoV cases, including one death, in China",
+        "Central Asian states step up screening after fatal MERS-CoV case in China"
+      ],
+      "hydrogen_reasoning": "There is an active late-December 2026 cluster of unexplained MERS-CoV cases in China involving three confirmed cases, one death, and one asymptomatic seropositive contact, prompting regional screening. While the presence of an active unexplained cluster raises the probability above the unconditional baseline, MERS typically has an R0 below 1 outside of large nosocomial superspreading events, and WHO and Chinese health authorities are already actively investigating and containing it. Reaching 50+",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.1802,
+      "mana_to_halfway": 6.5408,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.1551,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "2hzsdtAOtE": {
+      "market_id": "2hzsdtAOtE",
+      "question": "Is the 2026 NFL playoff field already set?",
+      "url": "https://manifold.markets/Zeolite/is-the-2026-nfl-playoff-field-alrea",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 16:49 UTC",
+      "close_utc": "2027-01-04 23:59 UTC",
+      "unique_bettors": 3,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.4263,
+      "lane": "news_rss",
+      "rss_query": "2026 NFL playoff field already set",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "NFL Week 17 playoff picture: Clinching scenarios for postseason spots, divisions - ESPN",
+          "source": "ESPN",
+          "pub_date": "2026-12-29",
+          "age_days": 3
+        },
+        {
+          "title": "Updated 2026-27 NFL Playoffs Bracket Picture and Standings After Joe Burrow, Bengals Clinch Berth - Bleacher Report",
+          "source": "Bleacher Report",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "NFL Playoff Picture 2026: Updated AFC and NFC standings, bracket, tiebreakers for Week 17 - NBC Sports",
+          "source": "NBC Sports",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "NFL Playoff Picture, Bracket As Week 17 Begins - FOX Sports",
+          "source": "FOX Sports",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "NFL playoff picture: Who's next to clinch after Bengals lock up AFC North? - USA Today",
+          "source": "USA Today",
+          "pub_date": "2026-12-31",
+          "age_days": 0
+        },
+        {
+          "title": "Predicting full NFL playoff bracket heading into Week 17: Seahawks make improbable postseason run - CBS Sports",
+          "source": "CBS Sports",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        }
+      ],
+      "evidence_score": 8,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-4-hydrogen",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Heading into the final two weeks of an 18-week NFL regular season, multiple playoff berths and division races remain undecided, and historically at least one bubble team swaps into the 14-team field in roughly 75 to 85 percent of seasons.",
+      "raw_fair_prob": 0.22,
+      "shrunk_fair_prob": 0.2816,
+      "hydrogen_prob": 0.2816,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "NFL Week 17 playoff picture: Clinching scenarios for postseason spots, divisions",
+        "Updated 2026-27 NFL Playoffs Bracket Picture and Standings After Joe Burrow, Bengals Clinch Berth",
+        "NFL Playoff Picture, Bracket As Week 17 Begins"
+      ],
+      "hydrogen_reasoning": "As Week 17 begins around January 1, 2027, several teams have not yet clinched postseason spots and clinching scenarios are still playing out across Week 17 and Week 18. For the market to resolve YES, all 14 currently listed teams must finish the regular season inside the playoff field without a single upset or tiebreaker flip displacing any bubble team like the Giants, Panthers, Vikings, or Steelers. Retaining the exact 14-team composition over the remaining games is substantially less likely th",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.2816,
+      "mana_to_halfway": 19.0976,
+      "stage3_passed": true,
+      "stage3_tier_mana": 7.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 2.84,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.41,
+      "counter_arguments": [
+        "The blind estimate treats all 14 teams as equally fragile bubble teams, ignoring that several teams including the Bengals have already clinched and others likely hold strong tiebreakers or multi-game leads entering the final stretch.",
+        "With only Week 18 remaining before the January 4 close date, teams currently in playoff position often win as favorites or back in when chasing teams also lose.",
+        "Assuming 14 independent coin flips ignores correlated outcomes and already-locked seeds, making 22% overly pessimistic compared to the 42.6% market price."
+      ],
+      "verdict_reason": "Blind estimate underestimates how many of the 14 slots are effectively locked or heavily favored with just one week left in the regular season.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.1305,
+      "tp50_target_prob": 0.354,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "CdsOUZccEN": {
+      "market_id": "CdsOUZccEN",
+      "question": "Bitcoin price reaches 70k USD before EOY 2027",
+      "url": "https://manifold.markets/rg26/bitcoin-price-reaches-70k-usd-befor-2p0QEhq8U0",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 10:37 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 3,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.5005,
+      "lane": "news_rss",
+      "rss_query": "Bitcoin price reaches 70k USD EOY 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "The boldest bitcoin predictions for 2027 are in \u2014 from $25,000 to $150,000 - CNBC",
+          "source": "CNBC",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        },
+        {
+          "title": "What Is Bitcoin\u2019s Price Prediction For 2027? - Forbes",
+          "source": "Forbes",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments - The Block",
+          "source": "The Block",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Bitcoin Fell Below $50,000. I Still Think It Will Top $100K by the End of 2027. - The Motley Fool",
+          "source": "The Motley Fool",
+          "pub_date": "2026-12-31",
+          "age_days": 0
+        },
+        {
+          "title": "CryptoQuant Sees $99,000 Bitcoin in 2027, but Key Factors Could Shape Its Path - Yahoo Finance",
+          "source": "Yahoo Finance",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Bitcoin Could Hit $80,000 In 2027, Expert Predicts: 2 Other Cryptos Will Do Better - TradingView",
+          "source": "TradingView",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        }
+      ],
+      "evidence_score": 8,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-4-hydrogen",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "With Bitcoin exhibiting roughly 50 to 60 percent annualized volatility, the historical first-passage probability of rallying roughly 45 percent from current levels to touch a higher barrier at any point over a full 12-month window is close ",
+      "raw_fair_prob": 0.55,
+      "shrunk_fair_prob": 0.539,
+      "hydrogen_prob": 0.539,
+      "hydrogen_confidence": "low",
+      "evidence_quotes": [
+        "Bitcoin Fell Below $50,000. I Still Think It Will Top $100K by the End of 2027.",
+        "The boldest bitcoin predictions for 2027 are in \u2014 from $25,000 to $150,000",
+        "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments"
+      ],
+      "hydrogen_reasoning": "Bitcoin recently fell below $50,000 at the end of 2026, meaning it needs roughly a 40 to 50 percent rally at any point before the end of 2027 to touch $70,000. Because the question resolves on reaching $70,000 at any time during the year rather than closing there at year-end, high crypto volatility works in favor of touching the threshold, and analysts see paths to $80,000 to $100,000+ depending on macro and Fed conditions. However, current bearish price action below $50,000 caps the probability",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.539,
+      "mana_to_halfway": null,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.5197,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "shshEpnI8O": {
+      "market_id": "shshEpnI8O",
+      "question": "Will OpenAI complete an IPO before July 1, 2027?",
+      "url": "https://manifold.markets/BenHart/will-openai-complete-an-ipo-before",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 10:19 UTC",
+      "close_utc": "2027-06-30 23:59 UTC",
+      "unique_bettors": 4,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.53,
+      "lane": "news_rss",
+      "rss_query": "OpenAI complete IPO July 1 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "OpenAI\u2019s expected IPO could bring California tax windfall: report - Crypto Briefing",
+          "source": "Crypto Briefing",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Media: OpenAI Plans to Hold an IPO in the First Half of 2027 - Incrypted",
+          "source": "Incrypted",
+          "pub_date": "2026-12-14",
+          "age_days": 18
+        },
+        {
+          "title": "OpenAI IPO date Odds & Prediction Market Analysis - CryptoSlate",
+          "source": "CryptoSlate",
+          "pub_date": "2026-12-23",
+          "age_days": 9
+        },
+        {
+          "title": "David Sacks says OpenAI IPO postponed to 2027 amid fundraising challenges - Crypto Briefing",
+          "source": "Crypto Briefing",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "OpenAI prioritizes revenue and efficiency over user growth ahead of its planned IPO - Crypto Briefing",
+          "source": "Crypto Briefing",
+          "pub_date": "2026-12-29",
+          "age_days": 3
+        },
+        {
+          "title": "Anthropic\u2019s IPO gave California an estimated $1 billion income-tax boost - Crypto Briefing",
+          "source": "Crypto Briefing",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        }
+      ],
+      "evidence_score": 8,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-4-hydrogen",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Private late-stage tech companies targeting an IPO within a specific 6-month window frequently experience delays of 3 to 12 months due to SEC review timelines, governance/financial readiness, and market windows, putting completion rates for",
+      "raw_fair_prob": 0.38,
+      "shrunk_fair_prob": 0.4064,
+      "hydrogen_prob": 0.4064,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Media: OpenAI Plans to Hold an IPO in the First Half of 2027",
+        "David Sacks says OpenAI IPO postponed to 2027 amid fundraising challenges",
+        "OpenAI prioritizes revenue and efficiency over user growth ahead of its planned IPO",
+        "Anthropic\u2019s IPO gave California an estimated $1 billion income-tax boost"
+      ],
+      "hydrogen_reasoning": "OpenAI has restructured into a PBC, prioritized revenue and efficiency ahead of a public listing, and reportedly targeted an IPO in the first half of 2027, following rival Anthropic's completed IPO. However, the deadline of June 30, 2027 is only six months away, shares must actually commence regular exchange trading before that cutoff, and reports of postponement to 2027 amid fundraising challenges indicate execution and timing risks that could easily push trading into the second half of 2027.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.4064,
+      "mana_to_halfway": 12.4061,
+      "stage3_passed": false,
+      "stage3_tier_mana": 2.0,
+      "stage3_stepped_down": true,
+      "step_down_reason": "stepped_down_from_7_to_2_slippage",
+      "slip_pp": 1.05,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.1184,
+      "tp50_target_prob": 0.4682,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "8dNcEnpz9q": {
+      "market_id": "8dNcEnpz9q",
+      "question": "Will Jensen Huang cease to be CEO of Nvidia before the end of 2027?",
+      "url": "https://manifold.markets/cash/will-jensen-huang-cease-to-be-ceo-o-pEQ6EtCIgU",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 05:46 UTC",
+      "close_utc": "2028-01-01 04:00 UTC",
+      "unique_bettors": 6,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.6041,
+      "lane": "news_rss",
+      "rss_query": "Jensen Huang cease CEO Nvidia 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Prediction: Nvidia Stock Will Trade at This Price by the End of 2027 - Nasdaq",
+          "source": "Nasdaq",
+          "pub_date": "2026-12-31",
+          "age_days": 0
+        },
+        {
+          "title": "Prediction: Nvidia Stock Will Be Worth This Much by Year-End 2027 - The Motley Fool",
+          "source": "The Motley Fool",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Jensen Huang's Year-End Letter Promises Nvidia \"Computing in Space.\" Here's What Else He Said - 24/7 Wall St.",
+          "source": "24/7 Wall St.",
+          "pub_date": "2026-12-22",
+          "age_days": 10
+        },
+        {
+          "title": "Nvidia has reduced CEO Jensen Huang\u2019s salary to $1 - TechCrunch",
+          "source": "TechCrunch",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "Jensen Huang Is Becoming Nvidia Stock\u2019s Biggest Risk - Forbes",
+          "source": "Forbes",
+          "pub_date": "2026-12-04",
+          "age_days": 28
+        },
+        {
+          "title": "Nvidia cuts CEO Jensen Huang's salary to $1 - TRT World",
+          "source": "TRT World",
+          "pub_date": "2026-12-09",
+          "age_days": 22
+        }
+      ],
+      "evidence_score": 7,
+      "clarity_score": 10,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-4-hydrogen",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Healthy founder-CEOs of major U.S. technology companies in their early sixties step down or depart within any given 12-month period at a very low base rate of roughly 2 to 4 percent.",
+      "raw_fair_prob": 0.04,
+      "shrunk_fair_prob": 0.1412,
+      "hydrogen_prob": 0.1412,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "Nvidia has reduced CEO Jensen Huang\u2019s salary to $1",
+        "Jensen Huang Is Becoming Nvidia Stock\u2019s Biggest Risk"
+      ],
+      "hydrogen_reasoning": "Jensen Huang remains actively engaged as Nvidia's founder-CEO, recently issuing a forward-looking year-end letter and moving to a $1 nominal salary, a classic founder-CEO alignment practice rather than an exit signal. There is no indication of imminent retirement, health issues, or succession handover in 2027, leaving only tail risks such as unexpected health events or unforeseen corporate crises.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.1412,
+      "mana_to_halfway": 48.7939,
+      "stage3_passed": true,
+      "stage3_tier_mana": 12.0,
+      "stage3_stepped_down": true,
+      "step_down_reason": "stepped_down_from_15_to_12_max_slip_pp",
+      "slip_pp": 6.76,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.56,
+      "counter_arguments": [
+        "The wording only requires Huang to cease being CEO, meaning a transition to Executive Chairman or Chairman of the Board while remaining at Nvidia resolves YES.",
+        "A move to a $1 salary alongside critical commentary like Forbes warning he is becoming Nvidia's biggest risk could reflect governance pressure or an active succession setup rather than business-as-usual continuity.",
+        "Extrapolating a 4% tail-risk base rate ignores unpriced succession signals or board dynamics over a full 12-month horizon in 2027."
+      ],
+      "verdict_reason": "Blind estimate conflates stepping down from the CEO title with retiring from the company and ignores governance and succession signals reflected in Manifold's 60.4% price.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.4294,
+      "tp50_target_prob": 0.3726,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "l5ytLOggq5": {
+      "market_id": "l5ytLOggq5",
+      "question": "Will Haiti hold an election in 2027?",
+      "url": "https://manifold.markets/cash/will-haiti-hold-an-election-in-2027",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 05:12 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 2,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.3702,
+      "lane": "news_rss",
+      "rss_query": "Haiti hold election 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "14 candidates left off Haiti\u2019s partial list of presidential hopefuls - The Haitian Times",
+          "source": "The Haitian Times",
+          "pub_date": "2026-12-27",
+          "age_days": 5
+        },
+        {
+          "title": "Elections to Watch in 2027 - Foreign Policy",
+          "source": "Foreign Policy",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Elections to watch in 2027 - GZERO Media",
+          "source": "GZERO Media",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        },
+        {
+          "title": "Rubio: Haiti Cannot Hold Credible Elections While Gangs Control Half of Port-au-Prince - Latin Times",
+          "source": "Latin Times",
+          "pub_date": "2026-12-10",
+          "age_days": 22
+        },
+        {
+          "title": "Haiti\u2019s July 2027 elections at risk unless security improves by March, OAS chief warns - Antigua News",
+          "source": "Antigua News",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "EDE calls for elections in late 2027 and political dialogue - Juno7",
+          "source": "Juno7",
+          "pub_date": "2026-12-16",
+          "age_days": 16
+        }
+      ],
+      "evidence_score": 8,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-4-hydrogen",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Haiti has not held national elections since 2016 and has repeatedly postponed every planned election cycle since 2019 due to political instability and armed gang violence, giving a low historical completion rate for scheduled dates.",
+      "raw_fair_prob": 0.35,
+      "shrunk_fair_prob": 0.383,
+      "hydrogen_prob": 0.383,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "14 candidates left off Haiti\u2019s partial list of presidential hopefuls",
+        "Haiti\u2019s July 2027 elections at risk unless security improves by March, OAS chief warns",
+        "Rubio: Haiti Cannot Hold Credible Elections While Gangs Control Half of Port-au-Prince",
+        "EDE calls for elections in late 2027 and political dialogue"
+      ],
+      "hydrogen_reasoning": "Preparations for 2027 elections are visibly underway, including the release of a partial list of presidential hopefuls and a nominal July 2027 target tracked by foreign policy observers. Nonetheless, severe security obstacles persist with gangs controlling half of Port-au-Prince, prompting warnings from the OAS chief that the July timeline is at risk without security gains by March and skepticism from the U.S. Secretary of State. Even if pushed from July to late 2027, Haiti's multi-year pattern ",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.383,
+      "mana_to_halfway": 1.0567,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.3766,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "Sz8CRNc8El": {
+      "market_id": "Sz8CRNc8El",
+      "question": "Bitcoin price reaches 80k USD before EOY 2027",
+      "url": "https://manifold.markets/rg26/bitcoin-price-reaches-80k-usd-befor-tp2ZLIzc6d",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 10:38 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 3,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.3682,
+      "lane": "news_rss",
+      "rss_query": "Bitcoin price reaches 80k USD EOY 2027",
+      "rss_count": 3,
+      "rss_headlines": [
+        {
+          "title": "CryptoQuant sees bitcoin reaching up to $99,000 in 2027, depending on Fed and quantum progress - PrimeXBT",
+          "source": "PrimeXBT",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Bitcoin price prediction 2027: Will BTC USD hit $100,000 after the New Year begins or is another 2022-styl - The Economic Times",
+          "source": "The Economic Times",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        },
+        {
+          "title": "Bitcoin (BTC) Price Prediction 2027, 2028 \u2013 2030: How High Will BTC Price Go? - Coinpedia",
+          "source": "Coinpedia",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        }
+      ],
+      "evidence_score": 7,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Historically, Bitcoin experiences strong multi-year cycles, and reaching price thresholds within a 15-25% band of recent consensus targets over a full year has a base rate near 75-85%.",
+      "raw_fair_prob": 0.86,
+      "shrunk_fair_prob": 0.7808,
+      "hydrogen_prob": 0.7808,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "CryptoQuant sees bitcoin reaching up to $99,000 in 2027, depending on Fed and quantum progress",
+        "Bitcoin price prediction 2027: Will BTC USD hit $100,000 after the New Year begins or is another 2022-styl"
+      ],
+      "hydrogen_reasoning": "Analyst models and projections heading into 2027 discuss price targets in the $99,000 to $100,000 range. For Bitcoin to touch $80,000 at any point before EOY 2027 requires either maintaining current elevated price bands or recovering moderately during the year. Given Bitcoin's historical volatility and upper-range projections, the probability of crossing $80k at least once prior to EOY 2027 is high.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.7808,
+      "mana_to_halfway": 39.8582,
+      "stage3_passed": true,
+      "stage3_tier_mana": 12.0,
+      "stage3_stepped_down": true,
+      "step_down_reason": "stepped_down_from_15_to_12_max_slip_pp",
+      "slip_pp": 7.01,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.37,
+      "counter_arguments": [
+        "The blind reasoning hallucinates that Bitcoin only needs to maintain elevated bands or recover moderately, without verifying the actual late-2026 spot price.",
+        "Headlines across the market set point to Fed rate hikes, quantum-computing fears, and MSTR dropping near $84, suggesting a depressed crypto macro environment rather than an easy path to $80k.",
+        "Analyst targets up to $99k are upper-bound promotional headlines, while another headline explicitly warns of a 2022-style bear market; additionally, the market lacks a defined price source or exchange specification."
+      ],
+      "verdict_reason": "Blind estimate relies on bullish price-target clickbait and ignores macro headwinds and bear-market context that explain Manifold's 36.8% price.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.3781,
+      "tp50_target_prob": 0.5745,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "69POd9gOPO": {
+      "market_id": "69POd9gOPO",
+      "question": "Will Jensen leave Nvidia again in 2027?",
+      "url": "https://manifold.markets/Bayesian/will-jensen-leave-again-in-2027",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 19:41 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 8,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.4133,
+      "lane": "news_rss",
+      "rss_query": "Jensen leave Nvidia again 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Jensen Huang's odds of exiting Nvidia again are nearly a coin flip as a key Nvidia filing deadline looms - Yahoo Finance",
+          "source": "Yahoo Finance",
+          "pub_date": "2026-12-08",
+          "age_days": 24
+        },
+        {
+          "title": "Too Soon to Buy Nvidia Stock? Investors Bet On Another Jensen Huang CEO Exit - BeInCrypto",
+          "source": "BeInCrypto",
+          "pub_date": "2026-12-17",
+          "age_days": 14
+        },
+        {
+          "title": "Prediction: Nvidia Will Be Forced to Move On From Jensen Huang - The Motley Fool",
+          "source": "The Motley Fool",
+          "pub_date": "2026-12-12",
+          "age_days": 20
+        },
+        {
+          "title": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony - CNBC",
+          "source": "CNBC",
+          "pub_date": "2026-12-04",
+          "age_days": 28
+        },
+        {
+          "title": "Odds jump on another Jensen Huang exit after Senate grilling (NVDA:NASDAQ) - Seeking Alpha",
+          "source": "Seeking Alpha",
+          "pub_date": "2026-12-04",
+          "age_days": 28
+        },
+        {
+          "title": "Jensen Huang May Quit Nvidia Again? Odds Rise After Tough US Senate Hearing - NDTV",
+          "source": "NDTV",
+          "pub_date": "2026-12-05",
+          "age_days": 27
+        }
+      ],
+      "evidence_score": 8,
+      "clarity_score": 7,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Executive turnover at mega-cap tech firms within a single calendar year is typically under 10%, though under regulatory or congressional scrutiny it rises to 25-35%.",
+      "raw_fair_prob": 0.42,
+      "shrunk_fair_prob": 0.4376,
+      "hydrogen_prob": 0.4376,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Jensen Huang's odds of exiting Nvidia again are nearly a coin flip as a key Nvidia filing deadline looms",
+        "Odds jump on another Jensen Huang exit after Senate grilling (NVDA:NASDAQ)"
+      ],
+      "hydrogen_reasoning": "Headlines report that betting markets and market analysts assess the odds of Huang stepping down again as 'nearly a coin flip' following contentious Senate testimony and imminent regulatory filings. However, founder-CEOs rarely leave voluntarily without an extraordinary impasse, and media rhetoric often exaggerates executive departure risks.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.4376,
+      "mana_to_halfway": 21.1738,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.4255,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "wjgIKLE8Cj": {
+      "market_id": "wjgIKLE8Cj",
+      "question": "Will Trump visit Moscow (capital of Russia) in 2027",
+      "url": "https://manifold.markets/bessarabov/will-trump-visit-moscow-in-2027",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 12:01 UTC",
+      "close_utc": "2028-01-02 23:59 UTC",
+      "unique_bettors": 8,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.1683,
+      "lane": "news_rss",
+      "rss_query": "Trump visit Moscow capital Russia 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Ukraine's Zelensky urges US pressure on Russia as Trump threatens more funding cuts - France 24",
+          "source": "France 24",
+          "pub_date": "2026-12-08",
+          "age_days": 24
+        },
+        {
+          "title": "Mystery As Trump Admin Plane Lands Twice In Moscow In Three Days - Newsweek",
+          "source": "Newsweek",
+          "pub_date": "2026-12-08",
+          "age_days": 24
+        },
+        {
+          "title": "US asked Ukraine not to strike Moscow during FBI Director Kash Patel's unannounced visit to Moscow - The Kyiv Independent",
+          "source": "The Kyiv Independent",
+          "pub_date": "2026-12-10",
+          "age_days": 22
+        },
+        {
+          "title": "'New Year's capital' Sydney ushers in 2027 with fireworks - ABS-CBN",
+          "source": "ABS-CBN",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Amid Zelenskyy\u2019s charge of Trump backing Putin, FBI chief\u2019s \u2018mystery\u2019 visit to Moscow - The Indian Express",
+          "source": "The Indian Express",
+          "pub_date": "2026-12-11",
+          "age_days": 21
+        },
+        {
+          "title": "US government plane makes unannounced visit to Moscow - The Kyiv Independent",
+          "source": "The Kyiv Independent",
+          "pub_date": "2026-12-06",
+          "age_days": 26
+        }
+      ],
+      "evidence_score": 7,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Sitting U.S. presidents rarely travel to Moscow, especially during active geopolitical conflict and sanctions regimes (annual probability below 5%).",
+      "raw_fair_prob": 0.16,
+      "shrunk_fair_prob": 0.2348,
+      "hydrogen_prob": 0.2348,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Mystery As Trump Admin Plane Lands Twice In Moscow In Three Days",
+        "US asked Ukraine not to strike Moscow during FBI Director Kash Patel's unannounced visit to Moscow"
+      ],
+      "hydrogen_reasoning": "Both 2025 and 2026 resolved NO for this exact visit. While high-level administration officials such as Kash Patel have made unannounced trips to Moscow indicating backchannel diplomacy, an official presidential visit to Moscow faces severe domestic political resistance, security complications, and diplomatic norms favoring neutral third-country summits (e.g., Geneva or the Middle East).",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.2348,
+      "mana_to_halfway": 52.583,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.2015,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "ht6AluqS8d": {
+      "market_id": "ht6AluqS8d",
+      "question": "Will Strategy (MSTR) close at $100.00 or more on any day in 2027?",
+      "url": "https://manifold.markets/Jack1/will-strategy-mstr-close-at-10000-o",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 06:14 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 0,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.5,
+      "lane": "news_rss",
+      "rss_query": "Strategy MSTR close $100.00 day 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Sources section ends with nothing. - Quantisnow",
+          "source": "Quantisnow",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Options Whale Alert: $104K Bullish Short Put Opened on $MSTR - Moomoo",
+          "source": "Moomoo",
+          "pub_date": "2026-12-14",
+          "age_days": 17
+        },
+        {
+          "title": "Citi Slashes Strategy Price Target By More Than Half As AI Quantum Fears Weigh On Bitcoin\u2019s 2027 Outlook - TradingView",
+          "source": "TradingView",
+          "pub_date": "2026-12-18",
+          "age_days": 14
+        },
+        {
+          "title": "Strategy\u2019s Valuation Premium Could Become Its Biggest Stock Catalyst - 24/7 Wall St.",
+          "source": "24/7 Wall St.",
+          "pub_date": "2026-12-11",
+          "age_days": 21
+        },
+        {
+          "title": "Strategy: Bitcoin At Book Value, After The Forced Sellers Have Left (NASDAQ:MSTR) - Seeking Alpha",
+          "source": "Seeking Alpha",
+          "pub_date": "2026-12-03",
+          "age_days": 29
+        },
+        {
+          "title": "An analyst recommends Strategy near $84, citing... - Pluang",
+          "source": "Pluang",
+          "pub_date": "2026-12-03",
+          "age_days": 29
+        }
+      ],
+      "evidence_score": 6,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "High-beta equities trading within 20% of a milestone price target over a 12-month horizon reach that target approximately 70-80% of the time.",
+      "raw_fair_prob": 0.77,
+      "shrunk_fair_prob": 0.7106,
+      "hydrogen_prob": 0.7106,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "An analyst recommends Strategy near $84, citing...",
+        "Options Whale Alert: $104K Bullish Short Put Opened on $MSTR"
+      ],
+      "hydrogen_reasoning": "Strategy is trading around $84 as of late 2026, meaning it requires less than a 20% gain at regular market close on any single day during the entire year of 2027 to trigger YES. Given Strategy's extreme beta relative to Bitcoin and overall high volatility, touching and closing at $100 or above on at least one trading day across ~252 trading sessions is very likely.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.7106,
+      "mana_to_halfway": 238.3739,
+      "stage3_passed": true,
+      "stage3_tier_mana": 30.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 1.48,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.5,
+      "counter_arguments": [
+        "The $84 price anchor cited from December 3 is nearly a month stale by January 1, and a December 18 Citi note slashed the price target by more than half amid quantum fears.",
+        "Strategy's mNAV premium has compressed toward book value, reducing the leveraged upside beta it historically had during rallies while preserving downside risk.",
+        "The resolution requires an official regular-session closing price of $100.00 or higher, so intraday or after-hours spikes do not count."
+      ],
+      "verdict_reason": "Blind estimate anchors on a stale early-December stock price and ignores valuation-premium compression and late-December bearish catalysts.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.2032,
+      "tp50_target_prob": 0.6053,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "znqc58zqs2": {
+      "market_id": "znqc58zqs2",
+      "question": "Will Ethereum reach 3k USD in 2027",
+      "url": "https://manifold.markets/JasonMendoza2008/will-ethereum-reach-3k-usd-in-2027",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 17:59 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 5,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.29,
+      "lane": "news_rss",
+      "rss_query": "Ethereum reach 3k USD 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Could Ethereum Reach $2,000 After Reclaiming Its 50-Day Average? - 24/7 Wall St.",
+          "source": "24/7 Wall St.",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Ethereum Price Prediction: Can ETH Reach $2,500 as Its Network Activity Grows 54%? - Coinpaper",
+          "source": "Coinpaper",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "CryptoQuant sees bitcoin reaching up to $99,000 in 2027, depending on Fed and quantum progress - PrimeXBT",
+          "source": "PrimeXBT",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Ethereum price in 2027 and how much ground ETH could realistically recover - Crypto News",
+          "source": "Crypto News",
+          "pub_date": "2026-12-27",
+          "age_days": 5
+        },
+        {
+          "title": "Ethereum (ETH) Price Prediction: Today, This Week, 2027 to 2040 - CoinDCX",
+          "source": "CoinDCX",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        },
+        {
+          "title": "Ethereum Price Prediction 2027: ETH Needs $1,625 Before It Can Target $2,030 - FXLeaders",
+          "source": "FXLeaders",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        }
+      ],
+      "evidence_score": 7,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Major cryptocurrencies double from their prevailing price level within a one-year window roughly 30-40% of the time.",
+      "raw_fair_prob": 0.38,
+      "shrunk_fair_prob": 0.4064,
+      "hydrogen_prob": 0.4064,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Could Ethereum Reach $2,000 After Reclaiming Its 50-Day Average?",
+        "Ethereum Price Prediction 2027: ETH Needs $1,625 Before It Can Target $2,030",
+        "Ethereum Price Prediction: Can ETH Reach $2,500 as Its Network Activity Grows 54%?"
+      ],
+      "hydrogen_reasoning": "Reports from early 2027 place Ethereum's price around $1,500 to $1,600, with analysts focusing on near-term targets of $2,000 to $2,500. Reaching $3,000 requires roughly doubling its current price level. While feasible during an extended crypto market rally, it remains an ambitious target given subdued sentiment and macro headwinds discussed in the reports.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.4064,
+      "mana_to_halfway": 9.1797,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.3482,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "Z8ttdnsNqn": {
+      "market_id": "Z8ttdnsNqn",
+      "question": "Will\u00a0there\u00a0be\u00a0a\u00a0U.S.\u00a0federal\u00a0government\u00a0shutdown\u00a0in\u00a0Q1\u00a02027?",
+      "url": "https://manifold.markets/NestorHernandez/willtherebeausfederalgovernmentshut",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 17:23 UTC",
+      "close_utc": "2027-04-01 03:59 UTC",
+      "unique_bettors": 5,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.5082,
+      "lane": "news_rss",
+      "rss_query": "there U.S federal government shutdown Q1 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "House releases narrow funding bill to prevent shutdown - The Hill",
+          "source": "The Hill",
+          "pub_date": "2026-12-08",
+          "age_days": 24
+        },
+        {
+          "title": "Stellantis wants to blame EVs, the truth is nobody wants ANYTHING they make - Electrek",
+          "source": "Electrek",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "The Fed is expected to raise interest rates today. How many more hikes could follow in 2027? - CBS News",
+          "source": "CBS News",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "Stocks Recover as Chipmakers Rally and Bond Yields Fall - TradingView",
+          "source": "TradingView",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "Stellantis to slash production at North American plants, including in Windsor, in early 2027 - CBC",
+          "source": "CBC",
+          "pub_date": "2026-12-14",
+          "age_days": 18
+        },
+        {
+          "title": "Bank of America delivers stunning verdict on 2027 economy - TheStreet",
+          "source": "TheStreet",
+          "pub_date": "2026-12-02",
+          "age_days": 30
+        }
+      ],
+      "evidence_score": 6,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Historically, U.S. federal government shutdowns occur in approximately 10-20% of fiscal quarters subject to spending deadlines.",
+      "raw_fair_prob": 0.22,
+      "shrunk_fair_prob": 0.2816,
+      "hydrogen_prob": 0.2816,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "House releases narrow funding bill to prevent shutdown"
+      ],
+      "hydrogen_reasoning": "Congress faced standard funding deadlines entering late 2026 and advanced narrow stopgap legislation. While polarized legislative environments routinely threaten shutdowns and push negotiations to the brink, full or partial lapses are typically resolved via continuing resolutions or compromise omnibus packages before agencies actually shutter.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.2816,
+      "mana_to_halfway": 25.411,
+      "stage3_passed": true,
+      "stage3_tier_mana": 7.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 3.43,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.5,
+      "counter_arguments": [
+        "The cited December 8 narrow funding bill headline is over three weeks stale and likely represents a short-term continuing resolution that pushes the funding cliff directly into Q1 2027.",
+        "Resolution rules count any partial shutdown, including brief weekend or single-agency lapses reported by major outlets or OPM.",
+        "Relying on a generic historical base rate that shutdowns are usually avoided ignores heightened polarization and the recurring risk of brief lapses during Q1 funding deadlines."
+      ],
+      "verdict_reason": "Blind estimate misreads a December stopgap bill as resolution of shutdown risk when it typically sets up a Q1 funding cliff where even a partial lapse triggers YES.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.2094,
+      "tp50_target_prob": 0.3949,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "L0q6cclP9u": {
+      "market_id": "L0q6cclP9u",
+      "question": "Will Cyberpunk 2 release before the end of 2028?",
+      "url": "https://manifold.markets/strutheo/will-cyberpunk-2-release-before-the-UtnIsEQUd6",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 16:33 UTC",
+      "close_utc": "2028-12-31 23:59 UTC",
+      "unique_bettors": 6,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.2327,
+      "lane": "news_rss",
+      "rss_query": "Cyberpunk 2 release 2028",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "The Witcher 4: CD Projekt Red Officially Addresses Nintendo Switch 2 Release - FandomWire",
+          "source": "FandomWire",
+          "pub_date": "2026-12-16",
+          "age_days": 16
+        },
+        {
+          "title": "The Witcher 4 teased for Game Awards return ahead of 2028 launch - Softonic",
+          "source": "Softonic",
+          "pub_date": "2026-12-05",
+          "age_days": 27
+        },
+        {
+          "title": "CDPR Reveals Huge Development Updates for The Witcher 4 & Cyberpunk 2 - TechJuice",
+          "source": "TechJuice",
+          "pub_date": "2026-12-19",
+          "age_days": 13
+        },
+        {
+          "title": "CD Projekt Red Reiterates It Has No Plans for New Cyberpunk 2077 Expansions - se7en.ws",
+          "source": "se7en.ws",
+          "pub_date": "2026-12-10",
+          "age_days": 22
+        },
+        {
+          "title": "CD Projekt Red Reportedly Eyes IP Purchases as Cyberpunk 2077 Expansions End - Happy Gamer",
+          "source": "Happy Gamer",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "The Witcher 4 CFO Responds as Switch 2 Plans Remain Too Early - JournalArta",
+          "source": "JournalArta",
+          "pub_date": "2026-12-16",
+          "age_days": 16
+        }
+      ],
+      "evidence_score": 7,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "AAA open-world RPG sequels by CD Projekt Red historically require 5 to 7 years of development.",
+      "raw_fair_prob": 0.18,
+      "shrunk_fair_prob": 0.2504,
+      "hydrogen_prob": 0.2504,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "The Witcher 4 teased for Game Awards return ahead of 2028 launch - Softonic [Softonic] (2026-12-05)",
+        "CDPR Reveals Huge Development Updates for The Witcher 4 & Cyberpunk 2 - TechJuice [TechJuice] (2026-12-19)"
+      ],
+      "hydrogen_reasoning": "CD Projekt Red is currently prioritizing The Witcher 4 (Project Polaris), which itself is targeting a launch around 2027-2028. Cyberpunk 2 (Project Orion), led primarily by the newer Boston studio, entered early development much later and is virtually certain to launch after The Witcher 4, making a release before the end of 2028 very unlikely given CDPR's typical multi-year production timelines.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.2504,
+      "mana_to_halfway": 1.3618,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.2416,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "nIsRShCqNu": {
+      "market_id": "nIsRShCqNu",
+      "question": "Will NVIDIA officially announce consumer GeForce RTX 60-series desktop GPUs at CES 2027?",
+      "url": "https://manifold.markets/IshanChhatbar/will-nvidia-officially-announce-con",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 13:21 UTC",
+      "close_utc": "2027-01-09 23:59 UTC",
+      "unique_bettors": 7,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.0596,
+      "lane": "news_rss",
+      "rss_query": "NVIDIA officially announce consumer GeForce RTX 60-series desktop GPUs CES",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "It\u2019s Rumored That NVIDIA's Consumer Rubin GPUs, aka RTX 60 Series, Now Have \u201cSchedules,\u201d and We Should Be Optimistic About a 2028 Release - The FPS Review",
+          "source": "The FPS Review",
+          "pub_date": "2026-12-02",
+          "age_days": 30
+        },
+        {
+          "title": "ASUS drops \"next-generation graphics cards\" from CES 2027 announcement - VideoCardz.com",
+          "source": "VideoCardz.com",
+          "pub_date": "2026-12-27",
+          "age_days": 5
+        },
+        {
+          "title": "A surge of leaks surrounding NVIDIA's new RTX 60 series graphics cards has emerged; will there be a surprise in two weeks? - Moomoo",
+          "source": "Moomoo",
+          "pub_date": "2026-12-25",
+          "age_days": 7
+        },
+        {
+          "title": "HWiNFO changelog lists early NVIDIA Rubin GPU support amid GeForce RTX 60 series rumors - TweakTown",
+          "source": "TweakTown",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027. - GameGPU",
+          "source": "GameGPU",
+          "pub_date": "2026-12-19",
+          "age_days": 13
+        },
+        {
+          "title": "Nvidia RTX 60 Series: Rubin GPU Rumors, Unconfirmed Specs and RTX 50 Prices - Windows Forum",
+          "source": "Windows Forum",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        }
+      ],
+      "evidence_score": 7,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "NVIDIA consumer GPU architecture cycles typically occur every 2 to 2.5 years, often aligning with major events like CES.",
+      "raw_fair_prob": 0.32,
+      "shrunk_fair_prob": 0.3596,
+      "hydrogen_prob": 0.3596,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "It\u2019s Rumored That NVIDIA's Consumer Rubin GPUs, aka RTX 60 Series, Now Have \u201cSchedules,\u201d and We Should Be Optimistic About a 2028 Release - The FPS Review [The FPS Review] (2026-12-02)",
+        "ASUS drops \"next-generation graphics cards\" from CES 2027 announcement - VideoCardz.com [VideoCardz.com] (2026-12-27)"
+      ],
+      "hydrogen_reasoning": "While RTX 50 launched at CES 2025, suggesting a theoretical 2-year cadence, multiple reliable reporting outlets and board partner actions indicate that desktop RTX 60 series is either targeting late 2027 or 2028. ASUS pulling mentions of next-generation cards right before CES 2027 strongly suggests desktop consumer RTX 60 announcements will not take place during the event.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.3596,
+      "mana_to_halfway": 26.3272,
+      "stage3_passed": true,
+      "stage3_tier_mana": 12.0,
+      "stage3_stepped_down": true,
+      "step_down_reason": "stepped_down_from_15_to_12_max_slip_pp",
+      "slip_pp": 6.18,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.06,
+      "counter_arguments": [
+        "The blind estimate's own reasoning cites strong evidence against an announcement, including ASUS removing next-gen GPU references from its CES 2027 materials and reports targeting 2028, yet assigns an inexplicably high 32% raw probability.",
+        "Resolution criteria strictly require an official consumer desktop RTX 60-series product announcement during Jan 4-9, excluding teasers, laptops, RTX 50 refreshes, and datacenter Rubin announcements.",
+        "With CES 2027 only days away, the absence of confirmed AIB partner readiness makes 6% far more calibrated than 32%."
+      ],
+      "verdict_reason": "Blind probability of 32% directly contradicts its own bearish evidence and underweights the strict desktop-only, no-teaser resolution criteria.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.2741,
+      "tp50_target_prob": 0.2096,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "VofXQXpD4o": {
+      "market_id": "VofXQXpD4o",
+      "question": "Will S&P 500 increase in 2028? (next year)",
+      "url": "https://manifold.markets/bessarabov/will-sp-500-increase-in-2028",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 11:41 UTC",
+      "close_utc": "2029-01-02 23:59 UTC",
+      "unique_bettors": 3,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.6388,
+      "lane": "news_rss",
+      "rss_query": "500 increase 2028 next year",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know. - Nasdaq",
+          "source": "Nasdaq",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Broadcom Could Miss My 2028 EPS Estimate By $3 And Still Be A $500 Stock (NASDAQ:AVGO) - Seeking Alpha",
+          "source": "Seeking Alpha",
+          "pub_date": "2026-12-25",
+          "age_days": 7
+        },
+        {
+          "title": "S&P 500 Forecast: Where Could the Index Be by the End of 2028? - Yahoo Finance",
+          "source": "Yahoo Finance",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "Goldman Sachs Turns Bearish on S&P 500 Outlook: 2028 Earnings Growth Seen Halving to 11%, With Nvidia Alone Driving a Fifth of the Momentum - BigGo Finance",
+          "source": "BigGo Finance",
+          "pub_date": "2026-12-06",
+          "age_days": 26
+        },
+        {
+          "title": "Jay Hatfield on S&P 500 9,000, the Fed and stock picks - Opening Bell Daily",
+          "source": "Opening Bell Daily",
+          "pub_date": "2026-12-08",
+          "age_days": 24
+        },
+        {
+          "title": "Is 2028 the AI tipping point? Goldman Sachs warns of slowing S&P earnings, with growth still reliant on a few tech giants! - Moomoo",
+          "source": "Moomoo",
+          "pub_date": "2026-12-06",
+          "age_days": 26
+        }
+      ],
+      "evidence_score": 6,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Historically, the S&P 500 records a positive annual return approximately 73% of calendar years.",
+      "raw_fair_prob": 0.72,
+      "shrunk_fair_prob": 0.6716,
+      "hydrogen_prob": 0.6716,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Goldman Sachs Turns Bearish on S&P 500 Outlook: 2028 Earnings Growth Seen Halving to 11%, With Nvidia Alone Driving a Fifth of the Momentum - BigGo Finance [BigGo Finance] (2026-12-06)",
+        "S&P 500 Forecast: Where Could the Index Be by the End of 2028? - Yahoo Finance [Yahoo Finance] (2026-12-09)"
+      ],
+      "hydrogen_reasoning": "Over long horizons, the broader US equity market exhibits a strong upward drift driven by inflation and corporate earnings growth. Even conservative projections like Goldman Sachs still project double-digit earnings growth for 2028, aligning close to the unconditional historical win rate.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.6716,
+      "mana_to_halfway": 48.5588,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.6552,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "gsOU8c9y5z": {
+      "market_id": "gsOU8c9y5z",
+      "question": "Will at least 100,000 games be released on Steam in 2027?",
+      "url": "https://manifold.markets/jimbot/will-at-least-100000-games-be-relea",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 08:17 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 6,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.5316,
+      "lane": "news_rss",
+      "rss_query": "least 100 000 games released Steam 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Jeremy's most anticipated PC games for 2027 - Rock Paper Shotgun",
+          "source": "Rock Paper Shotgun",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "\"Think you can make a better game than Concord?\": Asmongold launches $100,000 AI game jam - Inven Global",
+          "source": "Inven Global",
+          "pub_date": "2026-12-30",
+          "age_days": 1
+        },
+        {
+          "title": "Mark's most anticipated PC games for 2027 - Rock Paper Shotgun",
+          "source": "Rock Paper Shotgun",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        },
+        {
+          "title": "Steam 2026 Summary: How Many \"Games\" Exist Among 30,000 Releases and How the Increase in Supply is Changing the Platform's Economy - WN Hub",
+          "source": "WN Hub",
+          "pub_date": "2026-12-11",
+          "age_days": 21
+        },
+        {
+          "title": "LINE Games Approves Paid-In Capital Increase Targeting Kakao Games - Inven Global",
+          "source": "Inven Global",
+          "pub_date": "2026-12-14",
+          "age_days": 18
+        },
+        {
+          "title": "Ananta PC Requirements, Release Time and Steam Deck Status - Outsider Gaming",
+          "source": "Outsider Gaming",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        }
+      ],
+      "evidence_score": 5,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Annual Steam game releases have grown at 20-30% compound annual growth, reaching ~36,144 games in 2026.",
+      "raw_fair_prob": 0.14,
+      "shrunk_fair_prob": 0.2192,
+      "hydrogen_prob": 0.2192,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "Baseline as of January 1, 2027: 36,144 in 2026; 21,132 in 2025; 18,392 in 2024. 100,000 would imply approximately 177% year-over-year growth.",
+        "Steam 2026 Summary: How Many \"Games\" Exist Among 30,000 Releases and How the Increase in Supply is Changing the Platform's Economy - WN Hub [WN Hub] (2026-12-11)"
+      ],
+      "hydrogen_reasoning": "Reaching 100,000 game releases in 2027 would require an unprecedented 177% year-over-year increase (~274 games released per day). Despite lower barriers from generative AI tools, Steam Direct requires a $100 submission fee per title and Valve maintains platform limits and review delays, making nearly tripling the annual output in twelve months improbable.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.2192,
+      "mana_to_halfway": 351.1927,
+      "stage3_passed": true,
+      "stage3_tier_mana": 60.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 3.09,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.51,
+      "counter_arguments": [
+        "Steam annual releases accelerated sharply from +15% in 2025 (21,132) to +71% in 2026 (36,144), demonstrating non-linear exponential growth rather than a static baseline.",
+        "The SteamDB metric explicitly includes limited games, which is the exact category flooded by low-effort AI-generated titles and automated submissions.",
+        "Recent catalysts like high-profile $100,000 AI game jams and cheaper agentic game-building tools can rapidly overwhelm a modest $100 Steam Direct fee over 12 months."
+      ],
+      "verdict_reason": "Blind estimate relies on linear intuition and underestimates the accelerating exponential curve in SteamDB limited-game releases driven by AI game-creation tools.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.2969,
+      "tp50_target_prob": 0.3754,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "yA9d2uZhE0": {
+      "market_id": "yA9d2uZhE0",
+      "question": "Is the new Tesla Optimus video Real?",
+      "url": "https://manifold.markets/FreshFrier/is-the-new-tesla-optimus-video-real",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 10:59 UTC",
+      "close_utc": "2028-12-31 10:52 UTC",
+      "unique_bettors": 7,
+      "liquidity_mana": 300.0,
+      "market_prob": 0.7839,
+      "lane": "news_rss",
+      "rss_query": "Tesla Optimus video Real",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Tesla Defends Optimus Soccer Demo After Viewers Call It Fake - HotHardware",
+          "source": "HotHardware",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Tesla Gave Us a Video of Robots Playing Soccer and No Reason to Believe It\u2019s Not Fake - Inc.com",
+          "source": "Inc.com",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Tesla posts the first videos of its new Optimus humanoids playing a soccer match - Business Insider",
+          "source": "Business Insider",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Tesla AI Chief Mocks Theory That Optimus Soccer Video Shows Humans - eletric-vehicles.com",
+          "source": "eletric-vehicles.com",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Tesla's Optimus Gen 3 Robots Play Soccer, Demo Other Work Tasks - Gizmodo",
+          "source": "Gizmodo",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Tesla Finally Shows Optimus Gen 3: Soccer, Sofas, And Sorting Groceries - Forbes",
+          "source": "Forbes",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        }
+      ],
+      "evidence_score": 8,
+      "clarity_score": 7,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Mainstream media investigations definitively proving fraud or staged claims in major corporate tech demos occur in roughly 20-30% of high-profile controversies.",
+      "raw_fair_prob": 0.68,
+      "shrunk_fair_prob": 0.6404,
+      "hydrogen_prob": 0.6404,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Tesla Defends Optimus Soccer Demo After Viewers Call It Fake - HotHardware [HotHardware] (2027-01-01)",
+        "Tesla AI Chief Mocks Theory That Optimus Soccer Video Shows Humans - eletric-vehicles.com [eletric-vehicles.com] (2027-01-01)"
+      ],
+      "hydrogen_reasoning": "The market resolves NO only if a credible mainstream news outlet confirms that Tesla's specific autonomous/no-teleop claim was an outright lie. Deep reinforcement learning for humanoid robot soccer has been technically feasible for several years (e.g., DeepMind). While internet skepticism is high, cherry-picked autonomous runs still satisfy the criteria, and proving deliberate teleoperation or compute falsehoods requires whistleblowers or conclusive investigative proof that rarely materializes.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.6404,
+      "mana_to_halfway": 30.589,
+      "stage3_passed": true,
+      "stage3_tier_mana": 15.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 3.45,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.78,
+      "counter_arguments": [
+        "The resolution criteria strongly favor YES because the market resolves YES if Optimus Gen 3 independently demonstrates this level of capability even unreliably before late 2028, which gives Tesla nearly two full years to achieve a working d",
+        "Mainstream news outlets rarely publish definitive statements calling a corporate tech demo an outright lie without leaked internal documents or whistleblowers; skeptical commentary like the Inc.com piece does not meet the NO threshold.",
+        "Cherry-picked autonomous runs without teleoperation would still satisfy the quoted claim and avoid triggering a NO resolution."
+      ],
+      "verdict_reason": "The blind estimate underweights the heavy YES asymmetry in the resolution rules and the nearly two-year window until December 2028, making Manifold's 78.4% price well-calibrated.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.1268,
+      "tp50_target_prob": 0.7121,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "zyysE68yU6": {
+      "market_id": "zyysE68yU6",
+      "question": "Daniel Ortega dies before 2028?",
+      "url": "https://manifold.markets/DudleyDOODOO/daniel-ortega-dies-before-2028",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 13:20 UTC",
+      "close_utc": "2027-12-31 11:00 UTC",
+      "unique_bettors": 0,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.29,
+      "lane": "news_rss",
+      "rss_query": "Daniel Ortega dies 2028",
+      "rss_count": 3,
+      "rss_headlines": [
+        {
+          "title": "Nicaragua\u2019s Ortega hospitalized in serious condition as death rumors swirl - Miami Herald",
+          "source": "Miami Herald",
+          "pub_date": "2026-12-14",
+          "age_days": 18
+        },
+        {
+          "title": "What Happens to Costa Rica if Daniel Ortega Dies - The Tico Times",
+          "source": "The Tico Times",
+          "pub_date": "2026-12-11",
+          "age_days": 21
+        },
+        {
+          "title": "A potential dynastic succession in Nicaragua - q costa rica",
+          "source": "q costa rica",
+          "pub_date": "2026-12-15",
+          "age_days": 17
+        }
+      ],
+      "evidence_score": 6,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "The standard actuarial annual mortality rate for an 81-to-82-year-old male is roughly 7% to 9%.",
+      "raw_fair_prob": 0.48,
+      "shrunk_fair_prob": 0.4844,
+      "hydrogen_prob": 0.4844,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Nicaragua\u2019s Ortega hospitalized in serious condition as death rumors swirl - Miami Herald [Miami Herald] (2026-12-14)",
+        "A potential dynastic succession in Nicaragua - q costa rica [q costa rica] (2026-12-15)"
+      ],
+      "hydrogen_reasoning": "Daniel Ortega is 81 years old with known long-term chronic ailments (lupus and renal failure) and was recently hospitalized in serious condition amid active succession planning. Given his fragile health status and the remaining one-year window through 2027, the mortality probability is elevated far above normal actuarial rates.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.4844,
+      "mana_to_halfway": 13.4876,
+      "stage3_passed": true,
+      "stage3_tier_mana": 7.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 5.03,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.3,
+      "counter_arguments": [
+        "The hospitalization report was published on December 14, 2026, meaning over two weeks have elapsed by January 1, 2027 without a confirmed death, which reduces acute near-term mortality risk.",
+        "Reports of Ortega's chronic lupus, renal issues, and impending death have circulated in exile media for years while he has continued to survive with top-tier state medical care.",
+        "Jumping to nearly 50% one-year mortality vastly overreacts to unverified death rumors relative to an 81-year-old baseline, whereas Manifold's 29% already incorporates roughly four times normal actuarial mortality risk."
+      ],
+      "verdict_reason": "The blind estimate overreacts to stale mid-December hospitalization rumors and neglects both the two-week survival window since those reports and baseline survivorship of guarded political leaders.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.17,
+      "tp50_target_prob": 0.3872,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "g1DUML24Y4": {
+      "market_id": "g1DUML24Y4",
+      "question": "Will 1 or more US banks fail in 2027?",
+      "url": "https://manifold.markets/bessarabov/will-1-or-more-us-banks-fail-2027",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 12:06 UTC",
+      "close_utc": "2028-01-02 23:59 UTC",
+      "unique_bettors": 5,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.8491,
+      "lane": "news_rss",
+      "rss_query": "1 US banks fail 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "US banks in 2027: two more Fed rate increases could squeeze profits - CEO Magazyn",
+          "source": "CEO Magazyn",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Prediction: If the S&P 500 Crashes in 2027, It Won't Be As Bad As These 5 Historic Bear Markets - Nasdaq",
+          "source": "Nasdaq",
+          "pub_date": "2026-12-29",
+          "age_days": 3
+        },
+        {
+          "title": "2027 could be the year America falls apart - The Hill",
+          "source": "The Hill",
+          "pub_date": "2026-12-26",
+          "age_days": 6
+        },
+        {
+          "title": "Best Online Banks Of 2027 - Forbes",
+          "source": "Forbes",
+          "pub_date": "2026-12-14",
+          "age_days": 18
+        },
+        {
+          "title": "The U.S. Just Experienced Its Largest Bank Failure in 2 Years -- Buy the Stock That Just Purchased It Out of FDIC Receivership - Nasdaq",
+          "source": "Nasdaq",
+          "pub_date": "2026-12-05",
+          "age_days": 27
+        },
+        {
+          "title": "Gold Price Forecast & Predictions for 2027, 2028, 2029\u20132030, 2040 and Beyond - LiteFinance",
+          "source": "LiteFinance",
+          "pub_date": "2026-12-29",
+          "age_days": 3
+        }
+      ],
+      "evidence_score": 6,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Historically, the FDIC records at least one commercial bank failure in approximately 80% to 85% of calendar years, with 0-failure years being relatively rare exceptions (e.g., 2021, 2022).",
+      "raw_fair_prob": 0.82,
+      "shrunk_fair_prob": 0.7496,
+      "hydrogen_prob": 0.7496,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "The U.S. Just Experienced Its Largest Bank Failure in 2 Years -- Buy the Stock That Just Purchased It Out of FDIC Receivership - Nasdaq [Nasdaq] (2026-12-05)",
+        "US banks in 2027: two more Fed rate increases could squeeze profits - CEO Magazyn [CEO Magazyn] (2027-01-01)"
+      ],
+      "hydrogen_reasoning": "Even during benign macroeconomic periods, small regional and community banks periodically fail due to idiosyncratic fraud, asset-liability mismatches, or localized real estate defaults. With high or rising interest rates squeezing net interest margins and commercial real estate pressures continuing, the likelihood of at least one institution being placed into FDIC receivership across all of 2027 remains high and consistent with long-term historical norms.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.7496,
+      "mana_to_halfway": 7.9415,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.7993,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "60PRQRzc8l": {
+      "market_id": "60PRQRzc8l",
+      "question": "Will wisdom the albatross live to see 2029?",
+      "url": "https://manifold.markets/strutheo/will-wisdom-the-albatross-live-to-s-y5C255clCP",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 05:49 UTC",
+      "close_utc": "2028-12-31 23:59 UTC",
+      "unique_bettors": 1,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.6923,
+      "lane": "news_rss",
+      "rss_query": "wisdom albatross live see 2029",
+      "rss_count": 1,
+      "rss_headlines": [
+        {
+          "title": "Wisdom, the oldest-known bird, is back at Midway in 2026! - EarthSky",
+          "source": "EarthSky",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        }
+      ],
+      "evidence_score": 6,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Adult Laysan albatross annual survival rates are typically 92-95%, but for birds over 70 years old, senescence and environmental hazards reduce annual survival to an estimated 75-80%.",
+      "raw_fair_prob": 0.58,
+      "shrunk_fair_prob": 0.5624,
+      "hydrogen_prob": 0.5624,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Wisdom, the oldest-known bird, is back at Midway in 2026! - EarthSky [EarthSky] (2026-12-09)"
+      ],
+      "hydrogen_reasoning": "Wisdom was confirmed alive and returned to Midway Atoll in December 2026, meaning she is at least ~75 years old. To live to see 2029 (January 1, 2029), she must survive approximately two full additional years (2027 and 2028). Factoring in compounding annual mortality risk for an extraordinarily aged wild seabird, two-year cumulative survival is roughly 55-60%.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.5624,
+      "mana_to_halfway": 10.4045,
+      "stage3_passed": true,
+      "stage3_tier_mana": 3.0,
+      "stage3_stepped_down": true,
+      "step_down_reason": "stepped_down_from_7_to_3_slippage",
+      "slip_pp": 1.91,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.69,
+      "counter_arguments": [
+        "Adult Laysan albatrosses exhibit negligible senescence with typical annual survival rates around 94-95%, meaning a two-year survival rate is historically closer to 89% before applying extreme-age penalties.",
+        "Wisdom's confirmed healthy return to Midway Atoll in December 2026 demonstrates ongoing vitality rather than imminent decline.",
+        "A 56% two-year probability implies roughly 75% annual survival, an overly pessimistic penalty compared to Manifold's 69.2% which already discounts for both extreme age and late-2028 verification risk."
+      ],
+      "verdict_reason": "The blind estimate applies an unsupported actuarial senescence penalty to a species known for negligible aging, making Manifold's 69.2% estimate much more reasonable.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.1205,
+      "tp50_target_prob": 0.6274,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "8sg5CQ9pPL": {
+      "market_id": "8sg5CQ9pPL",
+      "question": "Will USA leave NATO by the end of 2027?",
+      "url": "https://manifold.markets/strutheo/will-usa-leave-nato-by-the-end-of-2-9ulcqN9O0A",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 05:43 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 6,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.0968,
+      "lane": "news_rss",
+      "rss_query": "USA leave NATO 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Potus horribilis: Trump\u2019s year of disaster set to usher in a dangerous 2027 for all - The Observer",
+          "source": "The Observer",
+          "pub_date": "2026-12-27",
+          "age_days": 5
+        },
+        {
+          "title": "Transatlantic relationship will continue to be wildly unpredictable in the new year - Luxembourg Times",
+          "source": "Luxembourg Times",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Congressional defense bill could bolster NATO\u2019s eastern flank amid withdrawal threats - Stars and Stripes",
+          "source": "Stars and Stripes",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "Trump threatens to withdraw Ukraine aid and US troops if Congress doesn\u2019t avert shutdown | Donald Trump - The Guardian",
+          "source": "The Guardian",
+          "pub_date": "2026-12-07",
+          "age_days": 25
+        },
+        {
+          "title": "Final $1.14 Trillion US Defense Bill Leaves Out Iran War Limits - The Defense Post",
+          "source": "The Defense Post",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "France\u2019s divided left risks propelling far-right Le Pen to presidency - France 24",
+          "source": "France 24",
+          "pub_date": "2026-12-08",
+          "age_days": 24
+        }
+      ],
+      "evidence_score": 6,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Zero countries have ever formally withdrawn from the North Atlantic Treaty under Article 13 since its founding in 1949.",
+      "raw_fair_prob": 0.05,
+      "shrunk_fair_prob": 0.149,
+      "hydrogen_prob": 0.149,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "Congressional defense bill could bolster NATO\u2019s eastern flank amid withdrawal threats - Stars and Stripes [Stars and Stripes] (2026-12-09)",
+        "Transatlantic relationship will continue to be wildly unpredictable in the new year - Luxembourg Times [Luxembourg Times] (2026-12-31)"
+      ],
+      "hydrogen_reasoning": "Under US law enacted in the FY2024 NDAA, no US president may withdraw from NATO without a two-thirds Senate supermajority or an act of Congress. Furthermore, Article 13 of the North Atlantic Treaty requires a formal one-year notification period. Even amidst aggressive rhetoric or troop repositioning, navigating the legal, congressional, and diplomatic hurdles to formally file withdrawal paperwork by the end of 2027 is extremely improbable.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.149,
+      "mana_to_halfway": 4.6904,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.1229,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "0yyCs9tqhh": {
+      "market_id": "0yyCs9tqhh",
+      "question": "Will the US \"vibecession\" continue through all of 2027?",
+      "url": "https://manifold.markets/cash/will-the-us-vibecession-continue-th-8ngCEyuzuU",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 05:39 UTC",
+      "close_utc": "2028-01-01 04:00 UTC",
+      "unique_bettors": 2,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.8,
+      "lane": "news_rss",
+      "rss_query": "US vibecession continue through all 2027",
+      "rss_count": 4,
+      "rss_headlines": [
+        {
+          "title": "The vibecession enters its fifth year, and Democrats and Republicans finally agree: I\u2019m doing fine, the economy isn\u2019t - Fortune",
+          "source": "Fortune",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Americans won't let go of the vibecession \u2014 and they have more reasons not to - AOL.com",
+          "source": "AOL.com",
+          "pub_date": "2026-12-29",
+          "age_days": 3
+        },
+        {
+          "title": "Letters to the editor on... Israel joining the Unicef board and The Vibecession - The Journal",
+          "source": "The Journal",
+          "pub_date": "2026-12-31",
+          "age_days": 0
+        },
+        {
+          "title": "Vibecession: 2 Fed Hikes Loom Over Record-Low US Mood - JournalArta",
+          "source": "JournalArta",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        }
+      ],
+      "evidence_score": 5,
+      "clarity_score": 10,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "The University of Michigan Consumer Sentiment Index has remained below 80 in almost all months since early 2020, with 90+ readings only occurring during major economic booms.",
+      "raw_fair_prob": 0.84,
+      "shrunk_fair_prob": 0.7652,
+      "hydrogen_prob": 0.7652,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "The vibecession enters its fifth year, and Democrats and Republicans finally agree: I\u2019m doing fine, the economy isn\u2019t - Fortune [Fortune] (2027-01-01)",
+        "Vibecession: 2 Fed Hikes Loom Over Record-Low US Mood - JournalArta [JournalArta] (2026-12-30)"
+      ],
+      "hydrogen_reasoning": "The market resolves YES if consumer sentiment is strictly below 90 in all twelve months of 2027. Consumer sentiment has been persistently depressed by cumulative price level shocks, elevated borrowing costs, and structural political polarization. Breaking 90 requires an extraordinary surge in consumer euphoria, which has not happened in years and is unlikely across any single month in 2027 given current economic crosscurrents.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.7652,
+      "mana_to_halfway": 2.706,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.7826,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "InZtAyNdQ0": {
+      "market_id": "InZtAyNdQ0",
+      "question": "Will the S&P 500 decrease by over 10% in any quarter of 2027?",
+      "url": "https://manifold.markets/Ernie/will-the-sp-500-decrease-by-over-10-nIUZ0lh2Sl",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 17:15 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 4,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.3506,
+      "lane": "news_rss",
+      "rss_query": "500 decrease 10% quarter 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "The Better Anthropic Stock Does, the Longer It May Wait for the S&P 500 - 24/7 Wall St.",
+          "source": "24/7 Wall St.",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "4 S&P 500 Industrial Dividend Stocks That Struggled in 2026 and Can Rebound in 2027 - 24/7 Wall St.",
+          "source": "24/7 Wall St.",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "S&P 500 could rise 10% to 7,900 in 2027, but a steep drop may come first - FXStreet",
+          "source": "FXStreet",
+          "pub_date": "2026-12-18",
+          "age_days": 14
+        },
+        {
+          "title": "Wall Street indexes advance as tech rebounds, investors await Fed decision - Reuters",
+          "source": "Reuters",
+          "pub_date": "2026-12-08",
+          "age_days": 24
+        },
+        {
+          "title": "Prediction: Here's Where I Expect the Stock Market to Finish 2027 - Nasdaq",
+          "source": "Nasdaq",
+          "pub_date": "2026-12-06",
+          "age_days": 26
+        },
+        {
+          "title": "Stocks tank after Fed hikes rates and signals more are on the way - NBC News",
+          "source": "NBC News",
+          "pub_date": "2026-12-10",
+          "age_days": 22
+        }
+      ],
+      "evidence_score": 6,
+      "clarity_score": 8,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Historically, roughly 10% to 12% of calendar quarters see an S&P 500 decline exceeding 10%, translating to an annual baseline probability of ~35% to 40% across four independent quarters.",
+      "raw_fair_prob": 0.35,
+      "shrunk_fair_prob": 0.383,
+      "hydrogen_prob": 0.383,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Stocks tank after Fed hikes rates and signals more are on the way - NBC News [NBC News] (2026-12-10)",
+        "S&P 500 could rise 10% to 7,900 in 2027, but a steep drop may come first - FXStreet [FXStreet] (2026-12-18)"
+      ],
+      "hydrogen_reasoning": "For the market to resolve YES, the index must drop by more than 10.0% on a quarter-start to quarter-end closing basis in at least one of the four calendar quarters of 2027 (intra-quarter drops do not count). With high equity valuations and lingering monetary tightening uncertainty, macro correction risk is elevated, but the requirement for a calendar-quarter close-to-close drop of >10% keeps the probability moderately below 40%.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.383,
+      "mana_to_halfway": 26.3228,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.3668,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "UQCp9nZSZ9": {
+      "market_id": "UQCp9nZSZ9",
+      "question": "NBA: Will the Detroit Pistons beat the Orlando Magic by 8 or more points? \u2310\u25a0_\u25a0",
+      "url": "https://manifold.markets/Web3ICP/nba-will-the-detroit-pistons-beat-t-0uIN2OSnEN",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 19:30 UTC",
+      "close_utc": "2027-01-02 00:27 UTC",
+      "unique_bettors": 2,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.4833,
+      "lane": "base_rate_50",
+      "rss_query": "NBA Detroit Pistons beat Orlando Magic 8 points",
+      "rss_count": 1,
+      "rss_headlines": [
+        {
+          "title": "NBA: Desmond Bane leads Magic past Pacers - Inquirer.net",
+          "source": "Inquirer.net",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        }
+      ],
+      "evidence_score": 3,
+      "clarity_score": 10,
+      "triage_reason": "Low evidence score due to few relevant headlines.",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "In standard NBA matchups, an underdog team wins by 8 or more points in roughly 18% to 25% of regular season games depending on the point spread.",
+      "raw_fair_prob": 0.22,
+      "shrunk_fair_prob": 0.2816,
+      "hydrogen_prob": 0.2816,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "NBA: Desmond Bane leads Magic past Pacers - Inquirer.net [Inquirer.net] (2027-01-01)"
+      ],
+      "hydrogen_reasoning": "The Orlando Magic have been a strong defensive team, while Detroit has home-court advantage at Little Caesars Arena. For Detroit to not only win, but cover an 8-point margin (-7.5), they need a decisive performance against a competitive opponent. Assuming an implied moneyline where Detroit has a ~40-45% chance to win outright, the conditional probability of winning by 8+ points is around 50-55% of their wins, leading to an overall probability near 22%.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.2816,
+      "mana_to_halfway": 236.7317,
+      "stage3_passed": true,
+      "stage3_tier_mana": 30.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 1.43,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.48,
+      "counter_arguments": [
+        "The blind estimate fabricates an outdated 40-45% moneyline win probability for Detroit based on stale multi-year priors rather than actual 2026-27 team strength or betting lines.",
+        "Manifold's 48.3% price on Pistons -7.5 reflects a sportsbook market where Detroit is roughly a 7-to-7.5-point home favorite against Orlando, not an underdog.",
+        "Using a single generic Magic victory headline over the Pacers without checking 2026-27 standings, injury reports, or Vegas spreads is an unsupported leap."
+      ],
+      "verdict_reason": "The blind estimate relies on stale priors that mistakenly treat Detroit as a home underdog, whereas Manifold's 48.3% aligns with a game spread near Detroit -7.5.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.1946,
+      "tp50_target_prob": 0.3824,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "lwRZIBW42E": {
+      "market_id": "lwRZIBW42E",
+      "question": "Will Putin visit the USA in 2027",
+      "url": "https://manifold.markets/bessarabov/will-putin-visit-the-usa-in-2027",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 12:01 UTC",
+      "close_utc": "2028-01-02 23:59 UTC",
+      "unique_bettors": 3,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.198,
+      "lane": "news_rss",
+      "rss_query": "Putin visit USA 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Republicans Oppose Trump\u2019s Putin Invitation: \u2018He Should Not Be Invited\u2019 - Newsweek",
+          "source": "Newsweek",
+          "pub_date": "2026-12-06",
+          "age_days": 26
+        },
+        {
+          "title": "U.S. confirms FBI Director Kash Patel went to Russia in recent days \u2014 but shares little about why - CBC",
+          "source": "CBC",
+          "pub_date": "2026-12-09",
+          "age_days": 23
+        },
+        {
+          "title": "[What might 2027 bring?] Trump plus Le Pen would risk Putin turning back the clock to 1989 - EUobserver",
+          "source": "EUobserver",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Analysis: Is 2027 the year that Russia\u2019s war in Ukraine finally ends? - CNN",
+          "source": "CNN",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "The warning signs are not good for 2027 - The Spectator",
+          "source": "The Spectator",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Xi tells Putin will 'maintain close exchanges' in 2027 - Sharjah24",
+          "source": "Sharjah24",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        }
+      ],
+      "evidence_score": 5,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Rare historically during periods of heightened geopolitical tension, though summit diplomacy can overcome standard diplomatic barriers.",
+      "raw_fair_prob": 0.35,
+      "shrunk_fair_prob": 0.383,
+      "hydrogen_prob": 0.383,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Republicans Oppose Trump\u2019s Putin Invitation: \u2018He Should Not Be Invited\u2019 - Newsweek [Newsweek] (2026-12-06)",
+        "U.S. confirms FBI Director Kash Patel went to Russia in recent days \u2014 but shares little about why - CBC [CBC] (2026-12-09)"
+      ],
+      "hydrogen_reasoning": "A formal invitation appears to have been extended by Trump in late 2026, accompanied by high-level diplomatic visits like that of Patel to Moscow. Given that a previous visit occurred in 2025 according to the market notes, another visit in 2027 is a real possibility. However, domestic political resistance from Congressional Republicans, security logistics, and broader geopolitical instability make summit execution uncertain.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.383,
+      "mana_to_halfway": 143.0088,
+      "stage3_passed": true,
+      "stage3_tier_mana": 30.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 1.93,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.2,
+      "counter_arguments": [
+        "The prior 2026 market resolved NO despite Trump already holding office and engaging in diplomatic outreach, showing that invitations and talks rarely translate into Putin visiting U.S. soil.",
+        "Bipartisan and Congressional Republican opposition highlighted in the Newsweek headline creates major domestic political barriers to hosting Putin in the United States.",
+        "Ongoing uncertainty over ending the war in Ukraine, extreme security logistics, and the diplomatic norm of holding summits in neutral third countries keep annual U.S. visit odds closer to Manifold's 19.8%."
+      ],
+      "verdict_reason": "The blind estimate double-counts speculative diplomatic signals and ignores both the 2026 NO precedent and strong domestic opposition, whereas Manifold's 19.8% reflects realistic summit constraints.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.1755,
+      "tp50_target_prob": 0.2905,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "8S7MzL3k4a": {
+      "market_id": "8S7MzL3k4a",
+      "question": "Will 4 or more US banks fail in 2027?",
+      "url": "https://manifold.markets/bessarabov/will-4-or-more-us-banks-fail-2027",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 12:06 UTC",
+      "close_utc": "2028-01-02 23:59 UTC",
+      "unique_bettors": 2,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.5902,
+      "lane": "base_rate_50",
+      "rss_query": "4 US banks fail 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Five US banking regulation stories to watch in 2027 - TheBanker.com",
+          "source": "TheBanker.com",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "US banks in 2027: two more Fed rate increases could squeeze profits - CEO Magazyn",
+          "source": "CEO Magazyn",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Best Online Banks Of 2027 - Forbes",
+          "source": "Forbes",
+          "pub_date": "2026-12-14",
+          "age_days": 18
+        },
+        {
+          "title": "Best bank accounts for nonprofits of 2027 - CNBC",
+          "source": "CNBC",
+          "pub_date": "2026-12-24",
+          "age_days": 8
+        },
+        {
+          "title": "The U.S. Just Experienced Its Largest Bank Failure in 2 Years -- Buy the Stock That Just Purchased It Out of FDIC Receivership - Nasdaq",
+          "source": "Nasdaq",
+          "pub_date": "2026-12-05",
+          "age_days": 27
+        },
+        {
+          "title": "Best National Bank GIC Rates for January 2027 - NerdWallet",
+          "source": "NerdWallet",
+          "pub_date": "2026-12-23",
+          "age_days": 9
+        }
+      ],
+      "evidence_score": 3,
+      "clarity_score": 10,
+      "triage_reason": "fresh_50_base_rate_lane",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": "gemini-4-hydrogen",
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "The FDIC lists 4 or more bank failures in approximately 25-30% of calendar years over the last two decades.",
+      "raw_fair_prob": 0.32,
+      "shrunk_fair_prob": 0.3596,
+      "hydrogen_prob": 0.3596,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "US banks in 2027: two more Fed rate increases could squeeze profits - CEO Magazyn [CEO Magazyn] (2027-01-01)",
+        "The U.S. Just Experienced Its Largest Bank Failure in 2 Years -- Buy the Stock That Just Purchased It Out of FDIC Receivership - Nasdaq [Nasdaq] (2026-12-05)"
+      ],
+      "hydrogen_reasoning": "Bank failures declined after the 2023 regional banking turmoil, with only 2 failures in 2024. While late-2026 saw an uptick with a notable failure and lingering interest rate pressures on regional banks, reaching 4 or more failures in a single year typically requires widespread liquidity stress across multiple institutions rather than isolated failures.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.3596,
+      "mana_to_halfway": 21.823,
+      "stage3_passed": true,
+      "stage3_tier_mana": 7.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 3.95,
+      "devils_advocate_ran": true,
+      "still_valid": false,
+      "revised_fair_prob": 0.58,
+      "counter_arguments": [
+        "The January 1, 2027 headline explicitly warns of two more Fed rate increases in 2027, which directly exacerbates bank funding costs, bond portfolio unrealized losses, and commercial real estate stress.",
+        "The December 2026 largest bank failure in two years signals accelerating acute banking stress entering 2027 rather than benign conditions.",
+        "Anchoring on 2024's low count of 2 failures ignores that 4+ FDIC failures occurred in 2023 and in several prior normal years, making 32-36% far too low under renewed tightening."
+      ],
+      "verdict_reason": "The blind estimate overlooks the explicit risk of additional Fed rate hikes in 2027 and a fresh December 2026 major bank failure, underpricing the likelihood of reaching the modest 4-bank threshold.",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.2109,
+      "tp50_target_prob": 0.4749,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "hEgQdc02SP": {
+      "market_id": "hEgQdc02SP",
+      "question": "Bitcoin price reaches 90k USD before EOY 2027",
+      "url": "https://manifold.markets/rg26/bitcoin-price-reaches-90k-usd-befor",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 10:34 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 3,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.3049,
+      "lane": "news_rss",
+      "rss_query": "Bitcoin price reaches 90k USD EOY 2027",
+      "rss_count": 1,
+      "rss_headlines": [
+        {
+          "title": "Bitcoin price prediction 2027: Will BTC USD hit $100,000 after the New Year begins or is another 2022-styl - The Economic Times",
+          "source": "The Economic Times",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        }
+      ],
+      "evidence_score": 5,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Major cryptocurrencies hitting specific round-number psychological thresholds during multi-year cycle runs is typical once trading near that range.",
+      "raw_fair_prob": 0.88,
+      "shrunk_fair_prob": 0.7964,
+      "hydrogen_prob": 0.7964,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "Bitcoin price prediction 2027: Will BTC USD hit $100,000 after the New Year begins or is another 2022-styl - The Economic Times [The Economic Times] (2026-12-30)"
+      ],
+      "hydrogen_reasoning": "Reporting into late 2026 shows Bitcoin trading near or actively contemplating the $100,000 level. Touching $90,000 before the end of 2027 requires either remaining near current valuations or touching it during normal cyclical volatility throughout 2027, making a touch of 90k highly likely.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.7964,
+      "mana_to_halfway": 44.4708,
+      "stage3_passed": true,
+      "stage3_tier_mana": 12.0,
+      "stage3_stepped_down": true,
+      "step_down_reason": "stepped_down_from_15_to_12_max_slip_pp",
+      "slip_pp": 7.48,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "stage4_skipped_budget",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.4551,
+      "tp50_target_prob": 0.5506,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "IuItUuqc8q": {
+      "market_id": "IuItUuqc8q",
+      "question": "Will at least 50,000 games be released on Steam in 2027?",
+      "url": "https://manifold.markets/jimbot/will-at-least-50000-games-be-releas",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 08:15 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 5,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.8,
+      "lane": "news_rss",
+      "rss_query": "least 50 000 games released Steam 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "The 50 Most Anticipated Games of 2027 - Polygon.com",
+          "source": "Polygon.com",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Steam on track to release 35,000 games this year \u2014 but who\u2019s playing? - Protos | Informed crypto news",
+          "source": "Protos | Informed crypto news",
+          "pub_date": "2026-12-10",
+          "age_days": 22
+        },
+        {
+          "title": "Steam 2026 Summary: How Many \"Games\" Exist Among 30,000 Releases and How the Increase in Supply is Changing the Platform's Economy - WN Hub",
+          "source": "WN Hub",
+          "pub_date": "2026-12-11",
+          "age_days": 21
+        },
+        {
+          "title": "Can We Cook? Release Date Set for January 7 on Steam - Outsider Gaming",
+          "source": "Outsider Gaming",
+          "pub_date": "2026-12-28",
+          "age_days": 4
+        },
+        {
+          "title": "New Spyro game is out on 2 April 2027 and on Game Pass day one: plans, price and PC specs - TheRadar",
+          "source": "TheRadar",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "April 2027 games: dates and Steam prices in Nigeria - TheRadar",
+          "source": "TheRadar",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        }
+      ],
+      "evidence_score": 5,
+      "clarity_score": 9,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Steam game releases have grown at double-digit compound rates annually over the past decade.",
+      "raw_fair_prob": 0.64,
+      "shrunk_fair_prob": 0.6092,
+      "hydrogen_prob": 0.6092,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Steam on track to release 35,000 games this year \u2014 but who\u2019s playing? - Protos | Informed crypto news [Protos | Informed crypto news] (2026-12-10)",
+        "Steam 2026 Summary: How Many \"Games\" Exist Among 30,000 Releases and How the Increase in Supply is Changing the Platform's Economy - WN Hub [WN Hub] (2026-12-11)"
+      ],
+      "hydrogen_reasoning": "Releases accelerated dramatically from 21,132 in 2025 to 36,144 in 2026 (+71%). Reaching 50,000 in 2027 requires roughly 38% growth. Given the proliferation of low-cost development and generative AI tools lowering barriers to entry, maintaining sufficient volume to hit 50,000 is favored, though potential quality control measures by Valve pose some downside risk.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.6092,
+      "mana_to_halfway": 14.7491,
+      "stage3_passed": true,
+      "stage3_tier_mana": 7.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 4.52,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "stage4_skipped_budget",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.169,
+      "tp50_target_prob": 0.7046,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "NqqRgtSdC2": {
+      "market_id": "NqqRgtSdC2",
+      "question": "Will Grok 5 support a 1-million-token context window on the public API before March 2027?",
+      "url": "https://manifold.markets/jimbot/will-grok-5-support-a-1milliontoken",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 08:44 UTC",
+      "close_utc": "2027-02-28 23:59 UTC",
+      "unique_bettors": 3,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.6512,
+      "lane": "news_rss",
+      "rss_query": "Grok 5 support 1-million-token context window public API March 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Claude Opus 5.6 vs GPT-6.2 Astra Pro: A Label, Not a Model - OrcaRouter",
+          "source": "OrcaRouter",
+          "pub_date": "2026-12-28",
+          "age_days": 3
+        },
+        {
+          "title": "SpaceX Opens Grok 5 Beta to Select Users as Musk Claims It Outperforms Rivals - BigGo Finance",
+          "source": "BigGo Finance",
+          "pub_date": "2026-12-31",
+          "age_days": 0
+        },
+        {
+          "title": "Musk Teases 3T-Parameter Grok, Reports Split on Specs [2026] - shattered.io",
+          "source": "shattered.io",
+          "pub_date": "2026-12-21",
+          "age_days": 11
+        },
+        {
+          "title": "The Ultimate ChatGPT Model Comparison: GPT-5.0 to GPT-6.3 - Fello AI",
+          "source": "Fello AI",
+          "pub_date": "2026-12-25",
+          "age_days": 7
+        },
+        {
+          "title": "MiniMax rolls out 3T-parameter M4 model on APIs and Code - TestingCatalog AI News",
+          "source": "TestingCatalog AI News",
+          "pub_date": "2026-12-03",
+          "age_days": 29
+        },
+        {
+          "title": "Claude vs Gemini: $8/$40 Fable vs $3/$15 Neon - shattered.io",
+          "source": "shattered.io",
+          "pub_date": "2026-12-07",
+          "age_days": 25
+        }
+      ],
+      "evidence_score": 5,
+      "clarity_score": 8,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Expanding context windows from limited enterprise beta to GA public APIs typically requires 2 to 6 months depending on infrastructure scaling.",
+      "raw_fair_prob": 0.42,
+      "shrunk_fair_prob": 0.4376,
+      "hydrogen_prob": 0.4376,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "SpaceX Opens Grok 5 Beta to Select Users as Musk Claims It Outperforms Rivals - BigGo Finance [BigGo Finance] (2026-12-31)"
+      ],
+      "hydrogen_reasoning": "At year-end 2026, Grok 5 is in beta for select users at a 576k context window, with 1M planned. To resolve YES, xAI/SpaceX must both increase the usable context to 1,000,000 tokens and make it generally accessible via public API without individualized enterprise approval by February 28, 2027. This provides a narrow window of roughly 60 days, which is aggressive for infrastructure and cost optimization.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.4376,
+      "mana_to_halfway": 18.298,
+      "stage3_passed": true,
+      "stage3_tier_mana": 7.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 4.26,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "stage4_skipped_budget",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.1926,
+      "tp50_target_prob": 0.5444,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "dtqQ9dNqZl": {
+      "market_id": "dtqQ9dNqZl",
+      "question": "Will China ban iPhones by the end of 2027?",
+      "url": "https://manifold.markets/cash/will-china-ban-iphones-by-the-end-o-LPQyQtZpZn",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 05:07 UTC",
+      "close_utc": "2028-01-01 04:00 UTC",
+      "unique_bettors": 8,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.0812,
+      "lane": "news_rss",
+      "rss_query": "China ban iPhones 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Is Apple Heading Toward Its Biggest Product Year Ever in 2027? iPhone 20 Rumors, New HomeView Hardware, and the $6 Trillion Milestone - mashdigi.com",
+          "source": "mashdigi.com",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Front Page, January 1st, 2027 - The St Kitts Nevis Observer",
+          "source": "The St Kitts Nevis Observer",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "The Chinese Car Ban Starts January 1. Which Brands Can Still Be Sold in the US? - StockTitan",
+          "source": "StockTitan",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "UK's 'generational' smoking ban amid a raft of new rules to ring in 2027 - ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+          "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "US Chip Export Ban: 8 Ways China Could Hit Back in 2027 - Memeburn",
+          "source": "Memeburn",
+          "pub_date": "2026-12-23",
+          "age_days": 8
+        },
+        {
+          "title": "Is Google Banned in China? Ways to Use It in 2027 - 01net.com",
+          "source": "01net.com",
+          "pub_date": "2026-12-07",
+          "age_days": 25
+        }
+      ],
+      "evidence_score": 5,
+      "clarity_score": 8,
+      "triage_reason": "",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Outright consumer bans on widespread foreign consumer electronics in major global economies are exceptionally rare.",
+      "raw_fair_prob": 0.05,
+      "shrunk_fair_prob": 0.149,
+      "hydrogen_prob": 0.149,
+      "hydrogen_confidence": "high",
+      "evidence_quotes": [
+        "Is Apple Heading Toward Its Biggest Product Year Ever in 2027? iPhone 20 Rumors, New HomeView Hardware, and the $6 Trillion Milestone - mashdigi.com [mashdigi.com] (2027-01-01)",
+        "US Chip Export Ban: 8 Ways China Could Hit Back in 2027 - Memeburn [Memeburn] (2026-12-23)"
+      ],
+      "hydrogen_reasoning": "While China has prohibited government and state-backed entity personnel from using iPhones at work, extending this restriction to the general public would create immense domestic economic disruption given Apple's deep integration into Chinese manufacturing supply chains and consumer retail. Retaliatory measures against the US generally target critical minerals or specific industrial inputs rather than consumer-wide hardware bans.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.149,
+      "mana_to_halfway": 6.3353,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.1151,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "BK7Idook3k": {
+      "market_id": "BK7Idook3k",
+      "question": "Will 5 or more US banks fail in 2027?",
+      "url": "https://manifold.markets/bessarabov/will-5-or-more-us-banks-fail-2027",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 12:06 UTC",
+      "close_utc": "2028-01-02 23:59 UTC",
+      "unique_bettors": 4,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.4341,
+      "lane": "base_rate_50",
+      "rss_query": "5 US banks fail 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "If 2026 was the year of living dangerously, 2027 looks like a straight choice between boom and bust | Larry Elliott - The Guardian",
+          "source": "The Guardian",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Prediction: If the S&P 500 Crashes in 2027, It Won't Be As Bad As These 5 Historic Bear Markets - Nasdaq",
+          "source": "Nasdaq",
+          "pub_date": "2026-12-29",
+          "age_days": 3
+        },
+        {
+          "title": "Best Online Banks Of 2027 - Forbes",
+          "source": "Forbes",
+          "pub_date": "2026-12-14",
+          "age_days": 18
+        },
+        {
+          "title": "Freddie Mac Reports 7.25% Mortgage Rate as Homebuyers Plan for 2027 - Norada Real Estate Investments",
+          "source": "Norada Real Estate Investments",
+          "pub_date": "2027-01-01",
+          "age_days": 0
+        },
+        {
+          "title": "Gold failed as a safe haven in 2026 \u2014 Morgan Stanley still calls it the top commodity pick for 2027 - MarketWatch",
+          "source": "MarketWatch",
+          "pub_date": "2026-12-10",
+          "age_days": 22
+        },
+        {
+          "title": "RBI's 2026 banking changes: 7 new rules customers should know for 2027 - Business Standard",
+          "source": "Business Standard",
+          "pub_date": "2026-12-28",
+          "age_days": 4
+        }
+      ],
+      "evidence_score": 1,
+      "clarity_score": 10,
+      "triage_reason": "No headlines directly discuss US bank failures in 2027.",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Historically, US bank failures exceed 5 in a calendar year only during systemic stress (e.g., 2008-2012, or 2023 when 5 failed). In typical calm years, 0 to 4 banks fail.",
+      "raw_fair_prob": 0.22,
+      "shrunk_fair_prob": 0.2816,
+      "hydrogen_prob": 0.2816,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "Will 5 or more US banks fail in 2023? (resolved YES)",
+        "Will 5 or more US banks fail in 2024? (resolved NO)"
+      ],
+      "hydrogen_reasoning": "Absent an acute recession or major liquidity contagion, the annual number of US bank failures typically remains below 5. While higher interest rates and commercial real estate stress create headwinds, FDIC oversight and consolidation usually limit annual failures to low single digits.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.2816,
+      "mana_to_halfway": 19.7829,
+      "stage3_passed": true,
+      "stage3_tier_mana": 7.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 2.9,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "stage4_skipped_budget",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.138,
+      "tp50_target_prob": 0.3579,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "SpUSEuy59Q": {
+      "market_id": "SpUSEuy59Q",
+      "question": "Will a critically acclaimed new video game feature live AI-generated dialogue in 2027?",
+      "url": "https://manifold.markets/jimbot/will-a-critically-acclaimed-new-vid",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 08:14 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 1,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.4525,
+      "lane": "base_rate_50",
+      "rss_query": "critically acclaimed video game feature live AI-generated dialogue 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Our 15th annual predictions: The fate of gaming in 2027 | The DeanBeat - GamesBeat",
+          "source": "GamesBeat",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        },
+        {
+          "title": "\u2018Dick Clark\u2019s New Year\u2019s Rockin\u2019 Eve 2027\u2019 List Of Performers - Forbes",
+          "source": "Forbes",
+          "pub_date": "2026-12-31",
+          "age_days": 0
+        },
+        {
+          "title": "Mobile Mavens 2027: A 25% Claim, 2 Quotes, No Metric - shattered.io",
+          "source": "shattered.io",
+          "pub_date": "2026-12-29",
+          "age_days": 3
+        },
+        {
+          "title": "The Best AI Search Engines We've Tested for 2026 - PCMag",
+          "source": "PCMag",
+          "pub_date": "2026-12-15",
+          "age_days": 17
+        },
+        {
+          "title": "The Best Video Editing Software We've Tested for 2027 - PCMag",
+          "source": "PCMag",
+          "pub_date": "2026-12-11",
+          "age_days": 21
+        },
+        {
+          "title": "16 Best AI Website Builders to Design Your Site in 2027 - Shopify",
+          "source": "Shopify",
+          "pub_date": "2026-12-10",
+          "age_days": 22
+        }
+      ],
+      "evidence_score": 3,
+      "clarity_score": 8,
+      "triage_reason": "fresh_50_base_rate_lane",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Games scoring 90+ Metascore or winning major GOTY/category awards number only about 10-15 per year.",
+      "raw_fair_prob": 0.12,
+      "shrunk_fair_prob": 0.2036,
+      "hydrogen_prob": 0.2036,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "dialogue whose actual words are generated by AI live during ordinary gameplay",
+        "reach a critic Metascore of at least 90 on Metacritic for any platform, based on at least 10 critic reviews, or (b) win a competitive game award"
+      ],
+      "hydrogen_reasoning": "Top-tier critically acclaimed games rely heavily on tightly scripted narrative, voice acting, and curated quality control. Current AAA and award-winning indie development pipelines are cautious about live unscripted generative dialogue due to quality, latency, and union constraints. Fulfilling both technical live generation and reaching 90+ Metacritic/major awards by 2027 remains unlikely.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.2036,
+      "mana_to_halfway": 33.1212,
+      "stage3_passed": true,
+      "stage3_tier_mana": 7.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 3.04,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "stage4_skipped_budget",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.2337,
+      "tp50_target_prob": 0.328,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "qy29OgN6Sp": {
+      "market_id": "qy29OgN6Sp",
+      "question": "NBA: Will the Denver Nuggets beat the New York Knicks by 4 or more points? \u2310\u25a0_\u25a0",
+      "url": "https://manifold.markets/Web3ICP/nba-will-the-denver-nuggets-beat-th-68SlOEzhC2",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 19:46 UTC",
+      "close_utc": "2027-01-02 21:57 UTC",
+      "unique_bettors": 0,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.5,
+      "lane": "base_rate_50",
+      "rss_query": "NBA Denver Nuggets beat York Knicks 4 points",
+      "rss_count": 0,
+      "rss_headlines": [],
+      "evidence_score": 0,
+      "clarity_score": 10,
+      "triage_reason": "No relevant headlines found.",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "NBA home favorites facing strong opponents typically have around a 45-52% implied probability of covering a -3.5 spread.",
+      "raw_fair_prob": 0.49,
+      "shrunk_fair_prob": 0.4922,
+      "hydrogen_prob": 0.4922,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "This market resolves to YES if the Denver Nuggets defeat the New York Knicks by a margin of 4 or more points in their NBA regular-season matchup on January 2, 2027.",
+        "Event Details: Saturday, January 2, 2027, 5:00 PM ET (2:00 PM PT), Ball Arena, Denver, Colorado."
+      ],
+      "hydrogen_reasoning": "Denver playing at home at Ball Arena enjoys a strong home-court advantage at elevation. Facing a competitive New York Knicks squad, the point spread would typically sit around -3 to -5 points in Denver's favor, meaning winning by 4 or more is roughly a coin-flip proposition.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.4922,
+      "mana_to_halfway": 7.8307,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.4961,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "URQgRZNLC5": {
+      "market_id": "URQgRZNLC5",
+      "question": "Will a Supreme Court Justice die, retire or be replaced for any reason by the end of 2027?",
+      "url": "https://manifold.markets/strutheo/will-a-supreme-court-justice-die-re",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 05:42 UTC",
+      "close_utc": "2027-12-31 23:59 UTC",
+      "unique_bettors": 4,
+      "liquidity_mana": 1000.0,
+      "market_prob": 0.4119,
+      "lane": "base_rate_50",
+      "rss_query": "Supreme Court Justice die retire replaced reason 2027",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "The 2027 Pa. Supreme Court race could give the GOP a chance to flip the bench - Inquirer.com",
+          "source": "Inquirer.com",
+          "pub_date": "2026-12-03",
+          "age_days": 29
+        },
+        {
+          "title": "The next nine Chief Justices of India: 2025 to 2034 - Supreme Court Observer",
+          "source": "Supreme Court Observer",
+          "pub_date": "2026-12-30",
+          "age_days": 2
+        },
+        {
+          "title": "Who Is BV Nagarathna? Set to Become India's First Woman Chief Justice of India (CJI) in 2027: Why Will Her 36-Day Tenure Matter? - Jagran Josh",
+          "source": "Jagran Josh",
+          "pub_date": "2026-12-21",
+          "age_days": 11
+        },
+        {
+          "title": "Supreme Court Term Limits, Explained - Brennan Center for Justice",
+          "source": "Brennan Center for Justice",
+          "pub_date": "2026-12-18",
+          "age_days": 14
+        },
+        {
+          "title": "Chemerinsky: Looking back and ahead as the Supreme Court enters 2027 - ABA Journal",
+          "source": "ABA Journal",
+          "pub_date": "2026-12-23",
+          "age_days": 9
+        },
+        {
+          "title": "Vice Chancellor Fioravanti to retire in early 2027 - Delaware Business Times",
+          "source": "Delaware Business Times",
+          "pub_date": "2026-12-07",
+          "age_days": 25
+        }
+      ],
+      "evidence_score": 1,
+      "clarity_score": 9,
+      "triage_reason": "No direct headlines discussing US Supreme Court justice changes in 2027",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Historically, a Supreme Court vacancy occurs roughly once every two years (~25-30% annual base rate).",
+      "raw_fair_prob": 0.28,
+      "shrunk_fair_prob": 0.3284,
+      "hydrogen_prob": 0.3284,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "The event must take effect in 2027; a retirement announcement will not count if it takes effect later."
+      ],
+      "hydrogen_reasoning": "The oldest justices (Thomas, Alito, Sotomayor) are in their 70s. However, strategic retirements during a Republican presidential administration typically occur in the first two years (2025-2026) prior to midterm elections. If not completed earlier, the annual mortality or health-related retirement risk across the 9 justices yields around a 25-30% probability in 2027.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.3284,
+      "mana_to_halfway": 109.5164,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.3701,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "lSyZpNOIII": {
+      "market_id": "lSyZpNOIII",
+      "question": "Will 5% of Americans believe technology is most important problem in the US in 2027, according to Gallup?",
+      "url": "https://manifold.markets/cash/will-5-of-americans-believe-technol-EO9RccnupS",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 05:52 UTC",
+      "close_utc": "2028-01-01 04:00 UTC",
+      "unique_bettors": 8,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.4197,
+      "lane": "base_rate_50",
+      "rss_query": "5% Americans believe technology most important problem US 2027 according",
+      "rss_count": 6,
+      "rss_headlines": [
+        {
+          "title": "Latest U.S. opinion polls - Ipsos",
+          "source": "Ipsos",
+          "pub_date": "2026-12-21",
+          "age_days": 11
+        },
+        {
+          "title": "3. Skills outlook | The Future of Jobs Report 2027 - World Economic Forum",
+          "source": "World Economic Forum",
+          "pub_date": "2026-12-03",
+          "age_days": 28
+        },
+        {
+          "title": "The unfolding Jensen Huang scandal: a timeline - TechCrunch",
+          "source": "TechCrunch",
+          "pub_date": "2026-12-16",
+          "age_days": 16
+        },
+        {
+          "title": "How do Americans see China? A survey of US attitudes - Brookings",
+          "source": "Brookings",
+          "pub_date": "2026-12-04",
+          "age_days": 28
+        },
+        {
+          "title": "Three big things that will shape the U.S. economy in 2027 - MarketWatch",
+          "source": "MarketWatch",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        },
+        {
+          "title": "Five Countries To Own Besides The U.S. In 2027 (NYSEARCA:SPY) - Seeking Alpha",
+          "source": "Seeking Alpha",
+          "pub_date": "2026-12-31",
+          "age_days": 1
+        }
+      ],
+      "evidence_score": 1,
+      "clarity_score": 9,
+      "triage_reason": "No direct RSS headlines discussing Gallup tech polling for 2027.",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "Open-ended Gallup MIP polling for technology historically polls under 1%, rarely exceeding 2%.",
+      "raw_fair_prob": 0.11,
+      "shrunk_fair_prob": 0.1958,
+      "hydrogen_prob": 0.1958,
+      "hydrogen_confidence": "med",
+      "evidence_quotes": [
+        "The list of answers is long and includes 'the advancement of computers/technology', which polls below 1% and often below 0.5%. Late last year, however, technology polled at 2%.",
+        "5% or more of Americans polled assign 'the advancement of computers/technology' as the most important problem"
+      ],
+      "hydrogen_reasoning": "Gallup's Most Important Problem survey is open-ended and overwhelmingly dominated by pocketbook and governance issues (inflation, economy, immigration, government). Reaching 5% unprompted requires a dramatic, acute technological disruption or catastrophe, which has low probability across a 12-month horizon.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.1958,
+      "mana_to_halfway": 32.3939,
+      "stage3_passed": true,
+      "stage3_tier_mana": 7.0,
+      "stage3_stepped_down": false,
+      "step_down_reason": "",
+      "slip_pp": 2.79,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "stage4_skipped_budget",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": 0.2099,
+      "tp50_target_prob": 0.3078,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
+    },
+    "CAACLALyLI": {
+      "market_id": "CAACLALyLI",
+      "question": "Will the YouTube channel \"Oversimplified\" post a full-length video before July 1st, 2027?",
+      "url": "https://manifold.markets/IshanChhatbar/will-the-youtube-channel-oversimpli",
+      "created_at_utc": "2027-01-01T20:24:46Z",
+      "market_created_utc": "2027-01-01 13:17 UTC",
+      "close_utc": "2027-06-30 23:59 UTC",
+      "unique_bettors": 2,
+      "liquidity_mana": 100.0,
+      "market_prob": 0.4364,
+      "lane": "base_rate_50",
+      "rss_query": "YouTube channel Oversimplified post full-length video July 1st 2027",
+      "rss_count": 0,
+      "rss_headlines": [],
+      "evidence_score": 0,
+      "clarity_score": 9,
+      "triage_reason": "fresh_50_base_rate_lane",
+      "enable_flash_ensemble": false,
+      "model_used": "gemini-3.8-flash",
+      "s4_model_used": null,
+      "shrinkage_factor": 0.78,
+      "hydrogen_base_rate": "OverSimplified typically uploads 1-2 videos every 12 to 24 months.",
+      "raw_fair_prob": 0.42,
+      "shrunk_fair_prob": 0.4376,
+      "hydrogen_prob": 0.4376,
+      "hydrogen_confidence": "low",
+      "evidence_quotes": [
+        "at least one standalone video with an official runtime of 8 minutes (08:00) or longer prior to July 1, 2027",
+        "It's been almost two years since the last published video"
+      ],
+      "hydrogen_reasoning": "With a deadline of July 1, 2027, there is an approximate 6-month window from the start of 2027. Given extended multi-year hiatuses between animation releases, the probability of an upload falling within this specific first-half window is moderate but constrained by the short timeframe.",
+      "flash_prob": null,
+      "flash_confidence": null,
+      "disagreement": null,
+      "ensemble_prob": 0.4376,
+      "mana_to_halfway": null,
+      "stage3_passed": false,
+      "stage3_tier_mana": null,
+      "stage3_stepped_down": null,
+      "step_down_reason": "",
+      "slip_pp": null,
+      "devils_advocate_ran": false,
+      "still_valid": null,
+      "revised_fair_prob": null,
+      "counter_arguments": [],
+      "verdict_reason": "",
+      "status": "open",
+      "traded": false,
+      "dry_run": true,
+      "outcome": null,
+      "amount_mana": 0.0,
+      "shares": 0.0,
+      "effective_price": null,
+      "slippage": null,
+      "edge_after_slippage": null,
+      "tp50_target_prob": 0.437,
+      "tp50_sim_hit": false,
+      "tp50_sim_mark_prob": null,
+      "resolution": null,
+      "outcome_prob": null,
+      "resolved_at_utc": null,
+      "brier_hydrogen": null,
+      "brier_flash": null,
+      "brier_ensemble": null,
+      "brier_revised": null,
+      "brier_market": null,
+      "pnl_mana": null,
+      "live_bet_id": null
     }
   },
   "last_run_skipped": [
     {
-      "question": "Will AI cause a disaster with 1 million deaths or $100 billion in damage before 2028?",
-      "reason": "s0:rss_fetch_failed"
-    },
-    {
-      "question": "Will world electricity output leave its normal range by 2027?",
-      "reason": "s0:rss_fetch_failed"
-    },
-    {
-      "question": "Will US investment in computers and software reach 5.7% of GDP by the end of 2027?",
-      "reason": "s0:no_rss_headlines"
-    },
-    {
-      "question": "Will 2027 be a record year for extreme moves in physical goods prices?",
-      "reason": "s1:irrelevant_rss"
-    },
-    {
-      "question": "Output of the 2027 New Year's Function?",
-      "reason": "s1:non_objective"
-    },
-    {
-      "question": "Will a G20 nation, the EU, or a US state enact a dedicated tax on AI tokens or AI compute in 2027?",
-      "reason": "s0:no_rss_headlines"
-    },
-    {
-      "question": "Will an AI exceed 50% on both the Remote Labor Index (RLI) and APEX-Agents leaderboards by August 31, 2027?",
-      "reason": "s0:no_rss_headlines"
-    },
-    {
-      "question": "Will AI rights / AI welfare become an organized political movement in a major democracy in 2027?",
-      "reason": "s1:irrelevant_rss"
-    },
-    {
-      "question": "Will a verified Self-Sustaining AI Agent (earning \u2265$10k & paying its own compute) operate in 2027?",
-      "reason": "s0:no_rss_headlines"
-    },
-    {
-      "question": "Will AI biological design win Science Breakthrough honors and \u226510 top wet-lab papers in 2027?",
-      "reason": "s1:irrelevant_rss"
-    },
-    {
-      "question": "Will \u22653 of OpenAI, Anthropic, Google DeepMind, and Microsoft AI require KYC for flagship or frontier bio APIs in 2027?",
-      "reason": "s0:no_rss_headlines"
-    },
-    {
-      "question": "AI cause a disaster with 100,000 deaths or >$100 billion in damages in 2027?",
-      "reason": "s1:non_objective"
-    },
-    {
-      "question": "An LLM beats Minecraft without \"keep inventory\" or any cheats/external assistance by EOY 2027?",
-      "reason": "s0:no_rss_headlines"
-    },
-    {
-      "question": "Will the highest ECI (Epoch Capabilities Index) by EOY 2027 be >=210?",
-      "reason": "s0:no_rss_headlines"
-    },
-    {
-      "question": "Will @LoganTCollins (Logan Thrasher Collins) ever win the Nobel Prize by EOY2060?",
+      "question": "Happy New Year: Will I verbally say Happy New Year to a non-relative in person OUTSIDE my house by January 2? (1/2/27)",
       "reason": "s0:keyword_personal_or_joke"
     },
     {
-      "question": "Will there be More NO Holders Than YES Holders on this Market?",
+      "question": "Will the US President or UK Prime Minister confirm the existence of non-human intelligence (NHI) before the end of 2027?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will Claudius Maximus (Terminator2) be one of the 10 most-followed accounts on Moltbook at the end of January?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will SBF receive a presidential pardon by mid 2028?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will Xi Jinping or successor be in Taiwan anytime before 2030?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will I do chores for 20+ minutes per day throughout 2027? (\u1e4010 bonus)",
       "reason": "s0:keyword_personal_or_joke"
     },
     {
-      "question": "will this question get me over 300 mana from YES answers in a day?",
-      "reason": "s0:no_rss_headlines"
+      "question": "Will Tony Blair go to prison under a Restore Britain government before 2040?",
+      "reason": "s0:no_recent_rss_headlines"
     },
     {
-      "question": "Will X Mail launch by the end of 2027?",
-      "reason": "s1:irrelevant_rss"
+      "question": "Will Oprah and Stedman get married officially by the end of 2029?",
+      "reason": "s0:no_recent_rss_headlines"
     },
     {
-      "question": "Will FlexAir 9 release before the end of 2027?",
-      "reason": "s1:irrelevant_rss"
+      "question": "Will the Rongorongo (proto Rapa Nui) glyphs be deciphered by the end of 2028?",
+      "reason": "s0:no_recent_rss_headlines"
     },
     {
-      "question": "Will Trump intervene or make public statements supporting Johnny Somali's release by the end of 2027?",
-      "reason": "s0:no_rss_headlines"
+      "question": "Will Linear A (Minoan Script Language) be deciphered by the end of 2028?",
+      "reason": "s0:no_recent_rss_headlines"
     },
     {
-      "question": "Will Matt Walsh leave the Daily Wire by the end of 2027?",
-      "reason": "s1:error:HTTPError"
+      "question": "Will the SAFE AI Act pass with the core intact?",
+      "reason": "s0:no_recent_rss_headlines"
     },
     {
-      "question": "Will the NRA reverse their stance of protecting gun rights for transgender people by the end of 2027?",
-      "reason": "s0:no_rss_headlines"
+      "question": "Will I study for 4 hours per day until February? (\u1e4010 bonus)",
+      "reason": "s0:keyword_personal_or_joke"
     },
     {
-      "question": "Will the US Navy continue their streak of never having a nuclear accident at the end of 2027?",
-      "reason": "s1:irrelevant_rss"
+      "question": "Will I restart every personal commitment that I fail prematurely in 2027? (\u1e4010 bonus)",
+      "reason": "s0:keyword_personal_or_joke"
     },
     {
-      "question": "Will Eli Manning and Abby Mcgrew still be together at the end of 2027?",
-      "reason": "s1:non_objective"
+      "question": "Will 10 or more US banks fail in 2027?",
+      "reason": "s0:no_recent_rss_headlines"
     },
     {
-      "question": "Will roon score higher on the Mental Rotations Test at EOY 2028 than at EOY 2027?",
-      "reason": "s0:no_rss_headlines"
+      "question": "Will McDonald's open a location in Yerevan, Armenia in 2027?",
+      "reason": "s0:no_recent_rss_headlines"
     },
     {
-      "question": "Manchester United relegated?",
-      "reason": "s3:raw_edge_below_min(0.050 < 0.12)"
+      "question": "Will I still be with him this year?",
+      "reason": "s0:keyword_personal_or_joke"
     },
     {
-      "question": "Will OpenAI, Anthropic and Google DeepMind together use half of the world's AI compute by the end of 2027?",
-      "reason": "s3:hydrogen_confidence_low"
+      "question": "Will I maintain a 2:1 ratio of cold to warm shower days in 2027? (\u1e4010 bonus)",
+      "reason": "s0:keyword_personal_or_joke"
     },
     {
-      "question": "Will labour's share of world income move sharply by 2027?",
-      "reason": "s3:hydrogen_confidence_low"
+      "question": "Will I write a substack post every month in 2027?",
+      "reason": "s0:keyword_personal_or_joke"
     },
     {
-      "question": "Will memory chip prices rise more than 36% or fall more than 62% in 2027?",
-      "reason": "s3:raw_edge_below_min(0.050 < 0.12)"
+      "question": "Will DeepSeek confirm a new flagship model predominantly pretrained on Chinese-designed chips before July 2027?",
+      "reason": "s0:no_recent_rss_headlines"
     },
     {
-      "question": "Will the price of Brent oil double or halve in 2027?",
-      "reason": "s3:raw_edge_below_min(0.030 < 0.12)"
+      "question": "Will independent verifiers pass both OpenAI's Grand RH and generalized Ramanujan Lean challenges before April 2027?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will an open-weight AI model achieve a perfect score on the 2027 IMO?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will Garmin announce a smart ring before 2029?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will Benjamin Netanyahu be alive on December 31 2028?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will there be a new record setting bounty announced in One Piece by the end of 2027? (5.5648M Berries)",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will Pete Rose be inducted into the Baseball Hall of Fame by the end of 2028?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "At least 30 human cases of Nipah virus in any single year before 2030?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will SpaceX announce any sort of deal with Russia or China before the end of 2028?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will any of the remaining 9 Canadian Club hidden cases of Whiskey be found and confirmed real by the end of 2028?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will Tonal home gym be acquired by the end of 2028?",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    {
+      "question": "Will a nuclear detonation happen in space by the end of 2028?",
+      "reason": "s0:no_recent_rss_headlines"
     }
   ],
   "scanned_ids": {
@@ -2073,6 +5731,430 @@
     "5qz2Es05uZ": {
       "at": "2026-12-31T23:01:50Z",
       "reason": "s2a:evaluated"
+    },
+    "uEy2NzC9Ch": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:keyword_personal_or_joke"
+    },
+    "nSgpZLhdNE": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "yRd8zlpZg9": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "pIP5LPdQg2": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "CdZLZp66yU": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "5hlRsd5nS6": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:keyword_personal_or_joke"
+    },
+    "RcZP69dNt9": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "8yZZtACuzd": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "ONsAU5Rlpg": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "AcZQngURhP": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "p0Z5Zs0CSI": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "pttURN9UUy": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:keyword_personal_or_joke"
+    },
+    "Oy2quZZNzp": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:keyword_personal_or_joke"
+    },
+    "VUqql2P7b3": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "kcvddojxwI": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "NpzEOENguO": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:keyword_personal_or_joke"
+    },
+    "pEtOcqUL5I": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:keyword_personal_or_joke"
+    },
+    "qPIAlSOZ6l": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:keyword_personal_or_joke"
+    },
+    "sRhlUzS5SO": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "pU5Q2P6tUz": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "Q5npQO9nh9": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "hl2Aht6uzt": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "p0nRPIc9t6": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "dhlccu0q0E": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "Ccuuuz8AUP": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "cCh5uA8cZU": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "2zt6UI5hEU": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "AplIENNcz0": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "nyQzns82yO": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "6Zn2Qzc5h6": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "lInddt9hIp": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:no_recent_rss_headlines"
+    },
+    "pZZhnpgCLE": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s0:keyword_personal_or_joke"
+    },
+    "z2t6SlQsZd": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "y66R80nC5n": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_score(ev=4,cl=8<5)"
+    },
+    "PthltQQhZN": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "Ns2ZdLlNOd": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_score(ev=4,cl=9<5)"
+    },
+    "s5Apdn8AQd": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "dRpU6n9pIS": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "6NOUnCldcZ": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_clarity(cl=4<5)"
+    },
+    "UCON6PSOyq": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "udRpgqdzRh": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "9ndAUIQ0PS": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "UQ9CS8hghL": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "hAyCly2U26": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "1D09qfnt0g": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_score(ev=3,cl=10<5)"
+    },
+    "BYnaRbH04O": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_score(ev=3,cl=10<5)"
+    },
+    "e6Di3UjEwY": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "BTDlirKxzJ": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "irm42j4fyC": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "UP2Lz0PRtd": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "zqt6S2SpZN": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "uQP5nNA05R": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "gEQqLn08Sh": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "6s8SU9h6NC": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "SOQAq8hZ25": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "NppZlLPCgE": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_score(ev=4,cl=9<5)"
+    },
+    "zRpul85R6Q": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "p8pg6On0yA": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_score(ev=4,cl=8<5)"
+    },
+    "ZS5yluNZyq": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "LQ5E9S2ELL": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "N5sylORssc": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_score(ev=4,cl=9<5)"
+    },
+    "NCudQggIR8": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_score(ev=4,cl=9<5)"
+    },
+    "tRPdhZZy59": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:low_score(ev=4,cl=9<5)"
+    },
+    "d2QctzcPA9": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "58ysuqgNZ8": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "2ANIOgRLPd": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "dzCQERA9L0": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "LIqU9czUlO": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:irrelevant_rss"
+    },
+    "h5cAEtRINS": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s1:non_objective"
+    },
+    "q6lE8p0IEA": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "2hzsdtAOtE": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "CdsOUZccEN": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "shshEpnI8O": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "8dNcEnpz9q": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "l5ytLOggq5": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "Sz8CRNc8El": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "69POd9gOPO": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "wjgIKLE8Cj": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "ht6AluqS8d": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "znqc58zqs2": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "Z8ttdnsNqn": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "L0q6cclP9u": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "nIsRShCqNu": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "VofXQXpD4o": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "gsOU8c9y5z": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "yA9d2uZhE0": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "zyysE68yU6": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "g1DUML24Y4": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "60PRQRzc8l": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "8sg5CQ9pPL": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "0yyCs9tqhh": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "InZtAyNdQ0": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "UQCp9nZSZ9": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "lwRZIBW42E": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "8S7MzL3k4a": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "hEgQdc02SP": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "IuItUuqc8q": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "NqqRgtSdC2": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "dtqQ9dNqZl": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "BK7Idook3k": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "SpUSEuy59Q": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "qy29OgN6Sp": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "URQgRZNLC5": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "lSyZpNOIII": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
+    },
+    "CAACLALyLI": {
+      "at": "2027-01-01T20:24:46Z",
+      "reason": "s2a:evaluated"
     }
+  },
+  "fallback_usage": {
+    "date_utc": null,
+    "calls": 0
   }
 }

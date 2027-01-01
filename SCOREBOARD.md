@@ -1,10 +1,10 @@
 # `noanswerbot/manifold-gem-scanner` — Public Scoreboard
 
-**Mode:** PAPER (`DRY_RUN=1`) | **Strategy:** Hydrogen Only Batched (`gemini-4-hydrogen`, batch=6) | **Triage:** `gemini-3.5-flash-lite`
+**Mode:** PAPER (`DRY_RUN=1`) | **Version:** `v4.8` | **Pipeline:** `100 → 54` (`18 H` + `36 F` blind) → `≤3 H` S4 calls/run (`162 markets/day`)
 
-**Settings:** Liquidity-Scaled Tiers (`Ṁ2–Ṁ12`) | `MIN_LIQUIDITY=100` | `MIN_EDGE=0.12` | `HTTP_TIMEOUT=240s` | **Last Run:** 2026-12-31T23:01:50Z (#2)
+**Settings:** Tiers `Ṁ7–Ṁ60` (`MAX_SLIP_PP=7.5`, step-down to `Ṁ2`) | `SHRINK=0.78x` | `BAND=0.40–0.60` | `RSS<=30d` | `MIN_EDGE=0.12` | **Last Run:** 2027-01-01T20:24:46Z (#3)
 
-**Daily Quotas (UTC):** Hydrogen `18/18` (2026-12-31) | Flash 3.8 Ensemble: `OFF` | **Dedup Cache:** `52` IDs
+**Daily Quotas (PT):** Hydrogen `6/18` (2027-01-01) | Flash `6/18` (2027-01-01) | **Lanes:** `news_rss=59` / `base_rate_50=8` | **TP50_sim Hits:** `0` | **Dedup Cache:** `157` IDs
 
 ## Primary Graduation Gate (`DRY_RUN=0` Decision Metric)
 
@@ -16,7 +16,7 @@
 | **Net Simulated Ṁ P/L** | **Ṁ+0.00** |
 | Total Simulated Staked | Ṁ0.00 |
 | Simulated Win Rate | — (0/0) |
-| Logged (Total / Open / Resolved / Canceled) | 31 / 31 / 0 / 0 |
+| Logged (Total / Open / Resolved / Canceled) | 67 / 66 / 1 / 0 |
 | Simulated Trades (Open / Resolved) | 0 / 0 |
 
 ## Reference Brier Scores (Lower Is Better — Selection-Bias Caveat)
@@ -25,12 +25,12 @@
 
 | Model | All Resolved (n) | Stage-4 Subset (n=0) |
 | :--- | ---: | ---: |
-| Blind Hydrogen (`gemini-4-hydrogen`) | — (0) | — |
-| Blind 3.8 Flash (`gemini-3.8-flash`) | — (0) | — |
-| Active Stage-3 Estimate | — (0) | — |
-| Revised Hydrogen (Post Devil's-Advocate) | — | — |
-| Manifold Crowd Entry Odds | — (0) | — |
-| Raw Hydrogen Δ vs Manifold (ref only) | — | — |
+| Blind Primary (`model_used`) | 0.2500 (1) | — |
+| Blind 3.8 Flash Ensemble | — (0) | — |
+| Active Stage-3 Estimate | 0.2500 (1) | — |
+| Revised (Post Devil's-Advocate) | — | — |
+| Manifold Crowd Entry Odds | 0.2500 (1) | — |
+| Raw Primary Δ vs Manifold (ref only) | +0.0000 | — |
 
 ## Open Simulated Positions
 
@@ -38,34 +38,36 @@ _No open simulated positions yet._
 
 ## Recent Resolved Predictions
 
-_No resolved predictions yet._
+| Market | Res | Side | Mkt | Est | Rev | Stake | Ṁ P/L |
+| :--- | :---: | :---: | ---: | ---: | ---: | ---: | ---: |
+| [Will the first trade on Manifold in 2027 [U…](https://manifold.markets/realTomBayes/will-the-first-trade-on-manifold-in) | YES | skip | 50% | 50% | — | — | — |
 
 ## Latest Run Skipped Candidates
 
 | Question | Stage / Reason |
 | :--- | :--- |
-| Will AI cause a disaster with 1 million deaths or $100 billion in… | `s0:rss_fetch_failed` |
-| Will world electricity output leave its normal range by 2027? | `s0:rss_fetch_failed` |
-| Will US investment in computers and software reach 5.7% of GDP by… | `s0:no_rss_headlines` |
-| Will 2027 be a record year for extreme moves in physical goods pr… | `s1:irrelevant_rss` |
-| Output of the 2027 New Year's Function? | `s1:non_objective` |
-| Will a G20 nation, the EU, or a US state enact a dedicated tax on… | `s0:no_rss_headlines` |
-| Will an AI exceed 50% on both the Remote Labor Index (RLI) and AP… | `s0:no_rss_headlines` |
-| Will AI rights / AI welfare become an organized political movemen… | `s1:irrelevant_rss` |
-| Will a verified Self-Sustaining AI Agent (earning ≥$10k & paying … | `s0:no_rss_headlines` |
-| Will AI biological design win Science Breakthrough honors and ≥10… | `s1:irrelevant_rss` |
-| Will ≥3 of OpenAI, Anthropic, Google DeepMind, and Microsoft AI r… | `s0:no_rss_headlines` |
-| AI cause a disaster with 100,000 deaths or >$100 billion in damag… | `s1:non_objective` |
-| An LLM beats Minecraft without "keep inventory" or any cheats/ext… | `s0:no_rss_headlines` |
-| Will the highest ECI (Epoch Capabilities Index) by EOY 2027 be >=… | `s0:no_rss_headlines` |
-| Will @LoganTCollins (Logan Thrasher Collins) ever win the Nobel P… | `s0:keyword_personal_or_joke` |
-| Will there be More NO Holders Than YES Holders on this Market? | `s0:keyword_personal_or_joke` |
-| will this question get me over 300 mana from YES answers in a day? | `s0:no_rss_headlines` |
-| Will X Mail launch by the end of 2027? | `s1:irrelevant_rss` |
-| Will FlexAir 9 release before the end of 2027? | `s1:irrelevant_rss` |
-| Will Trump intervene or make public statements supporting Johnny … | `s0:no_rss_headlines` |
-| Will Matt Walsh leave the Daily Wire by the end of 2027? | `s1:error:HTTPError` |
-| Will the NRA reverse their stance of protecting gun rights for tr… | `s0:no_rss_headlines` |
-| Will the US Navy continue their streak of never having a nuclear … | `s1:irrelevant_rss` |
-| Will Eli Manning and Abby Mcgrew still be together at the end of … | `s1:non_objective` |
-| Will roon score higher on the Mental Rotations Test at EOY 2028 t… | `s0:no_rss_headlines` |
+| Happy New Year: Will I verbally say Happy New Year to a non-relat… | `s0:keyword_personal_or_joke` |
+| Will the US President or UK Prime Minister confirm the existence … | `s0:no_recent_rss_headlines` |
+| Will Claudius Maximus (Terminator2) be one of the 10 most-followe… | `s0:no_recent_rss_headlines` |
+| Will SBF receive a presidential pardon by mid 2028? | `s0:no_recent_rss_headlines` |
+| Will Xi Jinping or successor be in Taiwan anytime before 2030? | `s0:no_recent_rss_headlines` |
+| Will I do chores for 20+ minutes per day throughout 2027? (Ṁ10 bo… | `s0:keyword_personal_or_joke` |
+| Will Tony Blair go to prison under a Restore Britain government b… | `s0:no_recent_rss_headlines` |
+| Will Oprah and Stedman get married officially by the end of 2029? | `s0:no_recent_rss_headlines` |
+| Will the Rongorongo (proto Rapa Nui) glyphs be deciphered by the … | `s0:no_recent_rss_headlines` |
+| Will Linear A (Minoan Script Language) be deciphered by the end o… | `s0:no_recent_rss_headlines` |
+| Will the SAFE AI Act pass with the core intact? | `s0:no_recent_rss_headlines` |
+| Will I study for 4 hours per day until February? (Ṁ10 bonus) | `s0:keyword_personal_or_joke` |
+| Will I restart every personal commitment that I fail prematurely … | `s0:keyword_personal_or_joke` |
+| Will 10 or more US banks fail in 2027? | `s0:no_recent_rss_headlines` |
+| Will McDonald's open a location in Yerevan, Armenia in 2027? | `s0:no_recent_rss_headlines` |
+| Will I still be with him this year? | `s0:keyword_personal_or_joke` |
+| Will I maintain a 2:1 ratio of cold to warm shower days in 2027? … | `s0:keyword_personal_or_joke` |
+| Will I write a substack post every month in 2027? | `s0:keyword_personal_or_joke` |
+| Will DeepSeek confirm a new flagship model predominantly pretrain… | `s0:no_recent_rss_headlines` |
+| Will independent verifiers pass both OpenAI's Grand RH and genera… | `s0:no_recent_rss_headlines` |
+| Will an open-weight AI model achieve a perfect score on the 2027 … | `s0:no_recent_rss_headlines` |
+| Will Garmin announce a smart ring before 2029? | `s0:no_recent_rss_headlines` |
+| Will Benjamin Netanyahu be alive on December 31 2028? | `s0:no_recent_rss_headlines` |
+| Will there be a new record setting bounty announced in One Piece … | `s0:no_recent_rss_headlines` |
+| Will Pete Rose be inducted into the Baseball Hall of Fame by the … | `s0:no_recent_rss_headlines` |
