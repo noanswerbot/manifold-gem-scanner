@@ -1,9 +1,7 @@
 name: Manifold Gem Scanner
 
 on:
-  schedule:
     # 3x/day UTC (03:00, 13:00, 20:00 UTC)
-    - cron: "0 3,13,20 * * *"
   workflow_dispatch:
 
 permissions:
