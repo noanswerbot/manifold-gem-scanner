@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pure-stdlib Manifold Markets 3x/day scanner — v4.10 162-Markets/Day Architecture (Compact State + ET Scoreboard).
+Pure-stdlib Manifold Markets 3x/day scanner — v4.11 162-Markets/Day Architecture (Decoupled 429 + 503 Breaker + 4-Chart Scoreboard).
 Target repo: noanswerbot/manifold-gem-scanner
 
 v4.3 Upgrades:
@@ -148,7 +148,7 @@ def is_strict_gemini_model(model: str) -> bool:
 # HTTP helpers (pure stdlib)
 # ---------------------------------------------------------------------------
 
-USER_AGENT = "manifold-gem-scanner/4.10 (+https://github.com/noanswerbot/manifold-gem-scanner)"
+USER_AGENT = "manifold-gem-scanner/4.11 (+https://github.com/noanswerbot/manifold-gem-scanner)"
 
 
 def http_get_text(url: str, timeout: int = 20, headers: dict[str, str] | None = None) -> str:
@@ -1647,55 +1647,160 @@ def compact_state(state: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def _build_mermaid_pnl_chart(resolved_traded: list[dict[str, Any]]) -> list[str]:
-    """Build a valid GitHub-native Mermaid xychart-beta cumulative P/L chart."""
-    ordered = sorted(
-        resolved_traded,
-        key=lambda r: (str(r.get("resolved_at_utc") or r.get("created_at_utc") or ""), str(r.get("market_id") or "")),
-    )
-    if not ordered:
-        return [
-            "```mermaid",
-            "xychart-beta",
-            '    title "Cumulative Profit / Loss (Ṁ)"',
-            '    x-axis ["Start", "Now"]',
-            '    y-axis "Profit / Loss (Ṁ)" -10 --> 10',
-            "    line [0, 0]",
-            "```",
-        ]
+def _parse_utc_date(iso_str: str | None) -> dt.date | None:
+    if not iso_str:
+        return None
+    raw = str(iso_str).strip()
+    if raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    try:
+        d = dt.datetime.fromisoformat(raw)
+        if d.tzinfo is not None:
+            d = d.astimezone(dt.timezone.utc)
+        return d.date()
+    except ValueError:
+        return None
 
-    labels = ['"Start"']
-    values = [0.0]
-    cum = 0.0
-    for idx, r in enumerate(ordered[-20:], 1):
-        pnl = float(r.get("pnl_mana") or 0.0)
-        cum += pnl
-        lbl = _short_date_label(r.get("resolved_at_utc") or r.get("created_at_utc"))
-        if lbl == "—":
-            lbl = f"T{idx}"
-        labels.append(f'"{lbl}"')
-        values.append(round(cum, 2))
 
+def _chart_axis_bounds(values: list[float], default_lo: float = -10.0, default_hi: float = 10.0) -> tuple[float, float]:
+    if not values:
+        return default_lo, default_hi
     lo_v = min(values)
     hi_v = max(values)
     if lo_v == hi_v:
-        lo_v -= 10.0
-        hi_v += 10.0
-    else:
-        pad = max(2.0, (hi_v - lo_v) * 0.15)
-        lo_v = round(lo_v - pad, 1)
-        hi_v = round(hi_v + pad, 1)
+        if lo_v == 0:
+            return default_lo, default_hi
+        pad = max(2.0, abs(lo_v) * 0.25)
+        return round(lo_v - pad, 1), round(hi_v + pad, 1)
+    pad = max(2.0, (hi_v - lo_v) * 0.18)
+    return round(lo_v - pad, 1), round(hi_v + pad, 1)
 
+
+def _reference_chart_date(resolved_traded: list[dict[str, Any]], last_run_utc: str | None) -> dt.date:
+    candidates: list[dt.date] = []
+    lr = _parse_utc_date(last_run_utc)
+    if lr is not None:
+        candidates.append(lr)
+    for r in resolved_traded:
+        rd = _parse_utc_date(r.get("resolved_at_utc") or r.get("created_at_utc"))
+        if rd is not None:
+            candidates.append(rd)
+    return max(candidates) if candidates else dt.datetime.now(dt.timezone.utc).date()
+
+
+def _build_rolling_7d_pnl_chart(
+    resolved_traded: list[dict[str, Any]], ref_date: dt.date
+) -> tuple[list[str], float, float]:
+    """
+    Build a rolling past 7-day Cumulative Profit (Ṁ) Mermaid xychart-beta line chart.
+    NEVER resets the left edge to 0: Day (ref_date - 6) starts from prior_cum
+    (all cumulative resolved P/L strictly BEFORE the 7-day window) + that day's P/L.
+    Returns (mermaid_lines, prior_cum, end_cum).
+    """
+    window_days = [ref_date - dt.timedelta(days=offset) for offset in range(6, -1, -1)]
+    window_start = window_days[0]
+
+    prior_cum = 0.0
+    daily_pnl: dict[dt.date, float] = {d: 0.0 for d in window_days}
+    for r in resolved_traded:
+        pnl = float(r.get("pnl_mana") or 0.0)
+        rd = _parse_utc_date(r.get("resolved_at_utc") or r.get("created_at_utc"))
+        if rd is None:
+            continue
+        if rd < window_start:
+            prior_cum += pnl
+        elif rd in daily_pnl:
+            daily_pnl[rd] += pnl
+
+    labels: list[str] = []
+    values: list[float] = []
+    running = prior_cum
+    for d in window_days:
+        running += daily_pnl[d]
+        labels.append(f'"{d.strftime("%b")} {d.day}"')
+        values.append(round(running, 2))
+
+    lo_v, hi_v = _chart_axis_bounds(values, default_lo=-10.0, default_hi=10.0)
     val_str = ", ".join(f"{v:.2f}" for v in values)
-    return [
+    lines = [
         "```mermaid",
         "xychart-beta",
-        '    title "Cumulative Profit / Loss (Ṁ)"',
+        '    title "Cumulative Profit — Past 7 Days (Ṁ)"',
         f"    x-axis [{', '.join(labels)}]",
-        f'    y-axis "Profit / Loss (Ṁ)" {lo_v:.1f} --> {hi_v:.1f}',
+        f'    y-axis "Profit (Ṁ)" {lo_v:.1f} --> {hi_v:.1f}',
         f"    line [{val_str}]",
         "```",
     ]
+    return lines, round(prior_cum, 2), round(running, 2)
+
+
+def _compute_period_roi_values(resolved_traded: list[dict[str, Any]], ref_date: dt.date) -> list[float]:
+    """Return [day_roi, week_roi, month_roi, total_roi] as percentages."""
+    def _bucket_roi(days: int | None) -> float:
+        pnl = 0.0
+        staked = 0.0
+        cutoff = None if days is None else ref_date - dt.timedelta(days=days - 1)
+        for r in resolved_traded:
+            rd = _parse_utc_date(r.get("resolved_at_utc") or r.get("created_at_utc"))
+            if cutoff is not None and (rd is None or rd < cutoff or rd > ref_date):
+                continue
+            pnl += float(r.get("pnl_mana") or 0.0)
+            staked += float(r.get("amount_mana") or 0.0)
+        return round((pnl / staked * 100.0), 1) if staked > 0 else 0.0
+
+    return [_bucket_roi(1), _bucket_roi(7), _bucket_roi(30), _bucket_roi(None)]
+
+
+def _build_roi_bar_chart(resolved_traded: list[dict[str, Any]], ref_date: dt.date) -> list[str]:
+    rois = _compute_period_roi_values(resolved_traded, ref_date)
+    lo_v, hi_v = _chart_axis_bounds(rois + [0.0], default_lo=-20.0, default_hi=20.0)
+    val_str = ", ".join(f"{v:.1f}" for v in rois)
+    return [
+        "```mermaid",
+        "xychart-beta",
+        '    title "ROI (%) — Day / Week / Month / Total"',
+        '    x-axis ["Day", "Week", "Month", "Total"]',
+        f'    y-axis "ROI (%)" {lo_v:.1f} --> {hi_v:.1f}',
+        f"    bar [{val_str}]",
+        "```",
+    ]
+
+
+def _build_win_loss_chart(wins: int, losses: int) -> list[str]:
+    hi_v = max(2, max(wins, losses) + 1)
+    return [
+        "```mermaid",
+        "xychart-beta",
+        '    title "Total Wins vs Losses"',
+        '    x-axis ["Wins", "Losses"]',
+        f'    y-axis "Bets" 0 --> {hi_v}',
+        f"    bar [{wins}, {losses}]",
+        "```",
+    ]
+
+
+def _build_mana_flow_chart(resolved_traded: list[dict[str, Any]]) -> tuple[list[str], float, float, float]:
+    gained = round(sum(float(r.get("pnl_mana") or 0.0) for r in resolved_traded if float(r.get("pnl_mana") or 0.0) > 0), 2)
+    lost = round(sum(abs(float(r.get("pnl_mana") or 0.0)) for r in resolved_traded if float(r.get("pnl_mana") or 0.0) < 0), 2)
+    net = round(gained - lost, 2)
+    lo_v, hi_v = _chart_axis_bounds([0.0, gained, lost, net], default_lo=-10.0, default_hi=10.0)
+    lines = [
+        "```mermaid",
+        "xychart-beta",
+        '    title "Mana Gained vs Lost vs Net (Ṁ)"',
+        '    x-axis ["Gained", "Lost", "Net"]',
+        f'    y-axis "Mana (Ṁ)" {lo_v:.1f} --> {hi_v:.1f}',
+        f"    bar [{gained:.2f}, {lost:.2f}, {net:.2f}]",
+        "```",
+    ]
+    return lines, gained, lost, net
+
+
+def _build_mermaid_pnl_chart(resolved_traded: list[dict[str, Any]], ref_date: dt.date | None = None) -> list[str]:
+    """Compatibility wrapper returning the rolling 7-day Cumulative Profit chart."""
+    rd = ref_date or _reference_chart_date(resolved_traded, None)
+    lines, _, _ = _build_rolling_7d_pnl_chart(resolved_traded, rd)
+    return lines
 
 
 def render_scoreboard_md(state: dict[str, Any], cfg: dict[str, Any]) -> str:
@@ -1716,15 +1821,28 @@ def render_scoreboard_md(state: dict[str, Any], cfg: dict[str, Any]) -> str:
     h_spare = max(0, int(cfg.get("hard_hydrogen_rpd_cap", 20)) - h_plan)
     f_spare = max(0, int(cfg.get("hard_flash_rpd_cap", 20)) - f_plan)
 
+    preds = [r for r in (state.get("predictions") or {}).values() if isinstance(r, dict)]
+    traded_recs = sorted(
+        [r for r in preds if _is_traded_record(r)],
+        key=lambda r: (str(r.get("created_at_utc") or ""), str(r.get("resolved_at_utc") or "")),
+        reverse=True,
+    )
+    resolved_traded = [r for r in traded_recs if r.get("status") == "resolved" and r.get("pnl_mana") is not None]
+    ref_date = _reference_chart_date(resolved_traded, state.get("last_run_utc"))
+
     losses = max(0, m["resolved_traded_count"] - m["wins"])
     win_rate_str = _fmt(m["win_rate_pct"], 1, "%") if m["resolved_traded_count"] > 0 else "—"
     brier_str = _fmt(m["brier_h_all"], 3) if m["resolved_count"] >= 1 else "Pending first resolutions"
 
+    pnl_chart, prior_cum, end_cum = _build_rolling_7d_pnl_chart(resolved_traded, ref_date)
+    roi_chart = _build_roi_bar_chart(resolved_traded, ref_date)
+    wl_chart = _build_win_loss_chart(m["wins"], losses)
+    flow_chart, gained, lost, net = _build_mana_flow_chart(resolved_traded)
+
     lines = [
         "# Manifold Gem Scanner — Scoreboard",
         "",
-        f"**Mode:** {mode_label}",
-        f"**Last Run:** {last_run_et}",
+        f"**Mode:** {mode_label} | **Version:** `v4.11` | **Last Run:** {last_run_et}",
         "",
         "## Daily API Usage (resets Midnight Pacific)",
         "",
@@ -1734,30 +1852,44 @@ def render_scoreboard_md(state: dict[str, Any], cfg: dict[str, Any]) -> str:
         "",
         "## Performance Snapshot",
         "",
-        "| Metric | Value |",
-        "| :--- | ---: |",
-        f"| Open Bets | {m['open_traded_count']} |",
-        f"| Resolved Wins / Losses | {m['wins']} W / {losses} L |",
-        f"| Win Rate | {win_rate_str} |",
-        f"| Net Profit / Loss | Ṁ{_fmt(m['total_pnl'], 2, signed=True)} |",
-        f"| Brier Score | {brier_str} |",
+        "| Open Bets | Wins / Losses | Win Rate | Net Profit / Loss | Brier Score |",
+        "| :---: | :---: | :---: | :---: | :---: |",
+        f"| {m['open_traded_count']} | {m['wins']} W / {losses} L | {win_rate_str} | Ṁ{_fmt(m['total_pnl'], 2, signed=True)} | {brier_str} |",
         "",
-        "## Cumulative Profit / ROI Chart",
+        "## Cumulative Profit — Past 7 Days",
+        "",
+        f"Prior cumulative total before window: Ṁ{prior_cum:+.2f} | Latest cumulative total: Ṁ{end_cum:+.2f}",
         "",
     ]
+    lines.extend(pnl_chart)
+    lines.extend([
+        "",
+        "## ROI (%) — Day / Week / Month / Total",
+        "",
+    ])
+    lines.extend(roi_chart)
+    lines.extend([
+        "",
+        "## Total Wins vs Losses",
+        "",
+        f"Wins: {m['wins']} · Losses: {losses} · Win Rate: {win_rate_str}",
+        "",
+    ])
+    lines.extend(wl_chart)
+    lines.extend([
+        "",
+        "## Mana Gained vs Lost vs Net",
+        "",
+        f"Gained: Ṁ{gained:.2f} · Lost: Ṁ{lost:.2f} · Net: Ṁ{net:+.2f}",
+        "",
+    ])
+    lines.extend(flow_chart)
+    lines.extend([
+        "",
+        "## Recent Bets (Last 15)",
+        "",
+    ])
 
-    preds = [r for r in (state.get("predictions") or {}).values() if isinstance(r, dict)]
-    traded_recs = sorted(
-        [r for r in preds if _is_traded_record(r)],
-        key=lambda r: (str(r.get("created_at_utc") or ""), str(r.get("resolved_at_utc") or "")),
-        reverse=True,
-    )
-    resolved_traded = [r for r in traded_recs if r.get("status") == "resolved" and r.get("pnl_mana") is not None]
-    lines.extend(_build_mermaid_pnl_chart(resolved_traded))
-    lines.append("")
-
-    lines.append("## Recent Bets (Last 15)")
-    lines.append("")
     if not traded_recs:
         lines.append("_No bets placed yet._")
     else:
@@ -1856,6 +1988,16 @@ def _is_transient_http_error(exc: Exception) -> bool:
     return isinstance(exc, (urllib.error.URLError, TimeoutError))
 
 
+def _is_503_error(exc: Exception) -> bool:
+    return isinstance(exc, urllib.error.HTTPError) and exc.code == 503
+
+
+def _fmt_err_label(exc: Exception) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"HTTPError {exc.code}"
+    return type(exc).__name__
+
+
 def call_stage4_with_retry(
     api_key: str,
     model_name: str,
@@ -1867,11 +2009,19 @@ def call_stage4_with_retry(
     bucket: str = "hydrogen_usage",
     day_key: str | None = None,
     hard_daily_cap: int = 20,
+    stage_label: str = "S4/HYDROGEN",
+    retry_503_delay: float = 30.0,
+    model_503_streak: dict[str, int] | None = None,
+    max_consecutive_503: int = 2,
 ) -> tuple[str, int]:
     """
-    Call Stage 4 with at most 1 retry on transient HTTP/network errors.
-    Records EVERY actual outbound API attempt via record_budget_call() and blocks
-    retries if hard_daily_cap (default 20 RPD) would be exceeded.
+    Call Gemini with at most 1 retry on transient HTTP/network errors.
+    - Prints the real stage_label and model_name on every retry warning.
+    - Uses retry_503_delay (default 30s) backoff for HTTP 503 errors.
+    - Tracks per-model consecutive 503 failures in model_503_streak; skips retries
+      once max_consecutive_503 is reached to stop wasting daily quota.
+    - Records EVERY actual outbound API attempt via record_budget_call() and blocks
+      retries if hard_daily_cap (default 20 RPD) would be exceeded.
     Returns (response_text, attempts_made).
     """
     def _record() -> int:
@@ -1885,24 +2035,50 @@ def call_stage4_with_retry(
         return can_call_daily_budget(state, bucket, day_key, hard_daily_cap)
 
     if not _can_attempt():
-        raise RuntimeError(f"Hard daily RPD cap reached ({hard_daily_cap}) before Stage 4 call")
+        raise RuntimeError(f"Hard daily RPD cap reached ({hard_daily_cap}) before {stage_label} ({model_name}) call")
 
     _record()
     attempts = 1
     try:
-        return call_gemini_json(api_key, model_name, prompt, schema, timeout=timeout), attempts
+        resp = call_gemini_json(api_key, model_name, prompt, schema, timeout=timeout)
+        if model_503_streak is not None:
+            model_503_streak[model_name] = 0
+        return resp, attempts
     except Exception as exc:
         if _is_rate_limit_error(exc) or not _is_transient_http_error(exc):
             raise
+        err_lbl = _fmt_err_label(exc)
+        is_503 = _is_503_error(exc)
+        if is_503 and model_503_streak is not None:
+            model_503_streak[model_name] = model_503_streak.get(model_name, 0) + 1
+            if model_503_streak[model_name] >= max_consecutive_503:
+                print(
+                    f"[WARN] {stage_label} ({model_name}) hit {err_lbl} "
+                    f"(consecutive_503={model_503_streak[model_name]}/{max_consecutive_503}); "
+                    f"circuit breaker open, skipping retry."
+                )
+                raise
         if not _can_attempt():
-            print(f"[WARN] Stage 4 transient error ({type(exc).__name__}); hard cap {hard_daily_cap}/day reached, skipping retry.")
+            print(f"[WARN] {stage_label} ({model_name}) transient error ({err_lbl}); hard cap {hard_daily_cap}/day reached, skipping retry.")
             raise
-        print(f"[WARN] Stage 4 transient error ({type(exc).__name__}); retrying once in {retry_delay:.1f}s (counted toward {hard_daily_cap}/day hard cap)...")
-        if retry_delay > 0:
-            time.sleep(retry_delay)
+        actual_delay = retry_503_delay if is_503 else retry_delay
+        print(
+            f"[WARN] {stage_label} ({model_name}) transient error ({err_lbl}); "
+            f"retrying once in {actual_delay:.1f}s (counted toward {hard_daily_cap}/day hard cap)..."
+        )
+        if actual_delay > 0:
+            time.sleep(actual_delay)
         _record()
         attempts += 1
-        return call_gemini_json(api_key, model_name, prompt, schema, timeout=timeout), attempts
+        try:
+            resp2 = call_gemini_json(api_key, model_name, prompt, schema, timeout=timeout)
+            if model_503_streak is not None:
+                model_503_streak[model_name] = 0
+            return resp2, attempts
+        except Exception as exc2:
+            if _is_503_error(exc2) and model_503_streak is not None:
+                model_503_streak[model_name] = model_503_streak.get(model_name, 0) + 1
+            raise
 
 
 def _update_tp50_sim(rec: dict[str, Any], market: dict[str, Any]) -> bool:
@@ -1934,7 +2110,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
     today_utc = get_pt_today_key(now_dt)  # midnight Pacific Time (Google AI Studio RPD reset)
 
     print(
-        f"[INFO] v4.10 (162/day, PT reset, 420s/360s, compact state) start {now_iso} | DRY_RUN={cfg['dry_run']} | "
+        f"[INFO] v4.11 (162/day, PT reset, 420s/360s, decoupled 429, 503 breaker) start {now_iso} | DRY_RUN={cfg['dry_run']} | "
         f"H={cfg['hydrogen_model']}({cfg['max_hydrogen_blind_batches_per_run']}b+{cfg['max_hydrogen_s4_calls_per_run']}s4/run,{cfg['max_hydrogen_calls_per_day']}/day) | "
         f"F={cfg['flash_model']}({cfg['max_flash_calls_per_run']}/run,{cfg['max_flash_calls_per_day']}/day) | "
         f"shrink={cfg['shrinkage_factor']:.2f}x | tiers=Ṁ7-Ṁ{cfg['max_bet_mana']:.0f} | "
@@ -2059,10 +2235,13 @@ def run_scanner(cfg: dict[str, Any]) -> int:
     triage_batches = chunk_batches(stage0_ready, cfg["triage_batch_size"])
     triage_passed_all: list[dict[str, Any]] = []
     triage_calls = 0
-    api_429_stop = False
+    s1_429_stop = False
+    f_429_stop = False
+    h_429_stop = False
+    model_503_streak: dict[str, int] = {}
 
     for tb_idx, tb in enumerate(triage_batches, start=1):
-        if api_429_stop:
+        if s1_429_stop:
             break
         if tb_idx > 1 and cfg["api_delay_seconds"] > 0:
             time.sleep(min(cfg["api_delay_seconds"], 4.5))
@@ -2081,7 +2260,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
         except Exception as exc:
             if _is_rate_limit_error(exc):
                 print("[WARN] Stage 1 hit HTTP 429; stopping triage gracefully.")
-                api_429_stop = True
+                s1_429_stop = True
                 break
             for item in tb:
                 skipped_log.append({"question": item["question"], "reason": f"s1:batch_error:{type(exc).__name__}"})
@@ -2150,8 +2329,12 @@ def run_scanner(cfg: dict[str, Any]) -> int:
     new_trades = 0
 
     for b_idx, (role, batch) in enumerate(s2_batches, start=1):
-        if api_429_stop:
-            break
+        if role == "hydrogen" and h_429_stop:
+            print("[INFO] Skipping remaining Hydrogen Stage 2a batch after prior Hydrogen HTTP 429.")
+            continue
+        if role != "hydrogen" and f_429_stop:
+            print("[INFO] Skipping remaining Flash Stage 2a batch after prior Flash HTTP 429 (Hydrogen Stage 4 unaffected).")
+            continue
         if role == "hydrogen":
             # Reserve MAX_HYDROGEN_S4_CALLS_PER_RUN calls for Stage 4 double-checks.
             if h_calls_run >= cfg["max_hydrogen_blind_batches_per_run"] or not can_call_daily_budget(
@@ -2164,6 +2347,9 @@ def run_scanner(cfg: dict[str, Any]) -> int:
             model_name, bucket = select_stage2a_model(state, today_utc, cfg, f_calls_run)
             if not model_name or not bucket:
                 print("[INFO] Flash Stage 2a cap reached (6/run or 18/day); stopping Flash blind batches cleanly.")
+                continue
+            if model_503_streak.get(model_name, 0) >= 2:
+                print(f"[INFO] Skipping remaining Flash Stage 2a batch; 503 circuit breaker open for {model_name} (Hydrogen Stage 4 unaffected).")
                 continue
 
         if b_idx > 1 and cfg["api_delay_seconds"] > 0:
@@ -2190,6 +2376,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                 f"pt_day={today_utc} hard_cap={s2_hard_cap})"
             )
 
+        s2_stage_label = "S2a/HYDROGEN" if role == "hydrogen" else "S2a/FLASH"
         try:
             raw_batch, s2_attempts = call_stage4_with_retry(
                 cfg["gemini_api_key"],
@@ -2202,6 +2389,10 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                 bucket=bucket,
                 day_key=today_utc,
                 hard_daily_cap=s2_hard_cap,
+                stage_label=s2_stage_label,
+                retry_503_delay=30.0,
+                model_503_streak=model_503_streak,
+                max_consecutive_503=2,
             )
             if role == "hydrogen":
                 h_calls_run += s2_attempts
@@ -2210,9 +2401,13 @@ def run_scanner(cfg: dict[str, Any]) -> int:
             valid_map, err_map = parse_blind_batch_json(raw_batch, expected_ids)
         except Exception as exc:
             if _is_rate_limit_error(exc):
-                print(f"[WARN] Stage 2a ({model_name}) hit HTTP 429; stopping gracefully.")
-                api_429_stop = True
-                break
+                if role == "hydrogen":
+                    print(f"[WARN] S2a/HYDROGEN ({model_name}) hit HTTP 429; stopping Hydrogen calls.")
+                    h_429_stop = True
+                else:
+                    print(f"[WARN] S2a/FLASH ({model_name}) hit HTTP 429; stopping remaining Flash batches (Hydrogen Stage 4 still runs).")
+                    f_429_stop = True
+                continue
             for item in batch:
                 skipped_log.append({"question": item["question"], "reason": f"s2a:batch_error:{type(exc).__name__}"})
             print(f"[WARN] S2a batch #{b_idx} failed ({model_name}): {exc}")
@@ -2249,8 +2444,8 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                         flash = parse_blind_single_json(f_raw)
                     except Exception as exc:
                         if _is_rate_limit_error(exc):
-                            print("[WARN] Stage 2b Flash hit HTTP 429.")
-                            api_429_stop = True
+                            print("[WARN] Stage 2b Flash hit HTTP 429; stopping remaining Flash calls (Hydrogen Stage 4 still runs).")
+                            f_429_stop = True
                         skipped_log.append({"question": item["question"], "reason": f"s2b:error:{type(exc).__name__}"})
                         continue
                 else:
@@ -2398,7 +2593,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
         err_s4: dict[str, str] = {}
         s4_budget_skipped: list[Any] = []
         for sc_idx, sc in enumerate(s4_chunks, start=1):
-            if api_429_stop:
+            if h_429_stop:
                 s4_budget_skipped.extend(sc)
                 continue
             model_name, bucket = select_stage4_model(state, today_utc, cfg, h_calls_run)
@@ -2427,6 +2622,10 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                     bucket=bucket,
                     day_key=today_utc,
                     hard_daily_cap=cfg["hard_hydrogen_rpd_cap"],
+                    stage_label="S4/HYDROGEN",
+                    retry_503_delay=30.0,
+                    model_503_streak=model_503_streak,
+                    max_consecutive_503=2,
                 )
                 h_calls_run += attempts_made
                 rmap, emap = parse_devils_advocate_batch_json(da_raw, expected_ids)
@@ -2434,8 +2633,8 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                 err_s4.update(emap)
             except Exception as exc:
                 if _is_rate_limit_error(exc):
-                    print(f"[WARN] Stage 4 ({model_name}) hit HTTP 429; holding remaining trades safely.")
-                    api_429_stop = True
+                    print(f"[WARN] S4/HYDROGEN ({model_name}) hit HTTP 429; holding remaining trades safely.")
+                    h_429_stop = True
                 for e in sc:
                     err_s4[e[0]["market_id"]] = f"s4:batch_error:{type(exc).__name__}"
 
@@ -2556,7 +2755,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
 # ---------------------------------------------------------------------------
 
 def run_self_tests() -> int:
-    print("[SELF-TEST] Running offline v4.10 (compact state, ET scoreboard, Mermaid chart) verification suite...")
+    print("[SELF-TEST] Running offline v4.11 (decoupled 429, 503 breaker, 4-chart scoreboard) verification suite...")
 
     # (a) Default v4.3 config verification.
     old_ens = os.environ.pop("ENABLE_FLASH_ENSEMBLE", None)
@@ -2692,7 +2891,7 @@ def run_self_tests() -> int:
         st_retry = {"hydrogen_usage": {"date_utc": "2027-01-01", "calls": 18}}
         out, used_n = call_stage4_with_retry(
             "k", "gemini-4-hydrogen", "p", DEVILS_ADVOCATE_BATCH_SCHEMA,
-            timeout=10, retry_delay=0.0, state=st_retry, bucket="hydrogen_usage",
+            timeout=10, retry_delay=0.0, retry_503_delay=0.0, state=st_retry, bucket="hydrogen_usage",
             day_key="2027-01-01", hard_daily_cap=20,
         )
         assert out == '{"reviews": []}' and attempts["n"] == 2 and used_n == 2
@@ -2788,7 +2987,7 @@ def run_self_tests() -> int:
          "scanned_ids": {}, "predictions": {}},
         dcfg,
     )
-    assert "xychart-beta" in md_empty and "line [0, 0]" in md_empty and "Pending first resolutions" in md_empty
+    assert "xychart-beta" in md_empty and "line [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]" in md_empty and "Pending first resolutions" in md_empty
 
     # (l) v4.10 checks: compact predictions.json migration, ET timestamp, 15-bet cap, Mermaid P/L chart.
     assert format_et_timestamp("2027-01-01T21:10:00Z") == "Jan 1, 2027 at 4:10 PM ET"
@@ -2858,12 +3057,122 @@ def run_self_tests() -> int:
     )
     assert "Jan 19, 2027 at 4:10 PM ET" in md_many
     assert "Flash-Lite — 58 / 60 calls today (500 daily limit)" in md_many
-    assert "line [0.00, 10.00, 0.00, 15.00]" in md_many
+    assert "line [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]" not in md_many and "15.00" in md_many
     assert "Latest Run: 100 scanned → 54 shortlisted → 19 passed edge check → 4 bets placed (15 skipped)" in md_many
     bet_rows = [ln for ln in md_many.splitlines() if ln.startswith("| Jan ") and "manifold.markets/b" in ln]
     assert len(bet_rows) == 15, f"Expected 15 bet rows, got {len(bet_rows)}"
 
-    print("[SELF-TEST] PASS — all 12 v4.10 check groups (a–l) succeeded.")
+    # (m) v4.11 checks:
+    # (m1) Retry warning logs print real stage_label & model_name (never hardcoded Stage 4).
+    import io, contextlib
+    buf = io.StringIO()
+    orig_call_v411 = globals()["call_gemini_json"]
+    try:
+        seq = {"n": 0}
+        def _flaky_flash(api_key, model, prompt, schema, timeout=240):
+            seq["n"] += 1
+            if seq["n"] == 1:
+                raise urllib.error.HTTPError("https://example.invalid", 503, "Service Unavailable", {}, None)
+            return '{"markets": []}'
+        globals()["call_gemini_json"] = _flaky_flash
+        st_f = {"flash_usage": {"date_utc": "2027-01-01", "calls": 0}}
+        with contextlib.redirect_stdout(buf):
+            call_stage4_with_retry(
+                "k", "gemini-3.8-flash", "p", BLIND_BATCH_SCHEMA,
+                timeout=10, retry_delay=0.0, retry_503_delay=0.0,
+                state=st_f, bucket="flash_usage", day_key="2027-01-01", hard_daily_cap=20,
+                stage_label="S2a/FLASH", model_503_streak={}, max_consecutive_503=2,
+            )
+        warn_out = buf.getvalue()
+        assert "S2a/FLASH (gemini-3.8-flash)" in warn_out, f"Missing real stage/model label: {warn_out}"
+        assert "Stage 4 transient error" not in warn_out, f"Hardcoded Stage 4 leaked: {warn_out}"
+
+        # (m2) Consecutive Flash 503 circuit breaker prevents wasted retry spam.
+        calls_503 = {"n": 0}
+        def _always_503(api_key, model, prompt, schema, timeout=240):
+            calls_503["n"] += 1
+            raise urllib.error.HTTPError("https://example.invalid", 503, "Service Unavailable", {}, None)
+        globals()["call_gemini_json"] = _always_503
+        streak = {}
+        st_brk = {"flash_usage": {"date_utc": "2027-01-01", "calls": 0}}
+        try:
+            call_stage4_with_retry(
+                "k", "gemini-3.8-flash", "p", BLIND_BATCH_SCHEMA,
+                timeout=10, retry_delay=0.0, retry_503_delay=0.0,
+                state=st_brk, bucket="flash_usage", day_key="2027-01-01", hard_daily_cap=20,
+                stage_label="S2a/FLASH", model_503_streak=streak, max_consecutive_503=2,
+            )
+        except urllib.error.HTTPError:
+            pass
+        assert streak.get("gemini-3.8-flash", 0) >= 2 and calls_503["n"] == 2
+        # Next call on same model with open breaker MUST NOT retry (only 1 outbound call).
+        calls_503["n"] = 0
+        try:
+            call_stage4_with_retry(
+                "k", "gemini-3.8-flash", "p", BLIND_BATCH_SCHEMA,
+                timeout=10, retry_delay=0.0, retry_503_delay=0.0,
+                state=st_brk, bucket="flash_usage", day_key="2027-01-01", hard_daily_cap=20,
+                stage_label="S2a/FLASH", model_503_streak=streak, max_consecutive_503=2,
+            )
+        except urllib.error.HTTPError:
+            pass
+        assert calls_503["n"] == 1, f"Circuit breaker should block retry, got {calls_503['n']} calls"
+    finally:
+        globals()["call_gemini_json"] = orig_call_v411
+
+    # (m3) Verify decoupled 429 flag exists and Stage 4 checks h_429_stop (not f_429_stop).
+    prod_code = Path(__file__).read_text(encoding="utf-8").split("def run_self_tests()", 1)[0]
+    assert "api_429_stop" not in prod_code, "Shared api_429_stop must be completely removed!"
+    assert "f_429_stop = True" in prod_code and "if h_429_stop:" in prod_code
+
+    # (m4) Rolling 7-day Cumulative Profit chart carries forward prior cumulative P/L (+200 before window -> Day 8 = 200+x).
+    roll_preds = {
+        "old_win": {
+            "market_id": "old_win", "question": "Prior win?", "market_prob": 0.5,
+            "outcome": "YES", "amount_mana": 100.0, "status": "resolved", "traded": True,
+            "resolution": "YES", "pnl_mana": 200.0,
+            "created_at_utc": "2027-01-02T12:00:00Z", "resolved_at_utc": "2027-01-05T12:00:00Z",
+        },
+        "d8_win": {
+            "market_id": "d8_win", "question": "Day 8 win?", "market_prob": 0.5,
+            "outcome": "YES", "amount_mana": 50.0, "status": "resolved", "traded": True,
+            "resolution": "YES", "pnl_mana": 25.0,
+            "created_at_utc": "2027-01-07T12:00:00Z", "resolved_at_utc": "2027-01-08T12:00:00Z",
+        },
+        "d14_loss": {
+            "market_id": "d14_loss", "question": "Day 14 loss?", "market_prob": 0.5,
+            "outcome": "YES", "amount_mana": 15.0, "status": "resolved", "traded": True,
+            "resolution": "NO", "pnl_mana": -15.0,
+            "created_at_utc": "2027-01-13T12:00:00Z", "resolved_at_utc": "2027-01-14T12:00:00Z",
+        },
+    }
+    md_roll = render_scoreboard_md(
+        {
+            "runs": 14, "last_run_utc": "2027-01-14T21:00:00Z",
+            "hydrogen_usage": {"date_utc": "2027-01-14", "calls": 18},
+            "flash_usage": {"date_utc": "2027-01-14", "calls": 18},
+            "triage_usage": {"date_utc": "2027-01-14", "calls": 60},
+            "scanned_ids": {}, "predictions": roll_preds,
+            "last_funnel": {"scanned": 100, "shortlisted": 54, "passed_edge": 19, "bets_placed": 4, "skipped": 15},
+        },
+        dcfg,
+    )
+    assert "line [225.00, 225.00, 225.00, 225.00, 225.00, 225.00, 210.00]" in md_roll, f"Rolling 7d carry-forward failed:\n{md_roll}"
+    assert "Prior cumulative total before window: Ṁ+200.00 | Latest cumulative total: Ṁ+210.00" in md_roll
+
+    # (m5) ZERO <details> tags & 4 valid Mermaid charts in both 0-bet and multi-day scoreboards.
+    for tag in ("<details", "</details>", "<summary", "</summary>"):
+        assert tag not in md_empty and tag not in md_roll
+    assert md_empty.count("```mermaid") == 4
+    assert md_roll.count("```mermaid") == 4
+    assert 'title "Cumulative Profit — Past 7 Days (Ṁ)"' in md_roll
+    assert 'title "ROI (%) — Day / Week / Month / Total"' in md_roll
+    assert 'title "Total Wins vs Losses"' in md_roll
+    assert 'title "Mana Gained vs Lost vs Net (Ṁ)"' in md_roll
+    assert "bar [2, 1]" in md_roll
+    assert "bar [225.00, 15.00, 210.00]" in md_roll
+
+    print("[SELF-TEST] PASS — all 13 v4.11 check groups (a–m) succeeded.")
     return 0
 
 
