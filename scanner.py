@@ -56,13 +56,11 @@ def _env_int(name: str, default: int, alt_name: str | None = None) -> int:
         raw = os.environ.get(alt_name, "").strip()
     return int(raw) if raw else default
 
-
 def _env_float(name: str, default: float, alt_name: str | None = None) -> float:
     raw = os.environ.get(name, "").strip()
     if not raw and alt_name:
         raw = os.environ.get(alt_name, "").strip()
     return float(raw) if raw else default
-
 
 def _parse_band(raw: str, default: tuple[float, float] = (0.40, 0.60)) -> tuple[float, float]:
     parts = [p.strip() for p in (raw or "").split(",") if p.strip()]
@@ -75,7 +73,6 @@ def _parse_band(raw: str, default: tuple[float, float] = (0.40, 0.60)) -> tuple[
     lo = min(max(lo, 0.01), 0.99)
     hi = min(max(hi, 0.01), 0.99)
     return (lo, hi) if lo <= hi else (hi, lo)
-
 
 def load_config() -> dict[str, Any]:
     raw_max_bet = _env_float("MAX_BET_MANA", 60.0)
@@ -134,7 +131,6 @@ def load_config() -> dict[str, Any]:
         "target_resolved_gate": 50,
     }
 
-
 def is_strict_gemini_model(model: str) -> bool:
     """
     Models that reject unsupported sampling/thinking params (temperature/top_p/top_k/MINIMAL).
@@ -143,13 +139,11 @@ def is_strict_gemini_model(model: str) -> bool:
     m = (model or "").lower()
     return "hydrogen" in m or m.startswith("gemini-4") or "3.8-flash" in m or "helium" in m
 
-
 # ---------------------------------------------------------------------------
 # HTTP helpers (pure stdlib)
 # ---------------------------------------------------------------------------
 
 USER_AGENT = "manifold-gem-scanner/4.11 (+https://github.com/noanswerbot/manifold-gem-scanner)"
-
 
 def http_get_text(url: str, timeout: int = 20, headers: dict[str, str] | None = None) -> str:
     req_headers = {"User-Agent": USER_AGENT}
@@ -159,10 +153,8 @@ def http_get_text(url: str, timeout: int = 20, headers: dict[str, str] | None = 
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
-
 def http_get_json(url: str, timeout: int = 20, headers: dict[str, str] | None = None) -> Any:
     return json.loads(http_get_text(url, timeout=timeout, headers=headers))
-
 
 def http_post_json(
     url: str,
@@ -178,7 +170,6 @@ def http_post_json(
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8", errors="replace"))
 
-
 # ---------------------------------------------------------------------------
 # XML / Prompt-injection sanitization, batching, and dedup helpers
 # ---------------------------------------------------------------------------
@@ -189,11 +180,9 @@ def xml_escape_text(text: str) -> str:
     s = re.sub(r"<\s*market\b", "[market", s, flags=re.IGNORECASE)
     return html.escape(s, quote=True)
 
-
 def chunk_batches(items: list[Any], batch_size: int) -> list[list[Any]]:
     bs = max(1, int(batch_size))
     return [items[i : i + bs] for i in range(0, len(items), bs)]
-
 
 def is_already_scanned(state: dict[str, Any], market_id: str) -> bool:
     if not market_id:
@@ -202,11 +191,9 @@ def is_already_scanned(state: dict[str, Any], market_id: str) -> bool:
         return True
     return market_id in (state.get("scanned_ids") or {})
 
-
 def mark_scanned(state: dict[str, Any], market_id: str, reason: str, now_iso: str) -> None:
     scanned = state.setdefault("scanned_ids", {})
     scanned[market_id] = {"at": now_iso, "reason": reason[:64]}
-
 
 def rank_and_cap_triaged(items: list[dict[str, Any]], max_count: int) -> list[dict[str, Any]]:
     """
@@ -234,7 +221,6 @@ def rank_and_cap_triaged(items: list[dict[str, Any]], max_count: int) -> list[di
     ranked = sorted(items, key=_score, reverse=True)
     return ranked[: max(0, int(max_count))]
 
-
 PERSONAL_OR_JOKES_RE = re.compile(
     r"(?:"
     r"\b(?:will|do|did|am|can|should|have|would|could)\s+i\b"
@@ -258,7 +244,6 @@ STOPWORDS = {
     "any", "new", "make", "get", "go", "end", "market", "question",
 }
 
-
 def keyword_reject_reason(question: str, description: str = "") -> str | None:
     q = (question or "").strip()
     if len(q) < 12:
@@ -274,7 +259,6 @@ def keyword_reject_reason(question: str, description: str = "") -> str | None:
         return "description_personal_or_subjective"
     return None
 
-
 def build_news_query(question: str, max_words: int = 10) -> str:
     cleaned = re.sub(r"[^\w\s$%.'-]", " ", question or "")
     tokens = []
@@ -288,7 +272,6 @@ def build_news_query(question: str, max_words: int = 10) -> str:
         if len(tokens) >= max_words:
             break
     return " ".join(tokens)[:90] if tokens else (question or "").strip()[:80]
-
 
 def parse_rss_pubdate(pub_date: str, now_dt: dt.datetime | None = None) -> tuple[str, int | None]:
     raw = (pub_date or "").strip()
@@ -305,7 +288,6 @@ def parse_rss_pubdate(pub_date: str, now_dt: dt.datetime | None = None) -> tuple
     ref = now_dt.astimezone(dt.timezone.utc) if now_dt else dt.datetime.now(dt.timezone.utc)
     age_days = max(0, int((ref - parsed).total_seconds() // 86400))
     return parsed.strftime("%Y-%m-%d"), age_days
-
 
 def parse_rss_headlines(
     xml_text: str,
@@ -339,7 +321,6 @@ def parse_rss_headlines(
             break
     return items
 
-
 def format_headlines_block(headlines: list[dict[str, Any]], escape_xml: bool = False) -> str:
     if not headlines:
         return "(No recent Google News RSS headlines returned.)"
@@ -350,7 +331,6 @@ def format_headlines_block(headlines: list[dict[str, Any]], escape_xml: bool = F
         row = f"{idx}. {h['title']}{src}{pub}"
         lines.append(xml_escape_text(row) if escape_xml else row)
     return "\n".join(lines)
-
 
 def fetch_google_news_rss(
     question: str,
@@ -369,15 +349,12 @@ def fetch_google_news_rss(
         now_dt=now_dt,
     )
 
-
 def is_in_fresh_tail_band(spot: float, band: tuple[float, float] = (0.40, 0.60)) -> bool:
     return float(band[0]) <= float(spot) <= float(band[1])
-
 
 def apply_shrinkage(p_raw: float, factor: float = 0.78) -> float:
     p = 0.5 + float(factor) * (float(p_raw) - 0.5)
     return round(min(max(p, 0.01), 0.99), 4)
-
 
 # ---------------------------------------------------------------------------
 # Manifold CPMM math & v4.3 Locked Liquidity Tiers (Ṁ7–Ṁ60, MAX_SLIP_PP=7.5)
@@ -390,7 +367,6 @@ def cpmm_spot_prob(pool_yes: float, pool_no: float, p: float) -> float | None:
     if denom <= 0:
         return None
     return (p * pool_no) / denom
-
 
 def estimate_cpmm_trade(
     pool_yes: float,
@@ -439,7 +415,6 @@ def estimate_cpmm_trade(
         "slippage": round(max(slippage, 0.0), 6),
     }
 
-
 def mana_to_reach_prob(
     pool_yes: float,
     pool_no: float,
@@ -466,9 +441,7 @@ def mana_to_reach_prob(
     y1 = math.pow((1.0 / r) * n * math.pow(y, p / (1.0 - p)), 1.0 - p)
     return round(max(y1 - y, 0.0), 4)
 
-
 TIER_LADDER_DESC: tuple[float, ...] = (60.0, 45.0, 30.0, 25.0, 15.0, 12.0, 10.0, 7.0, 5.0, 3.0, 2.0)
-
 
 def select_liquidity_tier_mana(
     liquidity: float,
@@ -508,10 +481,8 @@ def select_liquidity_tier_mana(
             stake = 30.0
     return round(min(stake, float(max_bet_mana), 60.0), 2)
 
-
 def _fmt_mana_tag(val: float) -> str:
     return str(int(val)) if abs(val - round(val)) < 1e-6 else f"{val:.2f}"
-
 
 def evaluate_edge_with_tier_stepdown(
     fair_prob: float,
@@ -623,7 +594,6 @@ def evaluate_edge_with_tier_stepdown(
         **last_info,
     }
 
-
 # ---------------------------------------------------------------------------
 # Gemini REST Schemas & Strict Payload Builder
 # ---------------------------------------------------------------------------
@@ -708,7 +678,6 @@ DEVILS_ADVOCATE_BATCH_SCHEMA: dict[str, Any] = {
     "required": ["reviews"],
 }
 
-
 def build_gemini_payload(model: str, prompt: str, schema: dict[str, Any]) -> dict[str, Any]:
     """
     Build a generateContent JSON payload.
@@ -727,7 +696,6 @@ def build_gemini_payload(model: str, prompt: str, schema: dict[str, Any]) -> dic
         "generationConfig": gen_cfg,
     }
 
-
 def _strip_json_fences(raw_text: str) -> str:
     text = (raw_text or "").strip()
     if not text:
@@ -737,19 +705,16 @@ def _strip_json_fences(raw_text: str) -> str:
         text = re.sub(r"\s*```$", "", text)
     return text.strip()
 
-
 def _clamp_prob(val: Any) -> float:
     p = float(val)
     if math.isnan(p) or math.isinf(p):
         raise ValueError("Probability must be finite")
     return round(min(max(p, 0.01), 0.99), 4)
 
-
 def _clamp_score(val: Any) -> int:
     if isinstance(val, bool):
         raise ValueError("Score must be an integer, not boolean")
     return max(0, min(int(round(float(val))), 10))
-
 
 def parse_triage_batch_json(
     raw_text: str,
@@ -799,7 +764,6 @@ def parse_triage_batch_json(
             errors[mid] = "missing_from_triage_batch"
     return valid, errors
 
-
 def _normalize_assessment_item(item: dict[str, Any], require_id: bool = True) -> dict[str, Any]:
     mid = str(item.get("id") or "").strip()
     if require_id and not mid:
@@ -822,13 +786,11 @@ def _normalize_assessment_item(item: dict[str, Any], require_id: bool = True) ->
         "fair_prob": _clamp_prob(item.get("fair_prob")),
     }
 
-
 def parse_blind_single_json(raw_text: str) -> dict[str, Any]:
     data = json.loads(_strip_json_fences(raw_text))
     if not isinstance(data, dict):
         raise ValueError("Blind estimate JSON must be an object")
     return _normalize_assessment_item(data, require_id=False)
-
 
 def parse_blind_batch_json(
     raw_text: str,
@@ -866,7 +828,6 @@ def parse_blind_batch_json(
         if mid not in valid and mid not in errors:
             errors[mid] = "missing_from_batch_response"
     return valid, errors
-
 
 def parse_devils_advocate_batch_json(
     raw_text: str,
@@ -918,7 +879,6 @@ def parse_devils_advocate_batch_json(
             errors[mid] = "missing_from_s4_batch"
     return valid, errors
 
-
 # ---------------------------------------------------------------------------
 # Stage Prompts (XML-escaped, untrusted-data guards)
 # ---------------------------------------------------------------------------
@@ -954,7 +914,6 @@ def build_triage_batch_prompt(markets: list[dict[str, Any]]) -> str:
         + "\n\n".join(blocks) + "\n"
     )
 
-
 def build_blind_batch_prompt(markets: list[dict[str, Any]]) -> str:
     blocks = []
     for item in markets:
@@ -986,7 +945,6 @@ def build_blind_batch_prompt(markets: list[dict[str, Any]]) -> str:
         + "\n\n".join(blocks) + "\n"
     )
 
-
 def build_blind_single_prompt(item: dict[str, Any]) -> str:
     desc = xml_escape_text((item.get("description") or "").strip()[:1500] or "(No description provided.)")
     hl = format_headlines_block(item.get("headlines") or [], escape_xml=True)
@@ -1002,7 +960,6 @@ def build_blind_single_prompt(item: dict[str, Any]) -> str:
         f"  <headlines>\n{hl}\n  </headlines>\n"
         f"</market>\n"
     )
-
 
 def build_devils_advocate_batch_prompt(entries: list[dict[str, Any]]) -> str:
     blocks = []
@@ -1055,7 +1012,6 @@ def build_devils_advocate_batch_prompt(entries: list[dict[str, Any]]) -> str:
         + "\n\n".join(blocks) + "\n"
     )
 
-
 def call_gemini_json(
     api_key: str,
     model: str,
@@ -1077,7 +1033,6 @@ def call_gemini_json(
     parts = (candidates[0].get("content") or {}).get("parts") or []
     return "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
 
-
 # ---------------------------------------------------------------------------
 # Daily Budget Trackers + Automatic Overflow Fallback
 # ---------------------------------------------------------------------------
@@ -1086,10 +1041,8 @@ def get_usage_today(state: dict[str, Any], bucket: str, today_utc: str) -> int:
     usage = state.get(bucket) or {}
     return int(usage.get("calls") or 0) if usage.get("date_utc") == today_utc else 0
 
-
 def can_call_daily_budget(state: dict[str, Any], bucket: str, today_utc: str, max_per_day: int) -> bool:
     return get_usage_today(state, bucket, today_utc) < max_per_day
-
 
 def record_budget_call(state: dict[str, Any], bucket: str, today_utc: str) -> int:
     usage = state.get(bucket) or {}
@@ -1098,7 +1051,6 @@ def record_budget_call(state: dict[str, Any], bucket: str, today_utc: str) -> in
     usage["calls"] = int(usage.get("calls") or 0) + 1
     state[bucket] = usage
     return usage["calls"]
-
 
 def _us_dst_bounds_utc(year: int) -> tuple[dt.datetime, dt.datetime]:
     """Second Sunday in March (10:00 UTC) to first Sunday in November (09:00 UTC)."""
@@ -1110,7 +1062,6 @@ def _us_dst_bounds_utc(year: int) -> tuple[dt.datetime, dt.datetime]:
         dt.datetime(year, 3, dst_start_day, 10, 0, tzinfo=dt.timezone.utc),
         dt.datetime(year, 11, dst_end_day, 9, 0, tzinfo=dt.timezone.utc),
     )
-
 
 def get_pt_today_key(now_utc: dt.datetime | None = None) -> str:
     """
@@ -1124,7 +1075,6 @@ def get_pt_today_key(now_utc: dt.datetime | None = None) -> str:
         start, end = _us_dst_bounds_utc(ref.year)
         offset_hours = -7 if start <= ref < end else -8
         return ref.astimezone(dt.timezone(dt.timedelta(hours=offset_hours))).strftime("%Y-%m-%d")
-
 
 def split_even_s4_batches(survivors: list[Any], max_calls: int = 3) -> list[list[Any]]:
     """
@@ -1154,7 +1104,6 @@ def split_even_s4_batches(survivors: list[Any], max_calls: int = 3) -> list[list
         pos += sz
     return out
 
-
 def select_stage2a_model(
     state: dict[str, Any],
     today_utc: str,
@@ -1167,7 +1116,6 @@ def select_stage2a_model(
     if not can_call_daily_budget(state, "flash_usage", today_utc, cfg["max_flash_calls_per_day"]):
         return None, None
     return cfg["flash_model"], "flash_usage"
-
 
 def select_stage4_model(
     state: dict[str, Any],
@@ -1182,7 +1130,6 @@ def select_stage4_model(
         return None, None
     return cfg["hydrogen_model"], "hydrogen_usage"
 
-
 # ---------------------------------------------------------------------------
 # Stage 3 & Stage 4 Gates
 # ---------------------------------------------------------------------------
@@ -1190,7 +1137,6 @@ def select_stage4_model(
 def compute_weighted_ensemble(hydrogen_prob: float, flash_prob: float, hydrogen_weight: float = 0.60) -> float:
     w = min(max(float(hydrogen_weight), 0.0), 1.0)
     return round(w * float(hydrogen_prob) + (1.0 - w) * float(flash_prob), 4)
-
 
 def evaluate_stage3_gate(
     hydrogen: dict[str, Any],
@@ -1239,7 +1185,6 @@ def evaluate_stage3_gate(
     )
     return {**base_info, **edge_info}
 
-
 def evaluate_stage4_trade_gate(
     review: dict[str, Any],
     pool_yes: float,
@@ -1259,7 +1204,6 @@ def evaluate_stage4_trade_gate(
     if not edge_info["passes"]:
         return {"action": "skip", "reason": f"post_review_{edge_info['reason']}", **edge_info}
     return {"action": "trade", **edge_info}
-
 
 # ---------------------------------------------------------------------------
 # Manifold API helpers
@@ -1305,10 +1249,8 @@ def fetch_new_binary_candidates(cfg: dict[str, Any]) -> list[dict[str, Any]]:
         filtered.append(m)
     return filtered
 
-
 def fetch_market_detail(base: str, market_id: str, timeout: int = 20) -> dict[str, Any]:
     return http_get_json(f"{base}/market/{urllib.parse.quote(market_id)}", timeout=timeout)
-
 
 def place_live_bet(
     base: str,
@@ -1328,7 +1270,6 @@ def place_live_bet(
         timeout=timeout,
         headers={"Authorization": f"Key {api_key}"},
     )
-
 
 # ---------------------------------------------------------------------------
 # Resolution, Brier Scoring & P/L Math
@@ -1384,10 +1325,8 @@ def resolve_prediction_record(rec: dict[str, Any], market: dict[str, Any], now_i
         rec["pnl_mana"] = None
     return True
 
-
 def _mean(vals: list[float]) -> float | None:
     return (sum(vals) / len(vals)) if vals else None
-
 
 def compute_scoreboard_metrics(state: dict[str, Any]) -> dict[str, Any]:
     preds = list((state.get("predictions") or {}).values())
@@ -1454,15 +1393,12 @@ def compute_scoreboard_metrics(state: dict[str, Any]) -> dict[str, Any]:
         "roi_pct": (total_pnl / total_staked * 100.0) if total_staked > 0 else None,
     }
 
-
 def _fmt(val: float | None, digits: int = 4, suffix: str = "", signed: bool = False) -> str:
     return "—" if val is None else f"{val:{'+' if signed else ''}.{digits}f}{suffix}"
-
 
 def _md_escape(text: str, max_len: int = 64) -> str:
     s = re.sub(r"\s+", " ", (text or "").replace("|", "/")).strip()
     return (s[: max_len - 1] + "…") if len(s) > max_len else s
-
 
 def format_et_timestamp(iso_str: str | None) -> str:
     """Format an ISO-8601 UTC timestamp in Eastern Time (e.g. 'Jan 1, 2027 at 4:10 PM ET')."""
@@ -1490,7 +1426,6 @@ def format_et_timestamp(iso_str: str | None) -> str:
     ampm = "AM" if et_dt.hour < 12 else "PM"
     return f"{et_dt.strftime('%b')} {et_dt.day}, {et_dt.year} at {hour12}:{et_dt.strftime('%M')} {ampm} ET"
 
-
 def _short_date_label(iso_str: str | None) -> str:
     if not iso_str:
         return "—"
@@ -1503,7 +1438,6 @@ def _short_date_label(iso_str: str | None) -> str:
     except ValueError:
         return str(iso_str)[:10]
 
-
 def _short_one_sentence(text: Any, max_len: int = 160) -> str:
     s = " ".join(str(text or "").split()).strip()
     if not s:
@@ -1514,7 +1448,6 @@ def _short_one_sentence(text: Any, max_len: int = 160) -> str:
     if len(s) > max_len:
         s = s[: max_len - 1].rstrip() + "…"
     return s
-
 
 def _normalize_skip_reason(reason: str) -> str:
     r = (reason or "").strip().lower()
@@ -1538,10 +1471,8 @@ def _normalize_skip_reason(reason: str) -> str:
         return "low_edge"
     return "other"
 
-
 def _is_traded_record(rec: Any) -> bool:
     return isinstance(rec, dict) and (bool(rec.get("traded")) or rec.get("pnl_mana") is not None)
-
 
 _COMPACT_KEEP_KEYS = (
     "market_id",
@@ -1572,7 +1503,6 @@ _COMPACT_KEEP_KEYS = (
     "tp50_sim_hit_at_utc",
 )
 
-
 def compact_prediction_record(rec: dict[str, Any]) -> dict[str, Any]:
     """Keep only essential fields for actual trades/open picks and strip verbose RSS/reasoning bloat."""
     out: dict[str, Any] = {}
@@ -1584,7 +1514,6 @@ def compact_prediction_record(rec: dict[str, Any]) -> dict[str, Any]:
     if short_reason:
         out["reason"] = short_reason
     return out
-
 
 def compact_state(state: dict[str, Any]) -> dict[str, Any]:
     """Migrate verbose v4.8/v4.9 state in-place/copy to compact v4.10 format without losing IDs, quotas, or trades."""
@@ -1646,7 +1575,6 @@ def compact_state(state: dict[str, Any]) -> dict[str, Any]:
         out["last_funnel"] = state["last_funnel"]
     return out
 
-
 def _parse_utc_date(iso_str: str | None) -> dt.date | None:
     if not iso_str:
         return None
@@ -1661,7 +1589,6 @@ def _parse_utc_date(iso_str: str | None) -> dt.date | None:
     except ValueError:
         return None
 
-
 def _chart_axis_bounds(values: list[float], default_lo: float = -10.0, default_hi: float = 10.0) -> tuple[float, float]:
     if not values:
         return default_lo, default_hi
@@ -1675,7 +1602,6 @@ def _chart_axis_bounds(values: list[float], default_lo: float = -10.0, default_h
     pad = max(2.0, (hi_v - lo_v) * 0.18)
     return round(lo_v - pad, 1), round(hi_v + pad, 1)
 
-
 def _reference_chart_date(resolved_traded: list[dict[str, Any]], last_run_utc: str | None) -> dt.date:
     candidates: list[dt.date] = []
     lr = _parse_utc_date(last_run_utc)
@@ -1686,7 +1612,6 @@ def _reference_chart_date(resolved_traded: list[dict[str, Any]], last_run_utc: s
         if rd is not None:
             candidates.append(rd)
     return max(candidates) if candidates else dt.datetime.now(dt.timezone.utc).date()
-
 
 def _build_rolling_7d_pnl_chart(
     resolved_traded: list[dict[str, Any]], ref_date: dt.date
@@ -1733,7 +1658,6 @@ def _build_rolling_7d_pnl_chart(
     ]
     return lines, round(prior_cum, 2), round(running, 2)
 
-
 def _compute_period_roi_values(resolved_traded: list[dict[str, Any]], ref_date: dt.date) -> list[float]:
     """Return [day_roi, week_roi, month_roi, total_roi] as percentages."""
     def _bucket_roi(days: int | None) -> float:
@@ -1750,7 +1674,6 @@ def _compute_period_roi_values(resolved_traded: list[dict[str, Any]], ref_date: 
 
     return [_bucket_roi(1), _bucket_roi(7), _bucket_roi(30), _bucket_roi(None)]
 
-
 def _build_roi_bar_chart(resolved_traded: list[dict[str, Any]], ref_date: dt.date) -> list[str]:
     rois = _compute_period_roi_values(resolved_traded, ref_date)
     lo_v, hi_v = _chart_axis_bounds(rois + [0.0], default_lo=-20.0, default_hi=20.0)
@@ -1765,7 +1688,6 @@ def _build_roi_bar_chart(resolved_traded: list[dict[str, Any]], ref_date: dt.dat
         "```",
     ]
 
-
 def _build_win_loss_chart(wins: int, losses: int) -> list[str]:
     hi_v = max(2, max(wins, losses) + 1)
     return [
@@ -1777,7 +1699,6 @@ def _build_win_loss_chart(wins: int, losses: int) -> list[str]:
         f"    bar [{wins}, {losses}]",
         "```",
     ]
-
 
 def _build_mana_flow_chart(resolved_traded: list[dict[str, Any]]) -> tuple[list[str], float, float, float]:
     gained = round(sum(float(r.get("pnl_mana") or 0.0) for r in resolved_traded if float(r.get("pnl_mana") or 0.0) > 0), 2)
@@ -1795,13 +1716,11 @@ def _build_mana_flow_chart(resolved_traded: list[dict[str, Any]]) -> tuple[list[
     ]
     return lines, gained, lost, net
 
-
 def _build_mermaid_pnl_chart(resolved_traded: list[dict[str, Any]], ref_date: dt.date | None = None) -> list[str]:
     """Compatibility wrapper returning the rolling 7-day Cumulative Profit chart."""
     rd = ref_date or _reference_chart_date(resolved_traded, None)
     lines, _, _ = _build_rolling_7d_pnl_chart(resolved_traded, rd)
     return lines
-
 
 def render_scoreboard_md(state: dict[str, Any], cfg: dict[str, Any]) -> str:
     m = compute_scoreboard_metrics(state)
@@ -1812,9 +1731,9 @@ def render_scoreboard_md(state: dict[str, Any], cfg: dict[str, Any]) -> str:
     hu = state.get("hydrogen_usage") or {}
     fu = state.get("flash_usage") or {}
     tu = state.get("triage_usage") or {}
-    h_today = int(hu.get("calls") or 0) if hu.get("date_utc") == today_pt or (state.get("last_run_utc") or "").startswith(str(hu.get("date_utc") or "NONE")) else int(hu.get("calls") or 0) if hu.get("date_utc") else 0
-    f_today = int(fu.get("calls") or 0) if fu.get("date_utc") == today_pt or (state.get("last_run_utc") or "").startswith(str(fu.get("date_utc") or "NONE")) else int(fu.get("calls") or 0) if fu.get("date_utc") else 0
-    t_today = int(tu.get("calls") or 0) if tu.get("date_utc") == today_pt or (state.get("last_run_utc") or "").startswith(str(tu.get("date_utc") or "NONE")) else int(tu.get("calls") or 0) if tu.get("date_utc") else 0
+    h_today = get_usage_today(state, "hydrogen_usage", today_pt)
+    f_today = get_usage_today(state, "flash_usage", today_pt)
+    t_today = get_usage_today(state, "triage_usage", today_pt)
 
     h_plan = int(cfg.get("max_hydrogen_calls_per_day", 18))
     f_plan = int(cfg.get("max_flash_calls_per_day", 18))
@@ -1935,7 +1854,6 @@ def render_scoreboard_md(state: dict[str, Any], cfg: dict[str, Any]) -> str:
     lines.append("")
     return "\n".join(lines)
 
-
 # ---------------------------------------------------------------------------
 # State persistence (Compact JSON only; no CSVs)
 # ---------------------------------------------------------------------------
@@ -1961,7 +1879,6 @@ def load_state(path: str) -> dict[str, Any]:
         raise ValueError(f"Corrupt state file: {path}")
     return compact_state(data)
 
-
 def save_state(path: str, state: dict[str, Any]) -> None:
     p = Path(path)
     compact = compact_state(state)
@@ -1971,32 +1888,26 @@ def save_state(path: str, state: dict[str, Any]) -> None:
         f.write("\n")
     tmp.replace(p)
 
-
 def ms_to_iso(ms: int | float | None) -> str:
     if not ms:
         return "Unknown"
     return dt.datetime.fromtimestamp(float(ms) / 1000.0, tz=dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-
 def _is_rate_limit_error(exc: Exception) -> bool:
     return isinstance(exc, urllib.error.HTTPError) and exc.code == 429
-
 
 def _is_transient_http_error(exc: Exception) -> bool:
     if isinstance(exc, urllib.error.HTTPError):
         return exc.code in (408, 425, 500, 502, 503, 504)
     return isinstance(exc, (urllib.error.URLError, TimeoutError))
 
-
 def _is_503_error(exc: Exception) -> bool:
     return isinstance(exc, urllib.error.HTTPError) and exc.code == 503
-
 
 def _fmt_err_label(exc: Exception) -> str:
     if isinstance(exc, urllib.error.HTTPError):
         return f"HTTPError {exc.code}"
     return type(exc).__name__
-
 
 def call_stage4_with_retry(
     api_key: str,
@@ -2013,6 +1924,7 @@ def call_stage4_with_retry(
     retry_503_delay: float = 30.0,
     model_503_streak: dict[str, int] | None = None,
     max_consecutive_503: int = 2,
+    attempt_counter: list[int] | None = None,
 ) -> tuple[str, int]:
     """
     Call Gemini with at most 1 retry on transient HTTP/network errors.
@@ -2025,6 +1937,8 @@ def call_stage4_with_retry(
     Returns (response_text, attempts_made).
     """
     def _record() -> int:
+        if attempt_counter is not None:
+            attempt_counter[0] += 1
         if state is not None and day_key:
             return record_budget_call(state, bucket, day_key)
         return 0
@@ -2050,8 +1964,8 @@ def call_stage4_with_retry(
         err_lbl = _fmt_err_label(exc)
         is_503 = _is_503_error(exc)
         if is_503 and model_503_streak is not None:
-            model_503_streak[model_name] = model_503_streak.get(model_name, 0) + 1
-            if model_503_streak[model_name] >= max_consecutive_503:
+            if model_503_streak.get(model_name, 0) >= max_consecutive_503:
+                model_503_streak[model_name] = model_503_streak.get(model_name, 0) + 1
                 print(
                     f"[WARN] {stage_label} ({model_name}) hit {err_lbl} "
                     f"(consecutive_503={model_503_streak[model_name]}/{max_consecutive_503}); "
@@ -2059,6 +1973,8 @@ def call_stage4_with_retry(
                 )
                 raise
         if not _can_attempt():
+            if is_503 and model_503_streak is not None:
+                model_503_streak[model_name] = model_503_streak.get(model_name, 0) + 1
             print(f"[WARN] {stage_label} ({model_name}) transient error ({err_lbl}); hard cap {hard_daily_cap}/day reached, skipping retry.")
             raise
         actual_delay = retry_503_delay if is_503 else retry_delay
@@ -2080,7 +1996,6 @@ def call_stage4_with_retry(
                 model_503_streak[model_name] = model_503_streak.get(model_name, 0) + 1
             raise
 
-
 def _update_tp50_sim(rec: dict[str, Any], market: dict[str, Any]) -> bool:
     if not rec.get("traded") or rec.get("tp50_sim_hit"):
         return False
@@ -2098,7 +2013,6 @@ def _update_tp50_sim(rec: dict[str, Any], market: dict[str, Any]) -> bool:
         rec["tp50_sim_mark_prob"] = round(spot, 4)
         return True
     return False
-
 
 # ---------------------------------------------------------------------------
 # Main v4.3 Role-Split Scanner Workflow
@@ -2377,6 +2291,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
             )
 
         s2_stage_label = "S2a/HYDROGEN" if role == "hydrogen" else "S2a/FLASH"
+        s2_attempt_box = [0]
         try:
             raw_batch, s2_attempts = call_stage4_with_retry(
                 cfg["gemini_api_key"],
@@ -2393,11 +2308,8 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                 retry_503_delay=30.0,
                 model_503_streak=model_503_streak,
                 max_consecutive_503=2,
+                attempt_counter=s2_attempt_box,
             )
-            if role == "hydrogen":
-                h_calls_run += s2_attempts
-            else:
-                f_calls_run += s2_attempts
             valid_map, err_map = parse_blind_batch_json(raw_batch, expected_ids)
         except Exception as exc:
             if _is_rate_limit_error(exc):
@@ -2412,6 +2324,11 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                 skipped_log.append({"question": item["question"], "reason": f"s2a:batch_error:{type(exc).__name__}"})
             print(f"[WARN] S2a batch #{b_idx} failed ({model_name}): {exc}")
             continue
+        finally:
+            if role == "hydrogen":
+                h_calls_run += s2_attempt_box[0]
+            else:
+                f_calls_run += s2_attempt_box[0]
 
         for mid, err_reason in err_map.items():
             q_match = next((x["question"] for x in batch if x["market_id"] == mid), mid)
@@ -2610,6 +2527,7 @@ def run_scanner(cfg: dict[str, Any]) -> int:
             )
             prompt_entries = [_entry_to_prompt(e) for e in sc]
             expected_ids = [e[0]["market_id"] for e in sc]
+            s4_attempt_box = [0]
             try:
                 da_raw, attempts_made = call_stage4_with_retry(
                     cfg["gemini_api_key"],
@@ -2626,8 +2544,8 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                     retry_503_delay=30.0,
                     model_503_streak=model_503_streak,
                     max_consecutive_503=2,
+                    attempt_counter=s4_attempt_box,
                 )
-                h_calls_run += attempts_made
                 rmap, emap = parse_devils_advocate_batch_json(da_raw, expected_ids)
                 reviews_map.update(rmap)
                 err_s4.update(emap)
@@ -2637,6 +2555,8 @@ def run_scanner(cfg: dict[str, Any]) -> int:
                     h_429_stop = True
                 for e in sc:
                     err_s4[e[0]["market_id"]] = f"s4:batch_error:{type(exc).__name__}"
+            finally:
+                h_calls_run += s4_attempt_box[0]
 
         for item, rec, _, _ in s4_budget_skipped:
             rec["verdict_reason"] = "stage4_skipped_budget"
@@ -2748,7 +2668,6 @@ def run_scanner(cfg: dict[str, Any]) -> int:
         f"TP50_sim={tp50_hits} | NewTrades={new_trades} | TotalLogged={len(predictions)}"
     )
     return 0
-
 
 # ---------------------------------------------------------------------------
 # Offline Self-Tests (--self-test)
@@ -2962,9 +2881,10 @@ def run_self_tests() -> int:
         "model_used": "gemini-3.8-flash", "created_at_utc": "2026-12-31T00:00:00Z",
     }
     assert resolve_prediction_record(rec, {"isResolved": True, "resolution": "YES"}, "2027-01-10T00:00:00Z")
+    _today_pt = get_pt_today_key()
     md = render_scoreboard_md(
-        {"runs": 1, "last_run_utc": "2027-01-10T00:00:00Z", "hydrogen_usage": {"date_utc": "2027-01-10", "calls": 18},
-         "flash_usage": {"date_utc": "2027-01-10", "calls": 6}, "scanned_ids": {"m1": {}}, "predictions": {"m1": rec}, "last_run_skipped": []},
+        {"runs": 1, "last_run_utc": "2027-01-10T00:00:00Z", "hydrogen_usage": {"date_utc": _today_pt, "calls": 18},
+         "flash_usage": {"date_utc": _today_pt, "calls": 6}, "scanned_ids": {"m1": {}}, "predictions": {"m1": rec}, "last_run_skipped": []},
         dcfg,
     )
     # (h) v4.8 midnight PT (America/Los_Angeles) reset key check (PST & PDT boundaries).
@@ -2980,6 +2900,17 @@ def run_self_tests() -> int:
     assert "Hydrogen — 18 / 18 calls today (2 spare for retries)" in md
     assert "Flash — 6 / 18 calls today (2 spare for retries)" in md
     assert "Flash-Lite — 0 / 60 calls today (500 daily limit)" in md
+    md_stale = render_scoreboard_md(
+        {"runs": 1, "last_run_utc": "2027-01-02T01:00:00Z",
+         "hydrogen_usage": {"date_utc": "2026-12-30", "calls": 17},
+         "flash_usage": {"date_utc": "2026-12-30", "calls": 15},
+         "triage_usage": {"date_utc": "2026-12-30", "calls": 55},
+         "scanned_ids": {}, "predictions": {}},
+        dcfg,
+    )
+    assert "Hydrogen — 0 / 18 calls today" in md_stale
+    assert "Flash — 0 / 18 calls today" in md_stale
+    assert "Flash-Lite — 0 / 60 calls today" in md_stale
     assert "xychart-beta" in md
     md_empty = render_scoreboard_md(
         {"runs": 0, "last_run_utc": None, "hydrogen_usage": {"date_utc": "2027-01-10", "calls": 0},
@@ -3047,9 +2978,9 @@ def run_self_tests() -> int:
     md_many = render_scoreboard_md(
         {
             "runs": 5, "last_run_utc": "2027-01-19T21:10:00Z",
-            "hydrogen_usage": {"date_utc": "2027-01-19", "calls": 18},
-            "flash_usage": {"date_utc": "2027-01-19", "calls": 18},
-            "triage_usage": {"date_utc": "2027-01-19", "calls": 58},
+            "hydrogen_usage": {"date_utc": _today_pt, "calls": 18},
+            "flash_usage": {"date_utc": _today_pt, "calls": 18},
+            "triage_usage": {"date_utc": _today_pt, "calls": 58},
             "scanned_ids": {}, "predictions": many_preds,
             "last_funnel": {"scanned": 100, "shortlisted": 54, "passed_edge": 19, "bets_placed": 4, "skipped": 15},
         },
@@ -3095,6 +3026,7 @@ def run_self_tests() -> int:
         globals()["call_gemini_json"] = _always_503
         streak = {}
         st_brk = {"flash_usage": {"date_utc": "2027-01-01", "calls": 0}}
+        # 1st failed 503 batch (initial + 1 retry) -> streak=1 (NOT 2).
         try:
             call_stage4_with_retry(
                 "k", "gemini-3.8-flash", "p", BLIND_BATCH_SCHEMA,
@@ -3104,8 +3036,20 @@ def run_self_tests() -> int:
             )
         except urllib.error.HTTPError:
             pass
-        assert streak.get("gemini-3.8-flash", 0) >= 2 and calls_503["n"] == 2
-        # Next call on same model with open breaker MUST NOT retry (only 1 outbound call).
+        assert streak.get("gemini-3.8-flash", 0) == 1 and calls_503["n"] == 2
+        # 2nd consecutive failed 503 batch (initial + 1 retry) -> streak=2 (breaker opens).
+        calls_503["n"] = 0
+        try:
+            call_stage4_with_retry(
+                "k", "gemini-3.8-flash", "p", BLIND_BATCH_SCHEMA,
+                timeout=10, retry_delay=0.0, retry_503_delay=0.0,
+                state=st_brk, bucket="flash_usage", day_key="2027-01-01", hard_daily_cap=20,
+                stage_label="S2a/FLASH", model_503_streak=streak, max_consecutive_503=2,
+            )
+        except urllib.error.HTTPError:
+            pass
+        assert streak.get("gemini-3.8-flash", 0) == 2 and calls_503["n"] == 2
+        # 3rd call on same model with open breaker MUST NOT retry (only 1 outbound call).
         calls_503["n"] = 0
         try:
             call_stage4_with_retry(
@@ -3175,12 +3119,10 @@ def run_self_tests() -> int:
     print("[SELF-TEST] PASS — all 13 v4.11 check groups (a–m) succeeded.")
     return 0
 
-
 def main() -> int:
     if "--self-test" in sys.argv[1:]:
         return run_self_tests()
     return run_scanner(load_config())
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
